@@ -195,10 +195,29 @@ body[data-theme="dark"] textarea::placeholder {
     opacity: 1;
 }
 
+body[data-theme="dark"] .at-post-card,
+body[data-theme="dark"] .project-cover-preview {
+    background: #160B1E;
+    border-color: rgba(255, 253, 249, 0.12);
+    color: #FFFDF9;
+}
+
+body[data-theme="dark"] .feature-tags span {
+    background: #392146;
+    border-color: rgba(255, 253, 249, 0.12);
+    color: #FFFDF9;
+}
+
 body[data-theme="dark"] select option,
 body[data-theme="dark"] select optgroup {
     background: #221130;
     color: #FFFDF9;
+}
+
+select option,
+select optgroup {
+    background: #FFFDF9;
+    color: #4A1C6B;
 }
 
 body[data-theme="dark"] .community-tabs,
@@ -390,7 +409,7 @@ body[data-theme="dark"] .admin-signout .nav-icon {
 
 .opp-filter-select {
     min-width: 150px;
-    height: 38px;
+    height: 42px;
     padding: 7px 11px;
     border: 1px solid rgba(74, 28, 107, 0.10);
     border-radius: 999px;
@@ -398,6 +417,157 @@ body[data-theme="dark"] .admin-signout .nav-icon {
     color: #4A1C6B;
     font-size: 11px;
     font-weight: 700;
+}
+
+.opp-skill-filter {
+    width: 100%;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    column-gap: 10px;
+    row-gap: 6px;
+    align-items: start;
+}
+
+.opp-skill-input-row {
+    display: flex;
+    gap: 6px;
+}
+
+.opp-skill-input {
+    min-width: 0;
+    flex: 1;
+    height: 42px;
+    padding: 7px 11px;
+    border: 1px solid rgba(74, 28, 107, 0.12);
+    border-radius: 999px;
+    background: #FFFDF9;
+    color: #4A1C6B;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.opp-skill-input::placeholder {
+    color: #77687F;
+    opacity: 1;
+}
+
+.opp-skill-add,
+.opp-skill-suggestion,
+.opp-selected-skill {
+    font-family: 'DM Sans', sans-serif;
+}
+
+.opp-skill-add {
+    height: 42px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 999px;
+    background: #4A1C6B;
+    color: #FFFDF9;
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.opp-selected-skills,
+.opp-skill-suggestions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.opp-selected-skills {
+    margin-top: 6px;
+}
+
+.opp-skill-suggestions {
+    max-width: none;
+    margin-top: 0;
+}
+
+.opp-selected-skill,
+.opp-skill-suggestion {
+    border: 1px solid rgba(74, 28, 107, 0.12);
+    border-radius: 999px;
+    background: #F6EFF7;
+    color: #4A1C6B;
+    font-size: 9.5px;
+    font-weight: 700;
+}
+
+.opp-selected-skill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 5px 4px 8px;
+}
+
+.opp-skill-remove {
+    width: 17px;
+    height: 17px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #E7DCEB;
+    color: #4A1C6B;
+    font-size: 12px;
+    line-height: 15px;
+    cursor: pointer;
+}
+
+.opp-skill-suggestion {
+    padding: 4px 8px;
+    cursor: pointer;
+}
+
+.opp-skill-suggestion:hover,
+.opp-skill-suggestion.selected {
+    border-color: #D92B7B;
+    background: #FFF1F5;
+    color: #B81450;
+}
+
+body[data-theme="dark"] .opp-skill-input,
+body[data-theme="dark"] .opp-selected-skill,
+body[data-theme="dark"] .opp-skill-suggestion {
+    background: #160B1E;
+    border-color: rgba(255, 253, 249, 0.14);
+    color: #FFFDF9;
+    -webkit-text-fill-color: #FFFDF9;
+}
+
+body[data-theme="dark"] .opp-skill-input::placeholder {
+    color: #CDBFD2;
+}
+
+body[data-theme="dark"] .opp-skill-add {
+    background: #D92B7B;
+    color: #FFFDF9;
+}
+
+body[data-theme="dark"] .opp-clear-filters {
+    background: #160B1E;
+    border-color: rgba(255, 253, 249, 0.14);
+    color: #FFFDF9;
+}
+
+body[data-theme="dark"] .opp-clear-filters:hover {
+    border-color: #D92B7B;
+    color: #F7A6C8;
+}
+
+body[data-theme="dark"] .opp-skill-remove {
+    background: #392146;
+    color: #FFFDF9;
+}
+
+body[data-theme="dark"] .opp-skill-suggestion:hover,
+body[data-theme="dark"] .opp-skill-suggestion.selected {
+    border-color: #D92B7B;
+    background: #35132C;
+    color: #FFF0F6;
 }
 
 @media (max-width: 720px) {
@@ -419,6 +589,17 @@ body[data-theme="dark"] .admin-signout .nav-icon {
     .opp-filter-select {
         width: 100%;
         min-width: 0;
+    }
+
+    .opp-skill-filter,
+    .opp-skill-suggestions {
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+    }
+
+    .opp-skill-filter {
+        grid-template-columns: 1fr;
     }
 }
 

@@ -53,31 +53,76 @@
                 </section>
             </section>
             <section class="community-tab-panel" id="studyPanel" role="tabpanel" aria-labelledby="studyTab" data-community-panel="study" hidden>
-                <section class="feature-panel" id="study-peer-qa">
-                    <div class="panel-heading"><div><span class="section-kicker">STUDY CIRCLES</span><h2>Learn in Community</h2></div></div>
-                    <div id="studyCircleList" class="feature-list"></div>
-                </section>
+                <div class="community-panel-grid tab-card-grid">
+                    <section class="feature-panel">
+                        <div class="panel-heading"><div><span class="section-kicker">START A CIRCLE</span><h2>Create a Study Circle</h2></div></div>
+                        <form id="studyCircleForm" class="feature-form">
+                            <label>Study circle topic<input id="studyTopic" required maxlength="100" placeholder="For example: SQL joins or React foundations"></label>
+                            <label>Track / cluster focus<input id="studyTrack" maxlength="80" placeholder="Data Analytics, Web Development, or Career Prep"></label>
+                            <label>Session notes<textarea id="studyNotes" rows="4" required maxlength="500" placeholder="Share meeting goals, resources, and availability"></textarea></label>
+                            <button class="feature-button" type="submit">Create Study Circle</button>
+                        </form>
+                    </section>
+                    <section class="feature-panel" id="study-peer-qa">
+                        <div class="panel-heading"><div><span class="section-kicker">ACTIVE CIRCLES</span><h2>Learn in Community</h2></div></div>
+                        <div id="studyCircleList" class="feature-list"></div>
+                    </section>
+                </div>
             </section>
             <section class="community-tab-panel" id="qaPanel" role="tabpanel" aria-labelledby="qaTab" data-community-panel="qa" hidden>
-                <section class="feature-panel">
-                    <div class="panel-heading"><div><span class="section-kicker">PEER Q&amp;A</span><h2>Recent Discussions</h2></div><a class="feature-button secondary" href="discussions.html">Ask a Question</a></div>
-                    <div id="qaPreviewList" class="community-preview-list" aria-live="polite"></div>
-                </section>
+                <div class="community-panel-grid tab-card-grid">
+                    <section class="feature-panel">
+                        <div class="panel-heading"><div><span class="section-kicker">ASK THE COMMUNITY</span><h2>Start a Peer Question</h2></div></div>
+                        <form id="qaForm" class="feature-form">
+                            <label>Question title<input id="qaTitle" required maxlength="120" placeholder="What would you like to ask?"></label>
+                            <label>Question details<textarea id="qaDetails" rows="5" required maxlength="600" placeholder="Add context, what you tried, and the answer you need"></textarea></label>
+                            <label>Tags / topic<input id="qaTags" maxlength="160" placeholder="Career, Portfolio, SQL"></label>
+                            <button class="feature-button" type="submit">Publish Question</button>
+                        </form>
+                    </section>
+                    <section class="feature-panel">
+                        <div class="panel-heading"><div><span class="section-kicker">PEER DISCUSSIONS</span><h2>Recent Questions</h2></div></div>
+                        <div id="qaPreviewList" class="community-preview-list" aria-live="polite"></div>
+                    </section>
+                </div>
             </section>
             <section class="community-tab-panel" id="projectsPanel" role="tabpanel" aria-labelledby="projectsTab" data-community-panel="projects" hidden>
-                <section class="feature-panel" id="project-showcase">
-                    <div class="panel-heading"><div><span class="section-kicker">PROJECT SHOWCASE</span><h2>Alumni Projects</h2></div></div>
-                    <form id="projectForm" class="feature-form"><label>Project name<input id="projectTitle" required maxlength="100"></label><label>Project link (optional)<input id="projectLink" type="url" placeholder="https://"></label><label>What did you build?<textarea id="projectDescription" rows="3" required maxlength="500"></textarea></label><button class="feature-button" type="submit">Submit for Admin Approval</button></form>
-                    <div class="feature-subsection"><span class="section-kicker">APPROVED SHOWCASE</span><div id="projectList" class="feature-list" aria-live="polite"></div></div>
-                    <div class="feature-subsection"><span class="section-kicker">MY SUBMISSIONS</span><div id="myProjectSubmissions" class="feature-list" aria-live="polite"></div></div>
-                </section>
+                <div class="community-panel-grid tab-card-grid">
+                    <section class="feature-panel" id="project-showcase">
+                        <div class="panel-heading"><div><span class="section-kicker">PROJECT SHOWCASE</span><h2>Publish an Alumni Project</h2></div></div>
+                        <form id="projectForm" class="feature-form">
+                            <label>Project title<input id="projectTitle" required maxlength="100" placeholder="Name your project"></label>
+                            <label>Project Link (GitHub, live demo, or portfolio)<input id="projectLink" type="url" required placeholder="https://github.com/... or https://..."></label>
+                            <label>Cover Image URL<input id="projectCover" type="url" placeholder="https://.../project-cover.jpg"></label>
+                            <div id="projectCoverPreview" class="project-cover-preview" aria-label="Project cover preview"><span>Cover preview</span></div>
+                            <label>Brief project summary<textarea id="projectDescription" rows="4" required maxlength="500" placeholder="What did you build, what tools did you use, and what outcome did it achieve?"></textarea></label>
+                            <button class="feature-button" type="submit">Submit for Admin Approval</button>
+                        </form>
+                    </section>
+                    <section class="feature-panel project-showcase-panel">
+                        <div class="panel-heading"><div><span class="section-kicker">APPROVED SHOWCASE</span><h2>Alumni Projects</h2></div></div>
+                        <div id="projectList" class="feature-list project-cover-grid" aria-live="polite"></div>
+                        <div class="feature-subsection"><span class="section-kicker">MY SUBMISSIONS</span><div id="myProjectSubmissions" class="feature-list" aria-live="polite"></div></div>
+                    </section>
+                </div>
             </section>
             <section class="community-tab-panel" id="safetyPanel" role="tabpanel" aria-labelledby="safetyTab" data-community-panel="safety" hidden>
-                <section class="feature-panel">
-                    <div class="panel-heading"><div><span class="section-kicker">COMPANY SAFETY REVIEWS</span><h2>Workplace Insights</h2></div><a class="feature-button secondary" href="safety.html">Browse &amp; Review Companies</a></div>
-                    <p class="feature-muted">Anonymous review option, practical safety tags, and workplace notes shared by alumni.</p>
-                    <div id="safetyPreviewList" class="community-preview-list" aria-live="polite"></div>
-                </section>
+                <div class="community-panel-grid tab-card-grid">
+                    <section class="feature-panel">
+                        <div class="panel-heading"><div><span class="section-kicker">WORKPLACE FEEDBACK</span><h2>Share Safety &amp; Culture Notes</h2></div></div>
+                        <form id="companySafetyForm" class="feature-form">
+                            <label>Company or team name<input id="companySafetyName" required maxlength="100" placeholder="Company or team"></label>
+                            <label>Safety / culture feedback<textarea id="companySafetyNotes" rows="5" required maxlength="600" placeholder="Share respectful culture, clear boundaries, support, or concerns"></textarea></label>
+                            <label>Safety rating (1–5)<select id="companySafetyRating"><option value="5">5 - Excellent support</option><option value="4">4 - Good</option><option value="3">3 - Mixed</option><option value="2">2 - Concerning</option><option value="1">1 - Unsafe</option></select></label>
+                            <button class="feature-button" type="submit">Share Safety Note</button>
+                        </form>
+                    </section>
+                    <section class="feature-panel">
+                        <div class="panel-heading"><div><span class="section-kicker">COMMUNITY SAFETY</span><h2>Workplace Insights</h2></div><a class="feature-button secondary" href="safety.html">Browse Companies</a></div>
+                        <p class="feature-muted">Share practical workplace guidance while protecting personal details and colleagues.</p>
+                        <div id="safetyPreviewList" class="community-preview-list" aria-live="polite"></div>
+                    </section>
+                </div>
             </section>
             <footer class="dashboard-footer"><span>A community of Pakistani women building the future of technology.</span><span>© 2026 AuratTech | Designed &amp; Developed by Eshaal Atif</span></footer>
         </div>

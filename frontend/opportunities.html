@@ -124,10 +124,10 @@
                     <button type="button" class="opp-filter-btn" data-filter="Competition">Competition</button>
                     <button type="button" class="opp-filter-btn" data-filter="Hackathon">Hackathon</button>
                     <button type="button" class="opp-filter-btn" data-filter="Events &amp; Workshops" id="events">Events &amp; Workshops</button>
+                    <span class="opp-results-count" id="oppResultsCount">Showing 6 opportunities</span>
                 </div>
 
                 <div class="opp-controls-right">
-                    <span class="opp-results-count" id="oppResultsCount">Showing 6 opportunities</span>
                     <input
                         type="search"
                         id="oppSearchInput"
@@ -136,6 +136,7 @@
                         aria-label="Search opportunities"
                     >
                 </div>
+                <div class="opp-skill-row" id="oppSkillRow"></div>
             </section>
 
             <div id="opportunitiesEventAlert" class="feature-alert" role="status" aria-live="polite" hidden></div>
@@ -143,7 +144,7 @@
             <!-- OPPORTUNITIES CARDS GRID -->
             <section class="opp-grid" id="oppCardsGrid">
 
-                <article class="opp-card" data-category="Internship">
+                <article class="opp-card" data-category="Internship" data-city="Karachi" data-work-mode="Hybrid" data-skills="SQL|Excel|Analytics">
                     <div>
                         <div class="opp-card-top">
                             <div class="opp-icon symbol-pink">DA</div>
@@ -167,7 +168,7 @@
                     </div>
                 </article>
 
-                <article class="opp-card" data-category="Full-Time">
+                <article class="opp-card" data-category="Full-Time" data-city="Karachi" data-work-mode="Hybrid|Remote" data-skills="SQL|Python|Reporting">
                     <div>
                         <div class="opp-card-top">
                             <div class="opp-icon symbol-purple">BI</div>
@@ -191,7 +192,7 @@
                     </div>
                 </article>
 
-                <article class="opp-card" data-category="Freelance">
+                <article class="opp-card" data-category="Freelance" data-city="Remote" data-work-mode="Remote" data-skills="Freelance|Excel|Data Cleanup">
                     <div>
                         <div class="opp-card-top">
                             <div class="opp-icon symbol-gold">FR</div>
@@ -215,7 +216,7 @@
                     </div>
                 </article>
 
-                <article class="opp-card" data-category="Freelance">
+                <article class="opp-card" data-category="Freelance" data-city="Remote" data-work-mode="Remote" data-skills="Freelance|SQL|Charts">
                     <div>
                         <div class="opp-card-top">
                             <div class="opp-icon symbol-pink">SQL</div>
@@ -239,7 +240,7 @@
                     </div>
                 </article>
 
-                <article class="opp-card" data-category="Fellowship">
+                <article class="opp-card" data-category="Fellowship" data-city="Remote" data-work-mode="Remote" data-skills="Fellowship|Data|Mentorship">
                     <div>
                         <div class="opp-card-top">
                             <div class="opp-icon symbol-purple">✦</div>
@@ -263,7 +264,7 @@
                     </div>
                 </article>
 
-                <article class="opp-card" data-category="Internship">
+                <article class="opp-card" data-category="Internship" data-city="Karachi|Remote" data-work-mode="Hybrid|Remote" data-skills="Operations|Documentation|Remote">
                     <div>
                         <div class="opp-card-top">
                             <div class="opp-icon symbol-gold">OP</div>

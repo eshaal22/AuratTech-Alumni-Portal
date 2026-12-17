@@ -17,6 +17,9 @@ export interface CommunityPost {
   tags?: string[];
   company_name?: string | null;
   safety_rating?: number | null;
+  project_link?: string | null;
+  cover_image_url?: string | null;
+  track_focus?: string | null;
   upvotes: number;
   created_at: string;
 }
@@ -168,6 +171,9 @@ export async function fetchPostsByTab(tab: CommunityTab): Promise<CommunityPost[
         tags: Array.isArray(row.metadata?.tags) ? row.metadata.tags.map(String) : [],
         company_name: typeof row.metadata?.company_name === "string" ? row.metadata.company_name : null,
         safety_rating: typeof row.metadata?.safety_rating === "number" ? row.metadata.safety_rating : null,
+        project_link: typeof row.metadata?.project_link === "string" ? row.metadata.project_link : null,
+        cover_image_url: typeof row.metadata?.cover_image_url === "string" ? row.metadata.cover_image_url : null,
+        track_focus: typeof row.metadata?.track_focus === "string" ? row.metadata.track_focus : null,
         upvotes: 0,
         created_at: String(row.created_at),
       }));
@@ -195,6 +201,9 @@ export async function createCommunityPost(
         tags: payload.tags || [],
         company_name: payload.company_name || null,
         safety_rating: payload.safety_rating ?? null,
+        project_link: payload.project_link || null,
+        cover_image_url: payload.cover_image_url || null,
+        track_focus: payload.track_focus || null,
       },
     })
     .select("id, title, body, created_at")
@@ -329,7 +338,7 @@ export async function reportCommunityPost(
 export async function initCommunitySection(): Promise<void> {
   void hydratePortalHeader();
   const updatesListEl = document.querySelector<HTMLElement>(
-    "#recentUpdatesList, [data-community-list], .recent-updates-list"
+    "#recentUpdatesList, #feedList, [data-community-list], .recent-updates-list"
   );
   const ideasListEl = document.querySelector<HTMLElement>(
     "#featureIdeasList, [data-ideas-list], .feature-ideas-list"
@@ -365,19 +374,31 @@ export async function initCommunitySection(): Promise<void> {
   }
 
   async function renderTabPosts(tab: CommunityTab): Promise<void> {
-    if (!updatesListEl) return;
     const dbPosts = await fetchPostsByTab(tab);
     const posts = dbPosts.length ? dbPosts : STARTER_POSTS[tab];
+    const listByTab: Record<CommunityTab, string> = {
+      feed: "#feedList",
+      study_circles: "#studyCircleList",
+      qa: "#qaPreviewList",
+      showcase: "#projectList",
+      company_safety: "#safetyPreviewList",
+    };
+    const target = document.querySelector<HTMLElement>(listByTab[tab]) || updatesListEl;
+    if (!target) return;
 
-    updatesListEl.innerHTML = posts
+    target.innerHTML = posts
       .map(
         (post) => `
-        <div class="at-post-card" data-post-id="${escapeHtml(post.id)}" style="padding:12px 14px;border:1px solid #eadcf0;border-radius:12px;background:#fff;margin-top:10px;">
+        <div class="at-post-card" data-post-id="${escapeHtml(post.id)}">
+          ${post.cover_image_url ? `<div class="project-cover-image" style="height:150px;border-radius:10px;background-image:url('${escapeHtml(post.cover_image_url)}');background-size:cover;background-position:center;margin-bottom:10px;"></div>` : ""}
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
             <strong style="color:#4a1c6b;font-size:0.9rem;">${escapeHtml(post.title || post.author_name)}</strong>
-            <span style="font-size:0.75rem;color:#6e5a7c;">${escapeHtml(post.author_name)}${post.safety_rating ? ` · ${post.safety_rating}/5 Safe` : ""}</span>
+            <span style="font-size:0.75rem;color:#6e5a7c;">${escapeHtml(post.author_name)}${post.safety_rating ? ` · ${post.safety_rating}/5 Safety` : ""}</span>
           </div>
           <p style="margin:0;color:#2a1d35;font-size:0.86rem;line-height:1.45;">${escapeHtml(post.body)}</p>
+          ${post.track_focus ? `<span class="feature-meta">Track / cluster: ${escapeHtml(post.track_focus)}</span>` : ""}
+          ${post.project_link ? `<a class="feature-button secondary" href="${escapeHtml(post.project_link)}" target="_blank" rel="noopener noreferrer">Open Project</a>` : ""}
+          ${post.tags?.length ? `<div class="feature-tags">${post.tags.map(tag => `<span>${escapeHtml(tag)}</span>`).join("")}</div>` : ""}
           <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px;">
             <button type="button" class="at-report-post-btn" data-report-id="${escapeHtml(post.id)}" style="background:transparent;border:1px solid #e5c6d4;color:#9e1b3b;border-radius:999px;padding:3px 10px;font-size:0.74rem;cursor:pointer;">Report</button>
           </div>
@@ -386,7 +407,7 @@ export async function initCommunitySection(): Promise<void> {
       )
       .join("");
 
-    updatesListEl.querySelectorAll<HTMLButtonElement>(".at-report-post-btn").forEach((btn) => {
+    target.querySelectorAll<HTMLButtonElement>(".at-report-post-btn").forEach((btn) => {
       btn.addEventListener("click", async () => {
         const postId = btn.dataset.reportId || "";
         try {
@@ -433,6 +454,105 @@ export async function initCommunitySection(): Promise<void> {
     });
   }
 
+  const studyForm = document.querySelector<HTMLFormElement>("#studyCircleForm");
+  studyForm?.addEventListener("submit", async event => {
+    event.preventDefault();
+    const topic = (document.querySelector<HTMLInputElement>("#studyTopic")?.value || "").trim();
+    const track = (document.querySelector<HTMLInputElement>("#studyTrack")?.value || "").trim();
+    const notes = (document.querySelector<HTMLTextAreaElement>("#studyNotes")?.value || "").trim();
+    if (!topic || !notes) return;
+    await createCommunityPost({
+      author_name: currentUserName,
+      tab_category: "study_circles",
+      title: topic,
+      body: notes,
+      tags: track ? [track] : ["Study Circle"],
+      track_focus: track || null,
+    });
+    studyForm.reset();
+    await renderTabPosts("study_circles");
+  });
+
+  const qaForm = document.querySelector<HTMLFormElement>("#qaForm");
+  qaForm?.addEventListener("submit", async event => {
+    event.preventDefault();
+    const title = (document.querySelector<HTMLInputElement>("#qaTitle")?.value || "").trim();
+    const details = (document.querySelector<HTMLTextAreaElement>("#qaDetails")?.value || "").trim();
+    const tags = (document.querySelector<HTMLInputElement>("#qaTags")?.value || "")
+      .split(",").map(tag => tag.trim()).filter(Boolean);
+    if (!title || !details) return;
+    await createCommunityPost({
+      author_name: currentUserName,
+      tab_category: "qa",
+      title,
+      body: details,
+      tags,
+    });
+    qaForm.reset();
+    await renderTabPosts("qa");
+  });
+
+  const projectCoverInput = document.querySelector<HTMLInputElement>("#projectCover");
+  const projectCoverPreview = document.querySelector<HTMLElement>("#projectCoverPreview");
+  projectCoverInput?.addEventListener("input", () => {
+    if (!projectCoverPreview) return;
+    const url = projectCoverInput.value.trim();
+    if (!/^https?:\/\//i.test(url)) {
+      projectCoverPreview.innerHTML = "<span>Cover preview</span>";
+      return;
+    }
+    projectCoverPreview.innerHTML = "";
+    const image = document.createElement("img");
+    image.src = url;
+    image.alt = "Project cover preview";
+    image.addEventListener("error", () => {
+      if (projectCoverPreview) projectCoverPreview.innerHTML = "<span>Cover preview unavailable</span>";
+    });
+    projectCoverPreview.appendChild(image);
+  });
+
+  const projectForm = document.querySelector<HTMLFormElement>("#projectForm");
+  projectForm?.addEventListener("submit", async event => {
+    event.preventDefault();
+    const title = (document.querySelector<HTMLInputElement>("#projectTitle")?.value || "").trim();
+    const projectLink = (document.querySelector<HTMLInputElement>("#projectLink")?.value || "").trim();
+    const coverImageUrl = (document.querySelector<HTMLInputElement>("#projectCover")?.value || "").trim();
+    const summary = (document.querySelector<HTMLTextAreaElement>("#projectDescription")?.value || "").trim();
+    if (!title || !projectLink || !summary) return;
+    await createCommunityPost({
+      author_name: currentUserName,
+      tab_category: "showcase",
+      title,
+      body: summary,
+      tags: ["Project Showcase"],
+      project_link: projectLink,
+      cover_image_url: coverImageUrl || null,
+    });
+    projectForm.reset();
+    if (projectCoverPreview) projectCoverPreview.innerHTML = "<span>Cover preview</span>";
+    await renderTabPosts("showcase");
+  });
+
+  const safetyForm = document.querySelector<HTMLFormElement>("#companySafetyForm");
+  safetyForm?.addEventListener("submit", async event => {
+    event.preventDefault();
+    const companyName = (document.querySelector<HTMLInputElement>("#companySafetyName")?.value || "").trim();
+    const notes = (document.querySelector<HTMLTextAreaElement>("#companySafetyNotes")?.value || "").trim();
+    const rating = Number(document.querySelector<HTMLSelectElement>("#companySafetyRating")?.value || "5");
+    if (!companyName || !notes) return;
+    await createCommunityPost({
+      author_name: "Anonymous Alumna",
+      tab_category: "company_safety",
+      title: `${companyName} Workplace Safety Note`,
+      body: notes,
+      tags: ["Safety", "Culture"],
+      company_name: companyName,
+      safety_rating: rating,
+    });
+    safetyForm.reset();
+    await renderTabPosts("company_safety");
+  });
+
   const tabButtons = Array.from(
     document.querySelectorAll<HTMLElement>('button, [role="tab"], a')
   ).filter((el) => TAB_MAP.some((t) => el.textContent?.trim() === t.label));
@@ -448,6 +568,18 @@ export async function initCommunitySection(): Promise<void> {
         const isActive = b.textContent?.trim() === matched.label;
         b.classList.toggle("active", isActive);
         b.setAttribute("aria-selected", String(isActive));
+      });
+
+      document.querySelectorAll<HTMLElement>("[data-community-panel]").forEach(panel => {
+        const panelKey = panel.dataset.communityPanel;
+        const activeKey = matched.key === "study_circles"
+          ? "study"
+          : matched.key === "company_safety"
+            ? "safety"
+            : matched.key === "showcase"
+              ? "projects"
+              : matched.key;
+        panel.hidden = panelKey !== activeKey;
       });
 
       if (postTextarea) {
