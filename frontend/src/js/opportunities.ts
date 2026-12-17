@@ -10,6 +10,12 @@ const searchInput = document.getElementById("oppSearchInput") as HTMLInputElemen
 const resultsCount = document.getElementById("oppResultsCount");
 const eventAlert = document.getElementById("opportunitiesEventAlert");
 const filterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>("#oppFilterTabs .opp-filter-btn"));
+const workModeSelect = document.createElement("select");
+const skillSelect = document.createElement("select");
+const citySelect = document.createElement("select");
+let workModeFilter = "all";
+let skillFilter = "all";
+let cityFilter = "all";
 let currentUserId = "";
 let activeCategory = "All";
 let content: PortalContent[] = [];
@@ -33,6 +39,8 @@ function appendOpportunity(item: PortalContent) {
     const category = getMetadataText(item, "category", "Job");
     const tags = Array.isArray(item.metadata.tags) ? item.metadata.tags.map(String) : [];
     const link = safeHttpUrl(item.metadata.link);
+    const city = getMetadataText(item, "city", "");
+    const skills = Array.isArray(item.metadata.tags) ? item.metadata.tags.map(String) : [];
     const card = document.createElement("article");
     card.className = "opp-card";
     card.dataset.category = category;
@@ -40,6 +48,8 @@ function appendOpportunity(item: PortalContent) {
     card.dataset.supabaseCard = "true";
     card.dataset.organization = getMetadataText(item, "organization");
     card.dataset.workMode = getMetadataText(item, "work_mode");
+    card.dataset.city = city;
+    card.dataset.skills = skills.join("|");
     card.dataset.link = link;
     card.innerHTML = `
         <div><div class="opp-card-top"><div class="opp-icon symbol-pink">${escapeHtml(category.slice(0, 2).toUpperCase())}</div><div><span class="opp-type-tag">${escapeHtml(category.toUpperCase())} · VERIFIED</span><h3>${escapeHtml(item.title)}</h3><p class="opp-meta">${escapeHtml(getMetadataText(item, "organization"))} · ${escapeHtml(getMetadataText(item, "work_mode", "Work mode not specified"))}</p></div></div><p class="opp-summary">${escapeHtml(item.body)}</p></div>
@@ -74,7 +84,15 @@ function renderFilteredCards() {
         const categoryMatches = activeCategory.toLowerCase() === "all" ||
             normalizeCategory(card.dataset.category || "") === normalizeCategory(activeCategory);
         const searchMatches = !query || (card.textContent || "").toLowerCase().includes(query);
-        card.hidden = !(categoryMatches && searchMatches);
+        const workModeMatches = workModeFilter === "all"
+            || (card.dataset.workMode || "").toLowerCase() === workModeFilter.toLowerCase()
+            || (card.dataset.workMode || "").toLowerCase().includes(workModeFilter.toLowerCase());
+        const skillMatches = skillFilter === "all"
+            || (card.dataset.skills || "").split("|").some(skill => skill.toLowerCase() === skillFilter.toLowerCase());
+        const cityMatches = cityFilter === "all"
+            || (card.dataset.city || "").toLowerCase() === cityFilter.toLowerCase()
+            || (card.textContent || "").toLowerCase().includes(cityFilter.toLowerCase());
+        card.hidden = !(categoryMatches && searchMatches && workModeMatches && skillMatches && cityMatches);
         if (!card.hidden) visibleCount += 1;
     });
     if (resultsCount) {
@@ -111,6 +129,70 @@ function renderOpportunityMatchBadges() {
         badge.setAttribute("aria-label", `Profile match score ${matchScore}%`);
         badge.textContent = `Match: ${matchScore}%`;
         tagContainer.appendChild(badge);
+    });
+}
+
+function setupOpportunityFilters(): void {
+    const controls = document.querySelector<HTMLElement>(".opp-controls-right");
+    if (!controls) return;
+    if (document.getElementById("oppWorkModeFilter")) return;
+
+    const filters = [
+        { select: workModeSelect, label: "All Work Modes", filter: "oppWorkModeFilter" },
+        { select: skillSelect, label: "All Skills", filter: "oppSkillFilter" },
+        { select: citySelect, label: "All Cities", filter: "oppCityFilter" }
+    ];
+    filters.forEach(({ select, label, filter }) => {
+        select.id = filter;
+        select.className = "opp-filter-select";
+        select.setAttribute("aria-label", label);
+        const option = document.createElement("option");
+        option.value = "all";
+        option.textContent = label;
+        select.appendChild(option);
+        controls.prepend(select);
+    });
+
+    const workModes = Array.from(new Set(content
+        .filter(item => item.type === "opportunity")
+        .map(item => getMetadataText(item, "work_mode"))
+        .filter(Boolean))).sort();
+    const skills = Array.from(new Set(content
+        .filter(item => item.type === "opportunity")
+        .flatMap(item => Array.isArray(item.metadata.tags) ? item.metadata.tags.map(String) : [])
+        .filter(Boolean))).sort();
+    const cities = Array.from(new Set(content
+        .filter(item => item.type === "opportunity")
+        .map(item => getMetadataText(item, "city"))
+        .filter(Boolean))).sort();
+
+    function fillSelect(select: HTMLSelectElement, values: string[], allLabel: string): void {
+        select.querySelectorAll("option:not(:first-child)").forEach(option => option.remove());
+        values.forEach(value => {
+            const option = document.createElement("option");
+            option.value = value;
+            option.textContent = value;
+            select.appendChild(option);
+        });
+        if (!values.length) {
+            select.title = allLabel;
+        }
+    }
+    fillSelect(workModeSelect, workModes, "All Work Modes");
+    fillSelect(skillSelect, skills, "All Skills");
+    fillSelect(citySelect, cities, "All Cities");
+
+    workModeSelect.addEventListener("change", () => {
+        workModeFilter = workModeSelect.value;
+        renderFilteredCards();
+    });
+    skillSelect.addEventListener("change", () => {
+        skillFilter = skillSelect.value;
+        renderFilteredCards();
+    });
+    citySelect.addEventListener("change", () => {
+        cityFilter = citySelect.value;
+        renderFilteredCards();
     });
 }
 
@@ -161,6 +243,7 @@ async function loadOpportunities() {
         return;
     }
     content = (data || []) as PortalContent[];
+    setupOpportunityFilters();
     const eventItems = content.filter(item => item.type === "event" && new Date(getMetadataText(item, "starts_at")).getTime() >= Date.now());
     const eventIds = eventItems.map(item => item.id);
     const opportunityIds = content.filter(item => item.type === "opportunity").map(item => item.id);

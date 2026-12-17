@@ -1086,3 +1086,91 @@ a {
         text-align: center;
     }
 }
+
+body[data-theme="dark"] {
+    --cream: #160B1E;
+    --white: #FFFDF9;
+    --text: #F3ECF8;
+    --muted: #CDBFD2;
+    --border: rgba(255, 253, 249, 0.10);
+    --deep-purple: #FFFDF9;
+}
+
+body[data-theme="dark"] .filter-card,
+body[data-theme="dark"] .alumni-card,
+body[data-theme="dark"] .profile-modal,
+body[data-theme="dark"] .modal-card,
+body[data-theme="dark"] .topbar,
+body[data-theme="dark"] .alumni-grid,
+body[data-theme="dark"] .dashboard-footer {
+    background: #221130;
+    color: #FFFDF9;
+    border-color: rgba(255, 253, 249, 0.10);
+}
+
+body[data-theme="dark"] .topbar {
+    background: rgba(34, 17, 48, 0.94) !important;
+}
+
+body[data-theme="dark"] .filter-field label,
+body[data-theme="dark"] .filter-meta-row,
+body[data-theme="dark"] .alumni-card h3,
+body[data-theme="dark"] .alumni-role,
+body[data-theme="dark"] .modal-alumni-name,
+body[data-theme="dark"] .modal-role,
+body[data-theme="dark"] .topbar-user strong,
+body[data-theme="dark"] .breadcrumb strong {
+    color: #FFFDF9;
+}
+
+body[data-theme="dark"] .filter-field input,
+body[data-theme="dark"] .filter-field select,
+body[data-theme="dark"] .filter-card input,
+body[data-theme="dark"] .filter-card select,
+body[data-theme="dark"] .modal-card input,
+body[data-theme="dark"] .modal-card select {
+    background: #160B1E;
+    border: 1px solid rgba(255, 253, 249, 0.14);
+    color: #FFFDF9;
+    -webkit-text-fill-color: #FFFDF9;
+}
+
+body[data-theme="dark"] .filter-field input::placeholder,
+body[data-theme="dark"] .filter-card input::placeholder,
+body[data-theme="dark"] .modal-card input::placeholder {
+    color: #CDBFD2;
+    opacity: 1;
+}
+
+body[data-theme="dark"] select option,
+body[data-theme="dark"] select optgroup {
+    background: #221130;
+    color: #FFFDF9;
+}
+
+body[data-theme="dark"] .alumni-meta,
+body[data-theme="dark"] .alumni-meta span,
+body[data-theme="dark"] .modal-info-row,
+body[data-theme="dark"] .modal-info-row span,
+body[data-theme="dark"] .modal-bio,
+body[data-theme="dark"] .topbar-user span,
+body[data-theme="dark"] .breadcrumb span,
+body[data-theme="dark"] .directory-count,
+body[data-theme="dark"] .results-summary {
+    color: #F3ECF8;
+}
+
+body[data-theme="dark"] .skill-tag,
+body[data-theme="dark"] .cluster-badge,
+body[data-theme="dark"] .modal-cluster-tag,
+body[data-theme="dark"] .demo-pill {
+    background: #321047;
+    color: #FFFDF9;
+    border-color: rgba(233, 184, 76, 0.28);
+}
+
+body[data-theme="dark"] .view-profile-btn,
+body[data-theme="dark"] .primary-action,
+body[data-theme="dark"] .secondary-action {
+    color: #FFFDF9;
+}

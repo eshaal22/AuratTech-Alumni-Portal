@@ -51,6 +51,26 @@ const STARTER_POSTS: Record<CommunityTab, CommunityPost[]> = {
       upvotes: 4,
       created_at: new Date().toISOString(),
     },
+    {
+      id: "seed-feed-2",
+      author_name: "AuratTech Career Circle",
+      tab_category: "feed",
+      title: "Portfolio Review Circle",
+      body: "A new peer review circle is open for portfolio case studies, resumes, and interview preparation.",
+      tags: ["Career", "Portfolio"],
+      upvotes: 8,
+      created_at: new Date().toISOString(),
+    },
+    {
+      id: "seed-feed-3",
+      author_name: "AuratTech Mentorship Team",
+      tab_category: "feed",
+      title: "September Community Check-In",
+      body: "Share your latest milestone and connect with an alumna who can help with your next career step.",
+      tags: ["Mentorship", "Community"],
+      upvotes: 6,
+      created_at: new Date().toISOString(),
+    },
   ],
   study_circles: [
     {
@@ -153,7 +173,8 @@ export async function fetchPostsByTab(tab: CommunityTab): Promise<CommunityPost[
       }));
   }
 
-  return readLocal<CommunityPost>(LOCAL_POSTS_KEY).filter((p) => p.tab_category === tab);
+  const localPosts = readLocal<CommunityPost>(LOCAL_POSTS_KEY).filter((p) => p.tab_category === tab);
+  return localPosts.length ? localPosts : STARTER_POSTS[tab];
 }
 
 export async function createCommunityPost(
@@ -203,13 +224,20 @@ export async function fetchFeatureIdeas(): Promise<FeatureIdea[]> {
     .order("created_at", { ascending: false });
 
   if (!error && Array.isArray(data)) {
-    return data.map((row) => ({
+    const liveIdeas = data.map((row) => ({
       id: String(row.id),
       idea_text: String(row.title || ""),
       votes: typeof row.metadata?.votes === "number" ? row.metadata.votes : 1,
     })).sort((a, b) => b.votes - a.votes);
+    if (liveIdeas.length) return liveIdeas;
   }
-  return readLocal<FeatureIdea>(LOCAL_IDEAS_KEY);
+  const localIdeas = readLocal<FeatureIdea>(LOCAL_IDEAS_KEY);
+  if (localIdeas.length) return localIdeas;
+  return [
+    { id: "seed-idea-1", idea_text: "Add a mentor matching calendar", votes: 12 },
+    { id: "seed-idea-2", idea_text: "Create monthly project showcase challenges", votes: 9 },
+    { id: "seed-idea-3", idea_text: "Add saved filters for opportunities", votes: 7 },
+  ];
 }
 
 export async function createFeatureIdea(ideaText: string): Promise<FeatureIdea> {

@@ -31,6 +31,42 @@ export function formatTodayDate(): void {
     document.querySelectorAll<HTMLElement>(".topbar-date, #currentDate, #communityDate, #eventsDate, #adminDate").forEach(element => {
         element.textContent = dateText;
     });
+    initPortalTheme();
+}
+
+export function initPortalTheme(): void {
+    const savedTheme = localStorage.getItem("aurattech-theme");
+    const isDark = savedTheme
+        ? savedTheme === "dark"
+        : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    applyPortalTheme(isDark);
+
+    if (document.querySelector(".at-theme-toggle")) return;
+    const topbarRight = document.querySelector<HTMLElement>(".topbar-right");
+    if (!topbarRight) return;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "at-theme-toggle";
+    button.setAttribute("aria-label", "Toggle dark mode");
+    button.setAttribute("aria-pressed", String(isDark));
+    button.innerHTML = `<span class="at-theme-icon" aria-hidden="true">${isDark ? "☾" : "☀"}</span><span class="at-theme-label">${isDark ? "Dark" : "Light"}</span>`;
+    button.addEventListener("click", () => {
+        const dark = document.body.dataset.theme !== "dark";
+        applyPortalTheme(dark);
+    });
+    topbarRight.prepend(button);
+}
+
+function applyPortalTheme(isDark: boolean): void {
+    document.body.dataset.theme = isDark ? "dark" : "light";
+    localStorage.setItem("aurattech-theme", isDark ? "dark" : "light");
+    document.querySelectorAll<HTMLElement>(".at-theme-toggle").forEach(button => {
+        button.setAttribute("aria-pressed", String(isDark));
+        const icon = button.querySelector<HTMLElement>(".at-theme-icon");
+        const label = button.querySelector<HTMLElement>(".at-theme-label");
+        if (icon) icon.textContent = isDark ? "☾" : "☀";
+        if (label) label.textContent = isDark ? "Dark" : "Light";
+    });
 }
 
 export async function hydratePortalHeader(): Promise<void> {

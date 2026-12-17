@@ -32,7 +32,6 @@ type AlumniRecord = {
     bio: string;
     linkedin: string;
     workMode: string;
-    openToWork: boolean;
 };
 
 const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) as T | null;
@@ -40,8 +39,6 @@ const searchInput = byId<HTMLInputElement>("searchInput");
 const cityFilter = byId<HTMLSelectElement>("cityFilter");
 const clusterFilter = byId<HTMLSelectElement>("clusterFilter");
 const skillFilter = byId<HTMLSelectElement>("skillFilter");
-const workModeFilter = byId<HTMLSelectElement>("workModeFilter");
-const openToWorkToggle = byId<HTMLButtonElement>("openToWorkToggle");
 const sortSelect = byId<HTMLSelectElement>("sortSelect");
 const alumniGrid = byId<HTMLDivElement>("alumniGrid");
 const emptyState = byId<HTMLElement>("emptyState");
@@ -51,7 +48,6 @@ const demoNoticeText = byId<HTMLElement>("demoNoticeText");
 const profileModal = byId<HTMLElement>("profileModal");
 let alumni: AlumniRecord[] = [];
 let currentUserId = "";
-let openTo: string[] = [];
 let currentMatchProfile: MatchProfile = {};
 
 function initials(name: string) {
@@ -59,7 +55,7 @@ function initials(name: string) {
 }
 
 function normalizeCluster(value: string | null) {
-    return value?.match(/[1-6]/)?.[0] || "";
+    return value?.match(/[1-5]/)?.[0] || "";
 }
 
 function toRecord(profile: AlumniProfile): AlumniRecord {
@@ -76,8 +72,7 @@ function toRecord(profile: AlumniProfile): AlumniRecord {
         skills: Array.from(new Set([...skills, track].map(value => value.trim()).filter(Boolean))),
         bio: String(profile.bio || "").trim(),
         linkedin: safeHttpUrl(profile.linkedin_url),
-        workMode: String(profile.work_mode || "").trim(),
-        openToWork: Array.isArray(profile.open_to) && profile.open_to.includes("Opportunities")
+        workMode: String(profile.work_mode || "").trim()
     };
 }
 
@@ -97,16 +92,12 @@ function filteredAlumni() {
     const query = searchInput?.value.trim().toLowerCase() || "";
     const city = cityFilter?.value || "all";
     const cluster = clusterFilter?.value || "all";
-    const skill = skillFilter?.value || "all";
-    const mode = workModeFilter?.value || "all";
-    const openOnly = byId<HTMLInputElement>("openToWorkOnly")?.checked || false;
+    const track = skillFilter?.value || "all";
     const sort = sortSelect?.value || "name-asc";
     const filtered = alumni.filter(person => {
         if (city !== "all" && person.city !== city) return false;
         if (cluster !== "all" && person.cluster !== cluster) return false;
-        if (mode !== "all" && person.workMode !== mode) return false;
-        if (skill !== "all" && !person.skills.some(value => value.toLowerCase() === skill.toLowerCase())) return false;
-        if (openOnly && !person.openToWork) return false;
+        if (track !== "all" && person.track.toLowerCase() !== track.toLowerCase()) return false;
         const searchable = [person.fullName, person.role, person.university, person.city, person.track, ...person.skills].join(" ").toLowerCase();
         return !query || searchable.includes(query);
     });
@@ -193,23 +184,6 @@ function renderAlumni() {
     alumniGrid.hidden = list.length === 0;
 }
 
-async function setOpenToWork(enabled: boolean) {
-    const previous = openTo;
-    openTo = enabled
-        ? Array.from(new Set([...openTo, "Opportunities"]))
-        : openTo.filter(value => value !== "Opportunities");
-    const { error } = await supabase.from("profiles").update({ open_to: openTo }).eq("id", currentUserId);
-    if (error) {
-        openTo = previous;
-        if (resultsSummary) resultsSummary.textContent = error.message;
-        return;
-    }
-    openToWorkToggle?.setAttribute("aria-pressed", String(enabled));
-    if (openToWorkToggle) openToWorkToggle.textContent = `Open to work: ${enabled ? "On" : "Off"}`;
-    alumni = alumni.map(person => person.id === currentUserId ? { ...person, openToWork: enabled } : person);
-    renderAlumni();
-}
-
 async function initDirectory() {
     void hydratePortalHeader();
     const { data: userData, error: authError } = await supabase.auth.getUser();
@@ -227,7 +201,6 @@ async function initDirectory() {
         .eq("id", currentUserId)
         .maybeSingle();
     if (currentError) throw currentError;
-    openTo = Array.isArray(currentProfile?.open_to) ? currentProfile.open_to : [];
     currentMatchProfile = {
         skills: Array.isArray(currentProfile?.skills)
             ? currentProfile.skills.filter((value: unknown): value is string => typeof value === "string")
@@ -253,18 +226,32 @@ async function initDirectory() {
         .order("full_name");
     if (error) throw error;
     alumni = ((data || []) as AlumniProfile[]).map(toRecord);
-    fillOptions(cityFilter, Array.from(new Set(alumni.map(person => person.city).filter(Boolean))).sort());
-    fillOptions(clusterFilter, Array.from(new Set(alumni.map(person => person.cluster).filter(Boolean))).sort());
-    fillOptions(skillFilter, Array.from(new Set(alumni.flatMap(person => person.skills))).sort());
-    fillOptions(workModeFilter, Array.from(new Set(alumni.map(person => person.workMode).filter(Boolean))).sort());
+    const majorCities = ["Karachi", "Lahore", "Islamabad", "Rawalpindi", "Peshawar", "Quetta", "Multan", "Faisalabad", "Hyderabad", "Sialkot", "Skardu", "Gilgit"];
+    const recordCities = alumni.map(person => person.city).filter(Boolean);
+    fillOptions(cityFilter, Array.from(new Set([...majorCities, ...recordCities])).sort((a, b) => a.localeCompare(b)));
+    if (clusterFilter) {
+        clusterFilter.innerHTML = '<option value="all">All Clusters</option>';
+        for (let cluster = 1; cluster <= 5; cluster += 1) {
+            const option = document.createElement("option");
+            option.value = String(cluster);
+            option.textContent = `Cluster ${cluster}`;
+            clusterFilter.appendChild(option);
+        }
+    }
+    if (skillFilter) {
+        skillFilter.innerHTML = '<option value="all">All Tracks</option>';
+        ["AI Engineering", "Data Analytics", "Data Engineering"].forEach(track => {
+            const option = document.createElement("option");
+            option.value = track;
+            option.textContent = track;
+            skillFilter.appendChild(option);
+        });
+    }
     if (demoNoticeText) {
         demoNoticeText.hidden = false;
         demoNoticeText.textContent = "Only approved alumni with complete profiles appear here.";
     }
-    openToWorkToggle?.setAttribute("aria-pressed", String(openTo.includes("Opportunities")));
-    if (openToWorkToggle) openToWorkToggle.textContent = `Open to work: ${openTo.includes("Opportunities") ? "On" : "Off"}`;
-    openToWorkToggle?.addEventListener("click", () => void setOpenToWork(!openTo.includes("Opportunities")));
-    [searchInput, cityFilter, clusterFilter, skillFilter, workModeFilter, sortSelect, byId<HTMLInputElement>("openToWorkOnly")]
+    [searchInput, cityFilter, clusterFilter, skillFilter, sortSelect]
         .forEach(element => {
             element?.addEventListener("input", renderAlumni);
             element?.addEventListener("change", renderAlumni);
@@ -295,11 +282,9 @@ function closeProfile() {
 
 function resetFilters() {
     if (searchInput) searchInput.value = "";
-    [cityFilter, clusterFilter, skillFilter, workModeFilter].forEach(select => {
+    [cityFilter, clusterFilter, skillFilter].forEach(select => {
         if (select) select.value = "all";
     });
-    const openOnly = byId<HTMLInputElement>("openToWorkOnly");
-    if (openOnly) openOnly.checked = false;
     if (sortSelect) sortSelect.value = "name-asc";
     renderAlumni();
 }

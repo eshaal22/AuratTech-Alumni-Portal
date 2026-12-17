@@ -924,3 +924,178 @@ body {
         grid-template-columns: 1fr;
     }
 }
+
+/* Profile Setup dark-mode surfaces */
+body[data-theme="dark"] {
+    --deep: #FFFDF9;
+    --text: #F3E8FA;
+    --muted: #C9B8D9;
+    --cream: #160B1E;
+    background:
+        radial-gradient(circle at 12% 14%, rgba(233, 184, 76, 0.055), transparent 34%),
+        radial-gradient(circle at 88% 82%, rgba(217, 43, 123, 0.055), transparent 38%),
+        #160B1E;
+    color: #F3E8FA;
+}
+
+body[data-theme="dark"] .setup-container,
+body[data-theme="dark"] .setup-form {
+    color: #F3E8FA;
+}
+
+body[data-theme="dark"] .progress-card,
+body[data-theme="dark"] .form-card {
+    background: #221130;
+    border: 1px solid rgba(233, 184, 76, 0.22);
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.20),
+        0 16px 36px rgba(0, 0, 0, 0.24);
+}
+
+body[data-theme="dark"] .progress-label,
+body[data-theme="dark"] .progress-label strong,
+body[data-theme="dark"] .card-header h2,
+body[data-theme="dark"] .photo-meta h3,
+body[data-theme="dark"] .onboarding-step-label {
+    color: #FFFDF9;
+}
+
+body[data-theme="dark"] .progress-hint,
+body[data-theme="dark"] .card-header p,
+body[data-theme="dark"] .photo-meta p,
+body[data-theme="dark"] .photo-meta small,
+body[data-theme="dark"] .chip-label,
+body[data-theme="dark"] #resumeStatus {
+    color: #C9B8D9;
+}
+
+body[data-theme="dark"] .progress-track {
+    background: #160B1E;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+body[data-theme="dark"] .progress-badge,
+body[data-theme="dark"] .step-num {
+    background: #321047;
+    border-color: rgba(233, 184, 76, 0.32);
+    color: #F6CC75;
+}
+
+body[data-theme="dark"] .photo-row {
+    background: #1F0F2B;
+    border: 1px dashed rgba(233, 184, 76, 0.38);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+
+body[data-theme="dark"] .photo-circle {
+    background: #160B1E;
+    border: 2px solid #E9B84C;
+    color: #FFFDF9;
+}
+
+body[data-theme="dark"] .upload-btn,
+body[data-theme="dark"] .draft-bio-btn {
+    background: #D92B7B;
+    border: 1px solid #D92B7B;
+    color: #FFFDF9;
+    box-shadow: 0 8px 18px rgba(217, 43, 123, 0.18);
+    transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+body[data-theme="dark"] .upload-btn:hover,
+body[data-theme="dark"] .draft-bio-btn:hover {
+    transform: translateY(-1px);
+    background: #E23786;
+    box-shadow: 0 10px 22px rgba(217, 43, 123, 0.24);
+}
+
+body[data-theme="dark"] .field label,
+body[data-theme="dark"] .field label span,
+body[data-theme="dark"] .chip-label,
+body[data-theme="dark"] .chip {
+    color: #F3E8FA;
+}
+
+body[data-theme="dark"] .field input,
+body[data-theme="dark"] .field select,
+body[data-theme="dark"] .field textarea {
+    background: #160B1E;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #FFFDF9;
+    -webkit-text-fill-color: #FFFDF9;
+}
+
+body[data-theme="dark"] .field input::placeholder,
+body[data-theme="dark"] .field textarea::placeholder {
+    color: #A693B8;
+    opacity: 1;
+}
+
+body[data-theme="dark"] .field select option,
+body[data-theme="dark"] .field select optgroup {
+    background: #221130;
+    color: #FFFDF9;
+}
+
+body[data-theme="dark"] .field input:focus,
+body[data-theme="dark"] .field select:focus,
+body[data-theme="dark"] .field textarea:focus {
+    border-color: #D92B7B;
+    box-shadow:
+        0 0 0 3px rgba(217, 43, 123, 0.16),
+        0 5px 14px rgba(217, 43, 123, 0.10);
+}
+
+body[data-theme="dark"] .onboarding-actions .save-btn.secondary {
+    background: #160B1E;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #F3E8FA;
+}
+
+body[data-theme="dark"] .save-btn {
+    border: 1px solid #D92B7B;
+    background: #D92B7B;
+    color: #FFFDF9;
+}
+
+body[data-theme="dark"] .save-btn:hover,
+body[data-theme="dark"] .save-btn.secondary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px rgba(217, 43, 123, 0.18);
+}
+
+body[data-theme="dark"] .chip {
+    background: #160B1E;
+    border: 1px solid rgba(233, 184, 75, 0.30);
+    color: #F3E8FA;
+}
+
+body[data-theme="dark"] .chip:has(input:checked) {
+    background: #D92B7B;
+    border-color: rgba(233, 184, 75, 0.38);
+    color: #FFFDF9;
+}
+
+body[data-theme="dark"] .message {
+    color: #F3E8FA;
+}
+
+body[data-theme="dark"] .message:empty {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body[data-theme="dark"] .upload-btn,
+    body[data-theme="dark"] .draft-bio-btn,
+    body[data-theme="dark"] .save-btn,
+    body[data-theme="dark"] .save-btn.secondary {
+        transition: none;
+    }
+
+    body[data-theme="dark"] .upload-btn:hover,
+    body[data-theme="dark"] .draft-bio-btn:hover,
+    body[data-theme="dark"] .save-btn:hover,
+    body[data-theme="dark"] .save-btn.secondary:hover {
+        transform: none;
+    }
+}

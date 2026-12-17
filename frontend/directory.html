@@ -107,9 +107,6 @@
                                 <a href="profile-setup.html?mode=edit" class="primary-action">
                                     Update My Profile <span>→</span>
                                 </a>
-                                <button type="button" id="openToWorkToggle" class="secondary-action" aria-pressed="false">
-                                    Open to work: Off
-                                </button>
                                 <button type="button" id="resetFiltersBtn" class="secondary-action">
                                     Reset Filters
                                 </button>
@@ -157,7 +154,7 @@
                         </div>
 
                         <div class="filter-field">
-                            <label for="clusterFilter">Cluster (1–6)</label>
+                            <label for="clusterFilter">Cluster (1–5)</label>
                             <select id="clusterFilter">
                                 <option value="all">All Clusters</option>
                                 <option value="1">Cluster 1</option>
@@ -165,24 +162,16 @@
                                 <option value="3">Cluster 3</option>
                                 <option value="4">Cluster 4</option>
                                 <option value="5">Cluster 5</option>
-                                <option value="6">Cluster 6</option>
                             </select>
                         </div>
 
                         <div class="filter-field">
-                            <label for="skillFilter">Skill / Track</label>
+                            <label for="skillFilter">Track</label>
                             <select id="skillFilter">
-                                <option value="all">All Skills</option>
-                            </select>
-                        </div>
-
-                        <div class="filter-field">
-                            <label for="workModeFilter">Work Mode</label>
-                            <select id="workModeFilter">
-                                <option value="all">All Work Modes</option>
-                                <option value="Remote">Remote</option>
-                                <option value="Hybrid">Hybrid</option>
-                                <option value="On-site">On-site</option>
+                                <option value="all">All Tracks</option>
+                                <option value="AI Engineering">AI Engineering</option>
+                                <option value="Data Analytics">Data Analytics</option>
+                                <option value="Data Engineering">Data Engineering</option>
                             </select>
                         </div>
 
@@ -191,8 +180,8 @@
                             <select id="sortSelect">
                                 <option value="name-asc">Name (A–Z)</option>
                                 <option value="name-desc">Name (Z–A)</option>
-                                <option value="cluster-asc">Cluster (1 to 6)</option>
-                                <option value="cluster-desc">Cluster (6 to 1)</option>
+                                <option value="cluster-asc">Cluster (1 to 5)</option>
+                                <option value="cluster-desc">Cluster (5 to 1)</option>
                                 <option value="city-asc">City (A–Z)</option>
                             </select>
                         </div>

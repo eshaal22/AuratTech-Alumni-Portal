@@ -275,7 +275,23 @@
 .community-panel-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
+    align-items: stretch;
+    gap: 20px;
+}
+
+#feedPanel.community-panel-grid .feature-panel {
+    height: 100%;
+    margin: 0;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    padding: 22px;
+    border-radius: 16px;
+}
+
+#feedPanel.community-panel-grid .feature-list {
+    flex: 1;
 }
 
 .community-preview-list {
@@ -313,6 +329,10 @@
 
 .community-tab-panel .feature-panel + .feature-panel {
     margin-top: 18px;
+}
+
+#feedPanel.community-panel-grid .feature-panel + .feature-panel {
+    margin-top: 0;
 }
 
 .command-center-grid {
@@ -591,6 +611,10 @@
 
 @media (max-width: 850px) {
     .feature-grid, .admin-columns, .community-columns, .community-panel-grid, .command-center-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #feedPanel.community-panel-grid {
         grid-template-columns: 1fr;
     }
 
