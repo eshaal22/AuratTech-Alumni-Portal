@@ -390,12 +390,12 @@ export async function initCommunitySection(): Promise<void> {
       .map(
         (post) => `
         <div class="at-post-card" data-post-id="${escapeHtml(post.id)}">
-          ${post.cover_image_url ? `<div class="project-cover-image" style="height:150px;border-radius:10px;background-image:url('${escapeHtml(post.cover_image_url)}');background-size:cover;background-position:center;margin-bottom:10px;"></div>` : ""}
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
-            <strong style="color:#4a1c6b;font-size:0.9rem;">${escapeHtml(post.title || post.author_name)}</strong>
-            <span style="font-size:0.75rem;color:#6e5a7c;">${escapeHtml(post.author_name)}${post.safety_rating ? ` · ${post.safety_rating}/5 Safety` : ""}</span>
+          ${post.cover_image_url ? `<div class="project-cover-image" role="img" aria-label="${escapeHtml(post.title || "Project")} cover" style="background-image:url('${escapeHtml(post.cover_image_url)}')"></div>` : ""}
+          <div class="at-post-heading">
+            <strong>${escapeHtml(post.title || post.author_name)}</strong>
+            <span>${escapeHtml(post.author_name)}${post.safety_rating ? ` · ${post.safety_rating}/5 Safety` : ""}</span>
           </div>
-          <p style="margin:0;color:#2a1d35;font-size:0.86rem;line-height:1.45;">${escapeHtml(post.body)}</p>
+          <p class="at-post-body">${escapeHtml(post.body)}</p>
           ${post.track_focus ? `<span class="feature-meta">Track / cluster: ${escapeHtml(post.track_focus)}</span>` : ""}
           ${post.project_link ? `<a class="feature-button secondary" href="${escapeHtml(post.project_link)}" target="_blank" rel="noopener noreferrer">Open Project</a>` : ""}
           ${post.tags?.length ? `<div class="feature-tags">${post.tags.map(tag => `<span>${escapeHtml(tag)}</span>`).join("")}</div>` : ""}
@@ -492,25 +492,6 @@ export async function initCommunitySection(): Promise<void> {
     await renderTabPosts("qa");
   });
 
-  const projectCoverInput = document.querySelector<HTMLInputElement>("#projectCover");
-  const projectCoverPreview = document.querySelector<HTMLElement>("#projectCoverPreview");
-  projectCoverInput?.addEventListener("input", () => {
-    if (!projectCoverPreview) return;
-    const url = projectCoverInput.value.trim();
-    if (!/^https?:\/\//i.test(url)) {
-      projectCoverPreview.innerHTML = "<span>Cover preview</span>";
-      return;
-    }
-    projectCoverPreview.innerHTML = "";
-    const image = document.createElement("img");
-    image.src = url;
-    image.alt = "Project cover preview";
-    image.addEventListener("error", () => {
-      if (projectCoverPreview) projectCoverPreview.innerHTML = "<span>Cover preview unavailable</span>";
-    });
-    projectCoverPreview.appendChild(image);
-  });
-
   const projectForm = document.querySelector<HTMLFormElement>("#projectForm");
   projectForm?.addEventListener("submit", async event => {
     event.preventDefault();
@@ -529,7 +510,6 @@ export async function initCommunitySection(): Promise<void> {
       cover_image_url: coverImageUrl || null,
     });
     projectForm.reset();
-    if (projectCoverPreview) projectCoverPreview.innerHTML = "<span>Cover preview</span>";
     await renderTabPosts("showcase");
   });
 

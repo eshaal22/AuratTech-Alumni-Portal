@@ -195,10 +195,18 @@ body[data-theme="dark"] textarea::placeholder {
     opacity: 1;
 }
 
-body[data-theme="dark"] .at-post-card,
-body[data-theme="dark"] .project-cover-preview {
+body[data-theme="dark"] .at-post-card {
     background: #160B1E;
     border-color: rgba(255, 253, 249, 0.12);
+    color: #FFFDF9;
+}
+
+body[data-theme="dark"] .feature-form label,
+body[data-theme="dark"] .at-post-heading strong,
+body[data-theme="dark"] .at-post-heading span,
+body[data-theme="dark"] .at-post-body,
+body[data-theme="dark"] .feature-muted,
+body[data-theme="dark"] .feature-meta {
     color: #FFFDF9;
 }
 
