@@ -32,12 +32,27 @@ button, a {
     -webkit-tap-highlight-color: transparent;
 }
 
-/* ==========================================================
-   AGENCY-GRADE MODERN UI & MICRO-INTERACTIONS UPGRADE
-   ================================================---------- */
+/* Refined shared interactions */
 
-.sidebar, .dashboard-card, .stat-card, .opp-card, .alumni-card, .safety-card, .feature-card, .discussion-item, .opportunity-item, .login-card, .welcome-section {
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+.sidebar,
+.dashboard-card,
+.stat-card,
+.opp-card,
+.alumni-card,
+.safety-card,
+.feature-card,
+.discussion-item,
+.opportunity-item,
+.login-card,
+.welcome-section,
+.feature-panel,
+.feature-item,
+.community-preview-item {
+    transition:
+        transform 180ms ease,
+        box-shadow 180ms ease,
+        border-color 180ms ease,
+        background-color 180ms ease;
 }
 
 header.topbar, .top-nav, .dashboard-topbar, .opp-toolbar, .directory-toolbar, .safety-toolbar {
@@ -47,25 +62,33 @@ header.topbar, .top-nav, .dashboard-topbar, .opp-toolbar, .directory-toolbar, .s
 }
 
 .opp-card:hover, .alumni-card:hover, .safety-card:hover, .stat-card:hover, .feature-card:hover, .dashboard-card:hover {
-    transform: translateY(-4px) scale(1.008) !important;
-    box-shadow: 0 16px 36px rgba(50, 16, 71, 0.12), 0 0 0 1.5px rgba(233, 184, 76, 0.6) !important;
+    transform: translateY(-1px) !important;
+    box-shadow:
+        0 2px 5px rgba(50, 16, 71, 0.04),
+        0 10px 24px rgba(50, 16, 71, 0.08),
+        0 0 0 1px rgba(233, 184, 76, 0.42) !important;
 }
 
 button, .login-button, .primary-action, .opp-filter-btn, .community-tab-btn, .nav-link, .submit-btn, .save-btn, .upload-btn {
-    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    transition:
+        transform 180ms ease,
+        box-shadow 180ms ease,
+        border-color 180ms ease,
+        background-color 180ms ease,
+        color 180ms ease !important;
 }
 
 button:hover, .login-button:hover, .primary-action:hover, .submit-btn:hover, .save-btn:hover {
-    transform: translateY(-2px) scale(1.02) !important;
-    box-shadow: 0 10px 25px rgba(216, 27, 96, 0.28) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 7px 18px rgba(217, 43, 123, 0.16) !important;
 }
 
 button:active, .login-button:active, .primary-action:active {
-    transform: translateY(0) scale(0.98) !important;
+    transform: translateY(0) scale(0.995) !important;
 }
 
 .opp-filter-btn.active, .community-tab-btn.active, .login-role-tab.active {
-    box-shadow: 0 6px 20px rgba(216, 27, 96, 0.35) !important;
+    box-shadow: 0 4px 12px rgba(217, 43, 123, 0.16) !important;
     transform: translateY(-1px) !important;
 }
 
@@ -85,11 +108,73 @@ button:active, .login-button:active, .primary-action:active {
 }
 
 input:focus, select:focus, textarea:focus {
-    border-color: #D81B60 !important;
-    box-shadow: 0 0 0 4px rgba(216, 27, 96, 0.12), 0 4px 12px rgba(50, 16, 71, 0.08) !important;
+    border-color: #D92B7B !important;
+    box-shadow: 0 0 0 3px rgba(217, 43, 123, 0.10), 0 3px 8px rgba(50, 16, 71, 0.055) !important;
     outline: none !important;
 }
 
 .opp-card, .alumni-card, .safety-card, .stat-card, .feature-card, .dashboard-card, .login-card, .modal-content, .opp-toolbar, .directory-toolbar {
-    border-radius: 18px !important;
+    border-radius: 12px !important;
+}
+
+.feature-alert:empty,
+.prototype-warning:empty,
+.feature-message:empty,
+.message:empty,
+[role="status"]:empty,
+.feature-muted:empty,
+.feature-list:empty,
+.community-preview-list:empty,
+.admin-demo-hint:empty,
+.approval-welcome-status:empty {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sidebar,
+    .dashboard-card,
+    .stat-card,
+    .opp-card,
+    .alumni-card,
+    .safety-card,
+    .feature-card,
+    .discussion-item,
+    .opportunity-item,
+    .login-card,
+    .welcome-section,
+    .feature-panel,
+    .feature-item,
+    .community-preview-item,
+    button,
+    .login-button,
+    .primary-action,
+    .opp-filter-btn,
+    .community-tab-btn,
+    .nav-link,
+    .submit-btn,
+    .save-btn,
+    .upload-btn,
+    input,
+    select,
+    textarea {
+        transition: none !important;
+        animation: none !important;
+    }
+
+    .opp-card:hover,
+    .alumni-card:hover,
+    .safety-card:hover,
+    .stat-card:hover,
+    .feature-card:hover,
+    .dashboard-card:hover,
+    button:hover,
+    .login-button:hover,
+    .primary-action:hover,
+    .submit-btn:hover,
+    .save-btn:hover,
+    button:active,
+    .login-button:active,
+    .primary-action:active {
+        transform: none !important;
+    }
 }

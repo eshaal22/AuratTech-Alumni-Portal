@@ -154,25 +154,27 @@ a {
     display: flex;
     align-items: center;
     gap: 13px;
-    padding: 11px 13px;
+    min-height: 42px;
+    padding: 11px 14px;
     color: #E7DCEB;
-    border-radius: 9px;
+    border-radius: 999px;
     font-size: 12px;
     font-weight: 600;
-    transition: .2s ease;
+    transition: 180ms ease;
 }
 
 .nav-link:hover {
     color: white;
-    background: rgba(255, 255, 255, .1);
-    transform: translateX(2px);
+    background: rgba(255, 255, 255, .12);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(74, 28, 107, 0.10);
 }
 
 .nav-link.active {
     color: white;
     background: linear-gradient(95deg, var(--pink), #B81450);
-    border: 1px solid rgba(233, 184, 76, 0.55);
-    box-shadow: 0 6px 15px rgba(216, 27, 96, .28);
+    border: 1px solid rgba(233, 184, 76, 0.42);
+    box-shadow: 0 7px 18px rgba(217, 43, 123, 0.18);
 }
 
 .nav-icon {

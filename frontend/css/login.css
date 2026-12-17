@@ -153,14 +153,15 @@ body {
     margin: 20px 0 16px;
     padding: 5px;
     border: 1px solid #EADCEB;
-    border-radius: 9px;
-    background: #FFF4F8;
+    border-radius: 999px;
+    background: #FFFDF9;
+    box-shadow: 0 8px 20px rgba(74, 28, 107, 0.055);
 }
 
 .login-role-tab {
     padding: 10px 8px;
     border: 0;
-    border-radius: 7px;
+    border-radius: 999px;
     background: transparent;
     color: var(--deep);
     font-weight: 700;
@@ -169,7 +170,7 @@ body {
 }
 
 .login-role-tab.active {
-    background: linear-gradient(95deg, var(--pink), #B81450);
+    background: linear-gradient(135deg, #D92B7B, #4A1C6B);
     color: #FFFFFF;
 }
 
