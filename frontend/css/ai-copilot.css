@@ -1,0 +1,227 @@
+.at-ai-root {
+    --at-ai-magenta: #D92B7B;
+    --at-ai-plum: #4A1C6B;
+    --at-ai-deep-plum: #2E1248;
+    --at-ai-ink: #321044;
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 10000;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--at-ai-ink);
+}
+
+.at-ai-launcher {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--at-ai-magenta), var(--at-ai-plum));
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 12px 30px rgba(74, 28, 107, 0.25);
+}
+
+.at-ai-launcher:hover {
+    transform: translateY(-2px);
+}
+
+.at-ai-drawer {
+    position: absolute;
+    right: 0;
+    bottom: 60px;
+    width: 370px;
+    max-width: calc(100vw - 32px);
+    overflow: hidden;
+    border: 1px solid rgba(74, 28, 107, 0.14);
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 22px 60px rgba(50, 16, 71, 0.24);
+}
+
+.at-ai-drawer[hidden] {
+    display: none;
+}
+
+.at-ai-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 18px;
+    color: #fff;
+}
+
+.at-ai-admin .at-ai-header {
+    background: var(--at-ai-deep-plum);
+}
+
+.at-ai-alumni .at-ai-header {
+    background: linear-gradient(135deg, var(--at-ai-magenta), var(--at-ai-plum));
+}
+
+.at-ai-title {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.2;
+}
+
+.at-ai-subtitle {
+    margin: 4px 0 0;
+    font-size: 12px;
+    opacity: 0.86;
+}
+
+.at-ai-close {
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.at-ai-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 470px;
+    padding: 14px;
+    background: #fff;
+}
+
+.at-ai-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.at-ai-chip,
+.at-ai-copy,
+.at-ai-send,
+.at-draft-bio-btn {
+    border: 1px solid rgba(217, 43, 123, 0.26);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--at-ai-plum);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.at-ai-chip {
+    padding: 8px 10px;
+}
+
+.at-ai-copy {
+    align-self: flex-start;
+    padding: 7px 11px;
+}
+
+.at-ai-send {
+    padding: 0 14px;
+    background: var(--at-ai-magenta);
+    color: #fff;
+}
+
+.at-draft-bio-btn {
+    padding: 8px 14px;
+    background: linear-gradient(135deg, var(--at-ai-magenta), var(--at-ai-plum));
+    color: #fff;
+}
+
+.at-ai-chip:hover,
+.at-ai-copy:hover,
+.at-draft-bio-btn:hover {
+    border-color: var(--at-ai-magenta);
+    background: #fff7fb;
+    color: var(--at-ai-plum);
+}
+
+.at-ai-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-height: 86px;
+    max-height: 260px;
+    overflow-y: auto;
+    padding-right: 2px;
+}
+
+.at-ai-message {
+    max-width: 92%;
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 14px 14px 14px 4px;
+    background: #F9F5FB;
+    font-size: 13px;
+    line-height: 1.45;
+    white-space: pre-wrap;
+}
+
+.at-ai-message[data-role="user"] {
+    align-self: flex-end;
+    border-radius: 14px 14px 4px 14px;
+    background: var(--at-ai-plum);
+    color: #fff;
+}
+
+.at-ai-message[data-role="error"] {
+    border: 1px solid #f3b7cf;
+    background: #fff8fb;
+    color: #9b174f;
+}
+
+.at-ai-compose {
+    display: flex;
+    gap: 8px;
+}
+
+.at-ai-input {
+    min-width: 0;
+    flex: 1;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid rgba(74, 28, 107, 0.18);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--at-ai-ink);
+    font-size: 13px;
+}
+
+.at-ai-launcher:focus-visible,
+.at-ai-close:focus-visible,
+.at-ai-chip:focus-visible,
+.at-ai-copy:focus-visible,
+.at-ai-send:focus-visible,
+.at-draft-bio-btn:focus-visible,
+.at-ai-input:focus-visible {
+    outline: 3px solid rgba(217, 43, 123, 0.28);
+    outline-offset: 2px;
+}
+
+.at-ai-send:disabled,
+.at-ai-chip:disabled,
+.at-ai-copy:disabled,
+.at-draft-bio-btn:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+@media (max-width: 480px) {
+    .at-ai-root {
+        right: 16px;
+        bottom: 16px;
+    }
+
+    .at-ai-drawer {
+        right: -2px;
+        width: calc(100vw - 32px);
+    }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "aurattech-alumni-portal",
+  "version": "1.0.0",
+  "description": "AuratTech Alumni Portal frontend powered by Supabase",
+  "main": "frontend/index.html",
+  "scripts": {
+    "start": "vite --config frontend/vite.config.mjs",
+    "dev": "vite --config frontend/vite.config.mjs",
+    "build": "vite build --config frontend/vite.config.mjs",
+    "preview": "vite preview --config frontend/vite.config.mjs",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.0",
+    "express": "^4.21.0"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2",
+    "vite": "8.4.3"
+  }
+}

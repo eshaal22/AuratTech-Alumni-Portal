@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuratTech | Alumni Portal</title>
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="css/aurattech-brand.css">
+</head>
+<body>
+
+<main class="page-wrapper">
+
+    <!-- LEFT CULTURAL PANEL -->
+    <section class="welcome-section">
+
+        <div class="ajrak-top"></div>
+
+        <header class="brand">
+            <span class="aurattech-brand-lockup">
+                <span class="aurattech-brand-left">
+                    <img class="aurattech-brand-emblem" src="/assets/logos/aurattech-logo.png" alt="AuratTech emblem">
+                    <span class="aurattech-brand-wordmark">AuratTech</span>
+                </span>
+                <span class="aurattech-brand-divider" aria-hidden="true"></span>
+                <span class="aurattech-brand-network"><span>ALUMNI</span><span>NETWORK</span></span>
+            </span>
+        </header>
+
+        <div class="welcome-content">
+
+            <div class="eyebrow">
+                <span>✦</span> A COMMUNITY OF WOMEN IN TECHNOLOGY
+            </div>
+
+            <h1>
+                One Pakistan.<br>
+                One <span>Powerful</span><br>
+                Community.
+            </h1>
+
+            <p class="description">
+                Celebrating the women connecting culture,
+                technology and innovation. A place to reconnect,
+                collaborate and create opportunities together.
+            </p>
+
+            <div class="tags">
+                <span>AI &amp; Innovation</span>
+                <span>Data Analytics</span>
+                <span>Women in Tech</span>
+            </div>
+
+        </div>
+
+        <!-- CULTURAL DECORATION -->
+        <div class="culture-strip">
+            <span>✿</span>
+            <span>✦</span>
+            <span>❋</span>
+            <span>✿</span>
+            <span>✦</span>
+            <span>❋</span>
+            <span>✿</span>
+        </div>
+
+        <!-- MAP -->
+        <div class="map-section">
+
+            <div class="map-heading">
+                <span>✦</span>
+                OUR ROOTS. OUR REGIONS.
+                <span>✦</span>
+            </div>
+
+            <div class="map-frame">
+
+                <div class="map-inner-border"></div>
+
+                <img
+                    src="assets/images/pakistan-region.jpg"
+                    alt="Map of Pakistan and its regions"
+                    class="pakistan-map"
+                >
+
+                <span class="map-flower flower-one">✿</span>
+                <span class="map-flower flower-two">✿</span>
+
+            </div>
+
+            <p class="map-caption">
+                From Karachi to Skardu — One Community
+            </p>
+
+        </div>
+
+        <!-- REGIONAL IDENTITY -->
+        <div class="regional-line">
+            <span>SINDH</span>
+            <i></i>
+            <span>PUNJAB</span>
+            <i></i>
+            <span>BALOCHISTAN</span>
+            <i></i>
+            <span>KP</span>
+            <i></i>
+            <span>GB</span>
+        </div>
+
+        <footer class="welcome-footer">
+            <span>A community of Pakistani women building the future of technology.</span>
+            <span>© 2026 AuratTech | Designed &amp; Developed by Eshaal Atif</span>
+        </footer>
+
+        <div class="ajrak-bottom"></div>
+
+    </section>
+
+
+    <!-- RIGHT LOGIN PANEL -->
+    <section class="login-section">
+
+        <div class="login-card">
+
+            <div class="card-top">
+                <div class="card-icon">✿</div>
+                <span>YOUR ALUMNI SPACE</span>
+            </div>
+
+            <p class="small-heading">WELCOME BACK</p>
+
+            <h2>
+                Your community<br>
+                <span>is waiting.</span>
+            </h2>
+
+            <p class="login-description">
+                Sign in to reconnect with fellow alumni,
+                explore opportunities and grow together.
+            </p>
+
+            <div class="login-role-tabs" role="tablist" aria-label="Choose account type">
+                <button type="button" class="login-role-tab active" id="alumniLoginTab" role="tab" aria-selected="true">Alumni Sign In</button>
+                <button type="button" class="login-role-tab" id="adminLoginTab" role="tab" aria-selected="false">Organization Admin Sign In</button>
+            </div>
+
+            <form id="loginForm">
+
+                <label for="email">Email Address</label>
+
+                <div class="input-box">
+                    <span>✉</span>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your registered email"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <label for="password">Password</label>
+
+                <div class="input-box">
+                    <span>♙</span>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+                    <button type="button" id="togglePassword">Show</button>
+                </div>
+
+                <div class="form-options">
+
+                    <label class="remember">
+                        <input type="checkbox" id="remember">
+                        Remember me
+                    </label>
+
+                    <a href="#" id="forgotPassword">
+                        Forgot password?
+                    </a>
+
+                </div>
+
+                <button type="submit" class="login-button">
+                    Sign In <span>→</span>
+                </button>
+
+                <div id="message" class="message" role="status"></div>
+
+            </form>
+
+            <p id="adminDemoHint" class="admin-demo-hint" hidden>
+                Use your Supabase account. Organization Admin access must be assigned by an administrator.
+            </p>
+
+            <div class="register-area">
+                <p>Not part of the network yet?</p>
+                <a href="register.html" id="registerLink">Join the Alumni Community →</a>
+            </div>
+
+            <div class="cultural-note">
+                <span>✦</span>
+                Strong roots. Limitless possibilities.
+                <span>✦</span>
+            </div>
+
+            <!-- FOOTER CREDIT -->
+            <footer class="portal-footer">
+                <p class="footer-tagline">
+                    A community of Pakistani women building the future of technology.
+                </p>
+                <p class="footer-copyright">
+                    © 2026 AuratTech | Designed &amp; Developed by Eshaal Atif
+                </p>
+            </footer>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script type="module" src="src/js/login.ts"></script>
+
+</body>
+</html>

@@ -1,0 +1,627 @@
+/* =========================================
+   AURATTECH ALUMNI PORTAL
+   REGISTER PAGE — EXACT MATCH TO LOGIN.CSS
+   ========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+
+:root {
+    --pink: #D81B60;
+    --purple: #5B21B6;
+    --deep: #321047;
+    --gold: #E9B84C;
+    --cream: #FFF9F5;
+    --text: #3D2947;
+    --muted: #82748A;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+/* =========================================
+   MAIN LAYOUT
+   ========================================= */
+
+.page-wrapper {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.08fr .92fr;
+    width: 100%;
+}
+
+/* =========================================
+   LEFT BRAND PANEL (EXACT LOGIN GRADIENT & AJRAK BORDERS)
+   ========================================= */
+
+.brand-panel {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 36px 7%;
+    color: white;
+    background:
+        radial-gradient(circle at 85% 15%, rgba(216, 27, 96, 0.25), transparent 28%),
+        linear-gradient(145deg, #321047, #572080 65%, #851B70);
+}
+
+/* Ajrak Top & Bottom Borders */
+.brand-panel::before,
+.brand-panel::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 15px;
+    background-color: #F1D69A;
+    background-image:
+        repeating-linear-gradient(45deg, transparent 0 8px, #D81B60 8px 11px, transparent 11px 19px),
+        repeating-linear-gradient(-45deg, transparent 0 8px, #253F78 8px 11px, transparent 11px 19px);
+    z-index: 3;
+}
+
+.brand-panel::before {
+    top: 0;
+}
+
+.brand-panel::after {
+    bottom: 0;
+}
+
+.brand-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* =========================================
+   LOGO LOCKUP (EXACT LOGIN BRAND STYLE)
+   ========================================= */
+
+.logo-area {
+    display: flex;
+    align-items: center;
+}
+
+.logo-lockup {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo-brand-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.logo-icon {
+    width: 125px;
+    height: 65px;
+    padding: 5px;
+    background: white;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.logo-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.logo-name {
+    color: #FF8BBE;
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.1;
+    text-align: center;
+}
+
+.logo-divider {
+    height: 43px;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.4);
+    flex-shrink: 0;
+}
+
+.logo-network {
+    font-size: 10px;
+    line-height: 1.7;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: #F9DDEB;
+    text-transform: uppercase;
+}
+
+/* =========================================
+   AJRAK-INSPIRED DECORATION
+   ========================================= */
+
+.pattern {
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    pointer-events: none;
+    opacity: 0.1;
+    border: 2px solid var(--gold);
+    transform: rotate(45deg);
+}
+
+.pattern::before {
+    content: "";
+    position: absolute;
+    inset: 15px;
+    border: 2px solid var(--pink);
+}
+
+.pattern::after {
+    content: "✦";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--gold);
+    font-size: 45px;
+}
+
+.pattern-top {
+    top: -100px;
+    right: -75px;
+}
+
+.pattern-bottom {
+    bottom: -100px;
+    left: -80px;
+}
+
+/* =========================================
+   BRAND TEXT
+   ========================================= */
+
+.brand-text {
+    margin-top: 43px;
+    max-width: 600px;
+}
+
+.eyebrow {
+    color: #F8D68F;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.brand-text h1 {
+    margin-top: 16px;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 4vw, 52px);
+    line-height: 1.2;
+    font-weight: 700;
+    color: white;
+}
+
+.brand-text h1 span {
+    color: #F6CC75;
+}
+
+.description {
+    max-width: 455px;
+    margin-top: 16px;
+    color: #F4E9F5;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* =========================================
+   CENTERED CULTURAL MOTIF STRIP (MATCHED TO LOGIN)
+   ========================================= */
+
+.cultural-art {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    width: 100%;
+    max-width: 540px;
+    margin: 24px auto 20px;
+    padding: 9px 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+    color: #F6CC75;
+    font-size: 20px;
+}
+
+.cultural-art span:nth-child(even) {
+    color: #FF8BBE;
+}
+
+.cultural-art span:nth-child(3n) {
+    color: #8BD8C5;
+}
+
+/* =========================================
+   PAKISTAN MAP & CENTERED TAGLINE (MATCHED TO LOGIN)
+   ========================================= */
+
+.map-area {
+    position: relative;
+    width: 100%;
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 13px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #FFF9F5;
+    border: 4px solid var(--gold);
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+}
+
+.map-area::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px dashed var(--pink);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.map-area img {
+    position: relative;
+    z-index: 0;
+    display: block;
+    width: 100%;
+    max-height: 205px;
+    object-fit: contain;
+}
+
+.map-caption {
+    position: relative;
+    z-index: 2;
+    color: var(--deep);
+    text-align: center;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-top: 10px;
+}
+
+.gold-dot {
+    color: var(--pink);
+    padding: 0 6px;
+}
+
+.tagline {
+    width: 100%;
+    max-width: 540px;
+    margin: 18px auto 0;
+    text-align: center;
+    color: #F6E6F0;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   RIGHT FORM PANEL (EXACT LOGIN RIGHT PANEL)
+   ========================================= */
+
+.form-panel {
+    min-height: 100vh;
+    padding: 45px 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(circle at 90% 5%, #F5E1EF, transparent 30%),
+        var(--cream);
+}
+
+.form-container {
+    width: 100%;
+    max-width: 680px;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 24px;
+    color: var(--purple);
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.back-link:hover {
+    color: var(--pink);
+    transform: translateX(-3px);
+}
+
+.form-heading {
+    margin-bottom: 28px;
+}
+
+.form-heading .eyebrow {
+    color: var(--pink);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.form-heading h2 {
+    margin-top: 10px;
+    color: var(--deep);
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    line-height: 1.25;
+}
+
+.form-heading p {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   FORM GRID & INPUTS (EXACT LOGIN INPUTS)
+   ========================================= */
+
+#registerForm {
+    width: 100%;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 18px;
+    row-gap: 16px;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.form-group label {
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    height: 50px;
+    padding: 0 15px;
+    border: 1px solid #E7DCE8;
+    border-radius: 8px;
+    background: white;
+    color: var(--deep);
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.form-group input::placeholder {
+    color: #B7AAB9;
+}
+
+.form-group input:hover,
+.form-group select:hover {
+    border-color: #CBB8CE;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--pink);
+    box-shadow: 0 0 0 3px rgba(216, 27, 96, 0.08);
+}
+
+.form-group select {
+    cursor: pointer;
+}
+
+#otherCityGroup[hidden] {
+    display: none;
+}
+
+/* =========================================
+   TERMS & MESSAGES
+   ========================================= */
+
+.terms {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.terms input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    margin-top: 2px;
+    accent-color: var(--pink);
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.terms span {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.message {
+    display: none;
+    margin-top: 13px;
+    padding: 12px;
+    border-radius: 7px;
+    font-size: 12px;
+}
+
+.message.show {
+    display: block;
+}
+
+.message.error {
+    background: #FFE5E5;
+    color: #B42318;
+}
+
+.message.success {
+    background: #E8F8EE;
+    color: #137333;
+}
+
+/* =========================================
+   SUBMIT BUTTON (EXACT LOGIN BUTTON)
+   ========================================= */
+
+.submit-btn {
+    width: 100%;
+    height: 53px;
+    margin-top: 22px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(100deg, var(--pink), var(--purple));
+    color: white;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 7px 17px rgba(91, 33, 182, 0.17);
+    transition: 0.25s;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(91, 33, 182, 0.25);
+}
+
+.submit-btn span {
+    margin-left: 10px;
+    font-size: 18px;
+}
+
+/* =========================================
+   LOGIN NOTE & FOOTER
+   ========================================= */
+
+.login-note {
+    margin-top: 26px;
+    padding-top: 20px;
+    border-top: 1px solid #EDE2EB;
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.login-note a {
+    color: var(--pink);
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.login-note a:hover {
+    text-decoration: underline;
+}
+
+.footer-note {
+    margin-top: 28px;
+    text-align: center;
+    color: #A79AA8;
+    font-size: 10px;
+}
+
+.portal-footer {
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(233, 184, 76, 0.55);
+    text-align: center;
+}
+
+.footer-tagline {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.footer-copyright {
+    margin-top: 5px;
+    color: var(--deep);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 900px) {
+    .page-wrapper {
+        grid-template-columns: 1fr;
+    }
+
+    .brand-panel {
+        padding: 40px 7%;
+    }
+
+    .form-panel {
+        min-height: auto;
+        padding: 55px 25px;
+    }
+}
+
+@media (max-width: 600px) {
+    .brand-panel {
+        padding: 35px 22px;
+    }
+
+    .brand-text h1 {
+        font-size: 36px;
+    }
+
+    .form-panel {
+        padding: 40px 20px;
+    }
+
+    .form-heading h2 {
+        font-size: 31px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,926 @@
+/* =========================================
+   AURATTECH ALUMNI PORTAL
+   PROFILE SETUP — FULL DESI & PAKISTANI EDITION
+   ========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap');
+
+:root {
+    --pink: #D81B60;
+    --purple: #5B21B6;
+    --deep: #321047;
+    --indigo: #1D3557;
+    --crimson: #B91C3C;
+    --gold: #E9B84C;
+    --cream: #FFF8F0;
+    --text: #3D2947;
+    --muted: #7D6E85;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background:
+        radial-gradient(circle at 12% 14%, rgba(245, 158, 11, 0.14), transparent 34%),
+        radial-gradient(circle at 88% 82%, rgba(216, 27, 96, 0.09), transparent 38%),
+        var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* =========================================
+   AUTHENTIC SINDHI AJRAK TOP & BOTTOM BORDERS
+   ========================================= */
+
+.ajrak-border {
+    position: fixed;
+    left: 0;
+    width: 100%;
+    height: 18px;
+    background-color: #1B2E4B;
+    background-image:
+        radial-gradient(circle at 9px 9px, #FFF8F0 2px, #C81E52 2.5px 4.5px, transparent 5px),
+        repeating-linear-gradient(45deg, transparent 0 7px, rgba(233, 184, 76, 0.75) 7px 9px, transparent 9px 18px),
+        repeating-linear-gradient(-45deg, transparent 0 7px, rgba(200, 30, 82, 0.75) 7px 9px, transparent 9px 18px);
+    background-size: 18px 18px, 18px 18px, 18px 18px;
+    border-top: 2px solid var(--gold);
+    border-bottom: 2px solid var(--gold);
+    z-index: 30;
+}
+
+.ajrak-border.top {
+    top: 0;
+}
+
+.ajrak-border.bottom {
+    bottom: 0;
+}
+
+/* =========================================
+   SIDE DESI TRUCK-ART & PAKISTANI MOTIFS
+   ========================================= */
+
+.desi-side {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 225px;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.desi-side.left-desi {
+    left: max(12px, calc((100vw - 760px) / 2 - 242px));
+}
+
+.desi-side.right-desi {
+    right: max(12px, calc((100vw - 760px) / 2 - 242px));
+}
+
+.desi-side svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 8px 18px rgba(50, 16, 71, 0.10));
+}
+
+@media (max-width: 1240px) {
+    .desi-side {
+        display: none;
+    }
+}
+
+/* =========================================
+   MAIN SINGLE COLUMN CONTAINER
+   ========================================= */
+
+.setup-page {
+    min-height: 100vh;
+    padding: 40px 20px 58px;
+    display: flex;
+    justify-content: center;
+    position: relative;
+    z-index: 5;
+}
+
+.setup-container {
+    width: 100%;
+    max-width: 760px;
+}
+
+/* =========================================
+   TOP BAR & LOGO PILL
+   ========================================= */
+
+.top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--purple);
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.back-link:hover {
+    color: var(--pink);
+    transform: translateX(-3px);
+}
+
+.logo-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 14px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #2B0D3E 0%, #3E1152 60%, #4E1563 100%);
+    box-shadow: 0 8px 20px rgba(50, 16, 71, 0.16);
+    border: 1px solid rgba(233, 184, 76, 0.55);
+}
+
+.logo-brand-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.logo-icon {
+    width: 78px;
+    height: 42px;
+    padding: 4px 8px;
+    background: #FFFFFF;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.logo-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.logo-title {
+    color: #FF8BBE;
+    font-size: 13.5px;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.logo-vert-line {
+    width: 1px;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.logo-sub {
+    color: #FFFFFF;
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 1.45;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+}
+
+/* =========================================
+   DESI HERO BANNER WITH AJRAK ACCENT STRIP
+   ========================================= */
+
+.desi-banner {
+    position: relative;
+    border-radius: 18px;
+    color: #FFFFFF;
+    background:
+        radial-gradient(circle at 88% 18%, rgba(216, 27, 96, 0.32), transparent 34%),
+        linear-gradient(140deg, #321047, #572080 65%, #851B70);
+    border: 2px solid var(--gold);
+    box-shadow: 0 14px 35px rgba(50, 16, 71, 0.15);
+    margin-bottom: 18px;
+    overflow: hidden;
+}
+
+.banner-ajrak-strip {
+    height: 10px;
+    width: 100%;
+    background-color: #1B2E4B;
+    background-image:
+        radial-gradient(circle at 5px 5px, #FFF8F0 1.4px, #C81E52 1.8px 3.2px, transparent 3.6px),
+        repeating-linear-gradient(45deg, transparent 0 5px, rgba(233, 184, 76, 0.7) 5px 6.5px, transparent 6.5px 10px);
+    background-size: 10px 10px, 10px 10px;
+    border-bottom: 1.5px solid var(--gold);
+}
+
+.banner-inner {
+    padding: 24px 30px 26px;
+}
+
+.banner-ribbon {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 13px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(246, 204, 117, 0.5);
+    color: #FFE5B1;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    margin-bottom: 12px;
+}
+
+.eyebrow {
+    color: #F8D68F;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+}
+
+.desi-banner h1 {
+    margin-top: 8px;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 4.5vw, 44px);
+    line-height: 1.15;
+}
+
+.desi-banner h1 span {
+    color: #F6CC75;
+}
+
+.banner-subtitle {
+    margin-top: 10px;
+    max-width: 600px;
+    color: #F4E9F5;
+    font-size: 12.5px;
+    line-height: 1.75;
+}
+
+.truck-strip {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    padding: 7px 14px;
+    border-top: 1px dashed rgba(246, 204, 117, 0.45);
+    border-bottom: 1px dashed rgba(246, 204, 117, 0.45);
+    color: #F6CC75;
+    font-size: 16px;
+}
+
+.truck-strip span:nth-child(even) {
+    color: #FF8BBE;
+}
+
+.truck-strip span:nth-child(3n) {
+    color: #8BD8C5;
+}
+
+/* =========================================
+   PROGRESS CARD
+   ========================================= */
+
+.progress-card {
+    background: #FFFFFF;
+    border: 1px solid #E7DCE8;
+    border-radius: 14px;
+    padding: 16px 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 8px 24px rgba(50, 16, 71, 0.05);
+}
+
+.progress-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.progress-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--deep);
+}
+
+.progress-badge {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    background: #F8E2ED;
+    color: var(--pink);
+    font-size: 13px;
+}
+
+.progress-percent {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--pink);
+}
+
+.progress-track {
+    width: 100%;
+    height: 8px;
+    background: #F2E8F4;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--pink), var(--purple), var(--gold));
+    border-radius: 999px;
+    transition: width 0.25s ease;
+}
+
+.progress-hint {
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+/* =========================================
+   FORM CARDS
+   ========================================= */
+
+.setup-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.form-card {
+    position: relative;
+    background: #FFFFFF;
+    border: 1px solid #E7DCE8;
+    border-radius: 16px;
+    padding: 26px 30px;
+    box-shadow: 0 12px 32px rgba(50, 16, 71, 0.06);
+    overflow: hidden;
+}
+
+[data-onboarding-step][hidden] {
+    display: none;
+}
+
+.onboarding-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.onboarding-actions .save-btn {
+    width: auto;
+    min-width: 120px;
+    margin-top: 0;
+    padding: 0 18px;
+}
+
+.onboarding-actions .save-btn.secondary {
+    color: var(--purple);
+    background: #F7F1F8;
+    box-shadow: none;
+}
+
+.onboarding-step-label {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.message {
+    margin-top: 16px;
+}
+
+.form-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--pink), var(--purple), var(--gold));
+}
+
+.card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.step-num {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: #F8E2ED;
+    color: var(--pink);
+    border: 1px solid rgba(233, 184, 76, 0.5);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.card-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--deep);
+}
+
+.card-header p {
+    margin-top: 2px;
+    font-size: 11.5px;
+    color: var(--muted);
+}
+
+/* =========================================
+   PHOTO UPLOAD
+   ========================================= */
+
+.photo-row {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 16px;
+    border-radius: 12px;
+    background: #FFFDF9;
+    border: 1px dashed #DFC7D8;
+    margin-bottom: 20px;
+}
+
+.photo-circle {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: #F8E2ED;
+    border: 2px solid var(--gold);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    overflow: hidden;
+    flex-shrink: 0;
+    font-size: 26px;
+    color: var(--pink);
+    font-weight: 700;
+}
+
+.photo-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.photo-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+}
+
+.photo-meta h3 {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--deep);
+}
+
+.photo-meta p {
+    font-size: 11.5px;
+    color: var(--muted);
+}
+
+.upload-btn {
+    margin-top: 2px;
+    padding: 6px 14px;
+    border-radius: 7px;
+    background: #F8E2ED;
+    color: var(--pink);
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.upload-btn:hover {
+    background: var(--pink);
+    color: #FFFFFF;
+}
+
+.photo-meta small {
+    font-size: 10.5px;
+    color: var(--muted);
+}
+
+/* =========================================
+   INPUTS & GRID
+   ========================================= */
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.full-mt {
+    margin-top: 16px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.field label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.field label span {
+    color: var(--pink);
+}
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+    border: 1px solid #E7DCE8;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: var(--deep);
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.field input,
+.field select {
+    height: 48px;
+    padding: 0 14px;
+}
+
+.field textarea {
+    padding: 12px 14px;
+    resize: vertical;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+    color: #B7AAB9;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    border-color: var(--pink);
+    box-shadow: 0 0 0 3px rgba(216, 27, 96, 0.08);
+}
+
+.draft-bio-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 8px;
+    padding: 5px 12px;
+    border: 1px solid rgba(216, 27, 96, 0.28);
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: var(--pink);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.draft-bio-btn:hover {
+    border-color: var(--pink);
+    background: rgba(216, 27, 96, 0.06);
+    box-shadow: 0 2px 8px rgba(50, 16, 71, 0.1);
+}
+
+.draft-bio-btn:focus-visible {
+    outline: 2px solid var(--pink);
+    outline-offset: 2px;
+}
+
+/* =========================================
+   CHIPS & SUBMIT BUTTON
+   ========================================= */
+
+.chip-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.chip-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-right: 4px;
+}
+
+.chip {
+    cursor: pointer;
+}
+
+.chip input {
+    display: none;
+}
+
+.chip span {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid #DFC7D8;
+    background: #FFFDF9;
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.chip input:checked + span {
+    background: #F8E2ED;
+    border-color: var(--pink);
+    color: var(--pink);
+}
+
+.save-btn {
+    width: 100%;
+    height: 52px;
+    margin-top: 22px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(100deg, var(--pink), var(--purple));
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 7px 17px rgba(91, 33, 182, 0.18);
+    transition: 0.25s;
+}
+
+.save-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(91, 33, 182, 0.26);
+}
+
+/* =========================================
+   FLORAL "WELCOME TO THE TEAM" OVERLAY
+   ========================================= */
+
+.welcome-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(30, 11, 43, 0.72);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 100;
+}
+
+.welcome-overlay[hidden] {
+    display: none;
+}
+
+.petal-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 101;
+}
+
+.falling-flower {
+    position: absolute;
+    top: -40px;
+    animation-name: flowerFall;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    user-select: none;
+}
+
+@keyframes flowerFall {
+    0% {
+        transform: translateY(-20px) rotate(0deg) scale(0.9);
+        opacity: 0;
+    }
+    15% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(105vh) rotate(360deg) scale(1.1);
+        opacity: 0.85;
+    }
+}
+
+.welcome-modal {
+    position: relative;
+    z-index: 102;
+    width: 100%;
+    max-width: 460px;
+    background: #FFFDF9;
+    border: 2.5px solid var(--gold);
+    border-radius: 20px;
+    box-shadow: 0 24px 60px rgba(30, 11, 43, 0.35);
+    overflow: hidden;
+    animation: popModal 0.35s ease-out;
+}
+
+@keyframes popModal {
+    from {
+        transform: scale(0.88) translateY(14px);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-ajrak-top {
+    height: 12px;
+    width: 100%;
+    background-color: #1B2E4B;
+    background-image:
+        radial-gradient(circle at 6px 6px, #FFF8F0 1.6px, #C81E52 2px 3.6px, transparent 4px),
+        repeating-linear-gradient(45deg, transparent 0 6px, rgba(233, 184, 76, 0.75) 6px 8px, transparent 8px 12px);
+    background-size: 12px 12px, 12px 12px;
+    border-bottom: 1.5px solid var(--gold);
+}
+
+.modal-body {
+    padding: 28px 30px 30px;
+    text-align: center;
+}
+
+.floral-crest {
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 14px;
+    animation: gentleSpin 14s linear infinite;
+}
+
+.floral-crest svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+@keyframes gentleSpin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.modal-eyebrow {
+    color: var(--pink);
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+}
+
+.welcome-modal h2 {
+    margin-top: 8px;
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    line-height: 1.15;
+    color: var(--deep);
+}
+
+.welcome-modal h2 span {
+    color: var(--pink);
+}
+
+.modal-greeting {
+    margin-top: 10px;
+    color: var(--deep);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.modal-sub {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.modal-flowers {
+    margin: 16px 0 20px;
+    font-size: 20px;
+    letter-spacing: 6px;
+}
+
+.modal-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    height: 48px;
+    border-radius: 9px;
+    background: linear-gradient(100deg, var(--pink), var(--purple));
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 8px 18px rgba(91, 33, 182, 0.22);
+    transition: 0.25s;
+}
+
+.modal-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(91, 33, 182, 0.3);
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+
+.portal-footer {
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(233, 184, 76, 0.55);
+    text-align: center;
+}
+
+.footer-tagline {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.footer-copyright {
+    margin-top: 5px;
+    color: var(--deep);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 640px) {
+    .top-bar {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+    }
+
+    .banner-inner,
+    .form-card {
+        padding: 22px 18px;
+    }
+
+    .photo-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .grid-2 {
+        grid-template-columns: 1fr;
+    }
+}

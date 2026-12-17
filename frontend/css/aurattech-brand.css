@@ -1,0 +1,64 @@
+.aurattech-brand-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    vertical-align: middle;
+}
+
+.aurattech-brand-left {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 24px;
+    border-radius: 16px;
+    background: #ffffff;
+    text-align: center;
+}
+
+.aurattech-brand-emblem {
+    display: block;
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+}
+
+.aurattech-brand-wordmark {
+    display: block;
+    margin-top: 4px;
+    background: linear-gradient(90deg, #D92B7B 0%, #F06292 100%);
+    background-clip: text;
+    color: #D92B7B;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.aurattech-brand-divider {
+    align-self: stretch;
+    flex: 0 0 1px;
+    min-height: 60px;
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.aurattech-brand-network {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    gap: 4px;
+    color: #F3C6DB;
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+.aurattech-brand-network span {
+    display: block;
+}

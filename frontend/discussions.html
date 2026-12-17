@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Circle | AuratTech Alumni Network</title>
+    <link rel="stylesheet" href="css/discussions.css">
+    <link rel="stylesheet" href="css/aurattech-brand.css">
+</head>
+<body>
+
+    <!-- TOP SINDHI AJRAK PATTI BORDER -->
+    <div class="ajrak-border top" aria-hidden="true"></div>
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <a href="dashboard.html" class="brand-logo">
+                <span class="aurattech-brand-lockup">
+                    <span class="aurattech-brand-left">
+                        <img class="aurattech-brand-emblem" src="/assets/logos/aurattech-logo.png" alt="AuratTech emblem">
+                        <span class="aurattech-brand-wordmark">AuratTech</span>
+                    </span>
+                    <span class="aurattech-brand-divider" aria-hidden="true"></span>
+                    <span class="aurattech-brand-network"><span>ALUMNI</span><span>NETWORK</span></span>
+                </span>
+            </a>
+
+            <div class="sidebar-label">ALUMNI SPACE</div>
+            <nav class="sidebar-nav" aria-label="Alumni navigation">
+                <a href="dashboard.html" class="nav-link"><span class="nav-icon">⌂</span><span>Home</span></a>
+                <a href="directory.html" class="nav-link"><span class="nav-icon">♧</span><span>Alumni Directory</span></a>
+                <a href="opportunities.html" class="nav-link"><span class="nav-icon">✧</span><span>Opportunities</span></a>
+                <a href="community.html?tab=qa" class="nav-link active"><span class="nav-icon">✦</span><span>Community</span></a>
+                <a href="profile-setup.html?mode=edit" class="nav-link"><span class="nav-icon">◉</span><span>My Profile</span></a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-decoration">✿ ✦ ✿</div>
+                <p>From Karachi to Hunza,<br><strong>One Community.</strong></p>
+                <span>Pakistani women shaping tech.</span>
+                <a href="index.html" class="nav-link sidebar-signout" id="logoutLink"><span class="nav-icon">↪</span><span>Sign Out</span></a>
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+
+                <div class="mobile-brand">
+                    <span class="aurattech-brand-lockup">
+                        <span class="aurattech-brand-left">
+                            <img class="aurattech-brand-emblem" src="/assets/logos/aurattech-logo.png" alt="AuratTech emblem">
+                            <span class="aurattech-brand-wordmark">AuratTech</span>
+                        </span>
+                        <span class="aurattech-brand-divider" aria-hidden="true"></span>
+                        <span class="aurattech-brand-network"><span>ALUMNI</span><span>NETWORK</span></span>
+                    </span>
+                </div>
+
+                <div class="breadcrumb">
+                    <span>Pakistan Alumni</span>
+                    <span class="breadcrumb-separator">✦</span>
+                    <strong>Discussions</strong>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="topbar-date" id="currentDate"></div>
+
+                    <div class="topbar-profile">
+                        <div class="avatar" id="topAvatar">EA</div>
+                        <div class="topbar-user">
+                            <strong id="topName">Eshaal Atif</strong>
+                            <span>Alumni Member</span>
+                        </div>
+                    </div>
+                </div>
+
+            </header>
+
+            <div class="content-wrapper">
+
+                <!-- DISCUSSIONS HERO BANNER -->
+                <section class="discussions-banner">
+                    <div class="banner-ajrak-strip" aria-hidden="true"></div>
+
+                    <div class="banner-flex">
+                        <div class="banner-content">
+                            <span class="banner-eyebrow">
+                                <span class="live-dot"></span>
+                                COMMUNITY CONVERSATIONS · PAKISTAN
+                            </span>
+
+                            <h1>Community Circle <span class="flower-accent">✿</span></h1>
+
+                            <p>
+                                Ask questions, share analytics or AI takeaways, and support fellow AuratTech alumni across Pakistan.
+                            </p>
+
+                            <div class="banner-actions">
+                                <button type="button" id="openNewPostBtn" class="primary-action">
+                                    + Start a Discussion
+                                </button>
+                                <button type="button" id="resetFiltersBtn" class="secondary-action">
+                                    Reset Filters
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="banner-badge-box">
+                            <div class="badge-flower top-f">✿</div>
+                            <span class="badge-kicker">ACTIVE THREADS</span>
+                            <strong id="activeThreadsCount">3</strong>
+                            <small>Community discussions</small>
+                            <div class="badge-flower bottom-f">❋</div>
+                        </div>
+                    </div>
+
+                    <!-- CENTERED GOLD MOTIF STRIP -->
+                    <div class="banner-motif-bar" aria-hidden="true">
+                        <span>✿</span>
+                        <span>✦</span>
+                        <span>❋</span>
+                        <span>❖</span>
+                        <span>❋</span>
+                        <span>✦</span>
+                        <span>✿</span>
+                    </div>
+                </section>
+
+                <!-- SEARCH & CATEGORY FILTER BAR -->
+                <section class="filter-card">
+                    <div class="filter-grid">
+                        <div class="filter-field search-field">
+                            <label for="searchDiscussionsInput">Search Discussions</label>
+                            <input
+                                type="search"
+                                id="searchDiscussionsInput"
+                                placeholder="Search topics, SQL, analytics, career tips, or members..."
+                            >
+                        </div>
+
+                        <div class="filter-field">
+                            <label for="categoryFilter">Category</label>
+                            <select id="categoryFilter">
+                                <option value="all">All Categories</option>
+                                <option value="Data & AI">Data &amp; AI</option>
+                                <option value="Career & Internships">Career &amp; Internships</option>
+                                <option value="Fellowship & Study">Fellowship &amp; Study</option>
+                                <option value="Community">Community</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-field">
+                            <label for="sortDiscussionsSelect">Sort By</label>
+                            <select id="sortDiscussionsSelect">
+                                <option value="newest">Most Recent</option>
+                                <option value="replies">Most Replies</option>
+                                <option value="likes">Most Appreciated</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="filter-meta-row">
+                        <span id="threadsSummary">Showing active community threads</span>
+                        <span id="filterStatusPill" class="status-pill" hidden>Filtered view</span>
+                    </div>
+                </section>
+
+                <!-- NEW DISCUSSION COMPOSER CARD -->
+                <section class="composer-card" id="composerCard" hidden>
+                    <div class="composer-top">
+                        <h2>Start a New Discussion</h2>
+                        <button type="button" id="closeComposerBtn" class="icon-close-btn" aria-label="Close composer">✕</button>
+                    </div>
+                    <form id="newDiscussionForm" class="composer-form">
+                        <div class="composer-row">
+                            <div class="filter-field">
+                                <label for="postTitleInput">Topic Title</label>
+                                <input type="text" id="postTitleInput" placeholder="e.g., Tips for SQL portfolio projects and data analyst roles?" required>
+                            </div>
+                            <div class="filter-field">
+                                <label for="postCategoryInput">Category</label>
+                                <select id="postCategoryInput">
+                                    <option value="Data & AI">Data &amp; AI</option>
+                                    <option value="Career & Internships">Career &amp; Internships</option>
+                                    <option value="Fellowship & Study">Fellowship &amp; Study</option>
+                                    <option value="Community">Community</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="filter-field">
+                            <label for="postBodyInput">Your Question or Takeaway</label>
+                            <textarea id="postBodyInput" rows="3" placeholder="Share context, questions, or helpful tips for fellow alumni..." required></textarea>
+                        </div>
+                        <div class="composer-actions">
+                            <button type="submit" class="primary-action">Publish Thread</button>
+                            <button type="button" id="cancelComposerBtn" class="secondary-modal-btn">Cancel</button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- DISCUSSION THREADS LIST -->
+                <section class="threads-list" id="threadsList" aria-live="polite"></section>
+
+                <!-- EMPTY STATE -->
+                <section class="empty-state" id="emptyThreadsState" hidden>
+                    <div class="empty-icon">✿</div>
+                    <h2>No Matching Discussions</h2>
+                    <p>No threads matched your search or category filter. Try clearing your filters or start a new conversation.</p>
+                    <button type="button" id="emptyResetBtn" class="primary-action">Reset Filters</button>
+                </section>
+
+                <!-- FOOTER -->
+                <footer class="dashboard-footer">
+                    <span>A community of Pakistani women building the future of technology.</span>
+                    <span>© 2026 AuratTech | Designed &amp; Developed by Eshaal Atif</span>
+                </footer>
+
+            </div>
+        </main>
+
+    </div>
+
+    <!-- BOTTOM SINDHI AJRAK PATTI BORDER -->
+    <div class="ajrak-border bottom" aria-hidden="true"></div>
+
+    <script type="module" src="src/js/discussions.ts"></script>
+</body>
+</html>

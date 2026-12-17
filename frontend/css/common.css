@@ -1,0 +1,95 @@
+
+:root {
+    --magenta: #D81B60;
+    --purple: #5B21B6;
+    --white: #FFFFFF;
+    --light-pink: #FFF0F6;
+    --light-purple: #F2EAFE;
+    --dark: #321044;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--light-pink);
+    color: var(--dark);
+}
+
+a {
+    text-decoration: none;
+}
+
+button, input {
+    font: inherit;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* ==========================================================
+   AGENCY-GRADE MODERN UI & MICRO-INTERACTIONS UPGRADE
+   ================================================---------- */
+
+.sidebar, .dashboard-card, .stat-card, .opp-card, .alumni-card, .safety-card, .feature-card, .discussion-item, .opportunity-item, .login-card, .welcome-section {
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+header.topbar, .top-nav, .dashboard-topbar, .opp-toolbar, .directory-toolbar, .safety-toolbar {
+    background: rgba(255, 255, 255, 0.85) !important;
+    backdrop-filter: blur(12px) !important;
+    border-bottom: 1.5px solid rgba(233, 184, 76, 0.35) !important;
+}
+
+.opp-card:hover, .alumni-card:hover, .safety-card:hover, .stat-card:hover, .feature-card:hover, .dashboard-card:hover {
+    transform: translateY(-4px) scale(1.008) !important;
+    box-shadow: 0 16px 36px rgba(50, 16, 71, 0.12), 0 0 0 1.5px rgba(233, 184, 76, 0.6) !important;
+}
+
+button, .login-button, .primary-action, .opp-filter-btn, .community-tab-btn, .nav-link, .submit-btn, .save-btn, .upload-btn {
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+button:hover, .login-button:hover, .primary-action:hover, .submit-btn:hover, .save-btn:hover {
+    transform: translateY(-2px) scale(1.02) !important;
+    box-shadow: 0 10px 25px rgba(216, 27, 96, 0.28) !important;
+}
+
+button:active, .login-button:active, .primary-action:active {
+    transform: translateY(0) scale(0.98) !important;
+}
+
+.opp-filter-btn.active, .community-tab-btn.active, .login-role-tab.active {
+    box-shadow: 0 6px 20px rgba(216, 27, 96, 0.35) !important;
+    transform: translateY(-1px) !important;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.opp-card, .alumni-card, .safety-card, .stat-card, .feature-card, .dashboard-card {
+    animation: fadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #D81B60 !important;
+    box-shadow: 0 0 0 4px rgba(216, 27, 96, 0.12), 0 4px 12px rgba(50, 16, 71, 0.08) !important;
+    outline: none !important;
+}
+
+.opp-card, .alumni-card, .safety-card, .stat-card, .feature-card, .dashboard-card, .login-card, .modal-content, .opp-toolbar, .directory-toolbar {
+    border-radius: 18px !important;
+}

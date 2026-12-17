@@ -1,0 +1,478 @@
+import { supabase } from "../lib/supabaseClient";
+import { hydratePortalHeader } from "../lib/portalData";
+
+export type CommunityTab =
+  | "feed"
+  | "study_circles"
+  | "qa"
+  | "showcase"
+  | "company_safety";
+
+export interface CommunityPost {
+  id: string;
+  author_name: string;
+  tab_category: CommunityTab;
+  title?: string | null;
+  body: string;
+  tags?: string[];
+  company_name?: string | null;
+  safety_rating?: number | null;
+  upvotes: number;
+  created_at: string;
+}
+
+export interface FeatureIdea {
+  id: string;
+  idea_text: string;
+  votes: number;
+}
+
+const LOCAL_POSTS_KEY = "at_community_posts_v1";
+const LOCAL_IDEAS_KEY = "at_feature_ideas_v1";
+const LOCAL_REPORTS_KEY = "at_content_reports_v1";
+
+const TAB_MAP: Array<{ label: string; key: CommunityTab }> = [
+  { label: "Feed & Ideas", key: "feed" },
+  { label: "Study Circles", key: "study_circles" },
+  { label: "Peer Q&A", key: "qa" },
+  { label: "Project Showcase", key: "showcase" },
+  { label: "Company Safety", key: "company_safety" },
+];
+
+const STARTER_POSTS: Record<CommunityTab, CommunityPost[]> = {
+  feed: [
+    {
+      id: "seed-feed-1",
+      author_name: "AuratTech Alumni Circle",
+      tab_category: "feed",
+      title: "Welcome to the Community Feed",
+      body: "Share milestones, study wins, interview prep notes, or ask peers for feedback here.",
+      tags: ["Community", "Wins"],
+      upvotes: 4,
+      created_at: new Date().toISOString(),
+    },
+  ],
+  study_circles: [
+    {
+      id: "seed-circle-1",
+      author_name: "Data & SQL Circle",
+      tab_category: "study_circles",
+      title: "SQL Joins, Dashboards & Case Studies",
+      body: "Weekly peer practice solving real business & analytics datasets together.",
+      tags: ["SQL", "Data Analytics"],
+      upvotes: 3,
+      created_at: new Date().toISOString(),
+    },
+  ],
+  qa: [
+    {
+      id: "seed-qa-1",
+      author_name: "Peer Q&A Thread",
+      tab_category: "qa",
+      title: "How do you structure portfolio case studies for recruiters?",
+      body: "Post your question or share tips on problem statement, cleaning steps, and outcomes.",
+      tags: ["Portfolio", "Career"],
+      upvotes: 2,
+      created_at: new Date().toISOString(),
+    },
+  ],
+  showcase: [
+    {
+      id: "seed-show-1",
+      author_name: "Alumni Project Hub",
+      tab_category: "showcase",
+      title: "Analytics & Community Dashboards",
+      body: "Share your project summary, tools used, and open roles if you want a skill-share teammate.",
+      tags: ["Projects", "Skill-Share"],
+      upvotes: 5,
+      created_at: new Date().toISOString(),
+    },
+  ],
+  company_safety: [
+    {
+      id: "seed-safe-1",
+      author_name: "Verified Alumna Review",
+      tab_category: "company_safety",
+      title: "Workplace Safety & Support Check-In",
+      body: "Rate workplaces on respectful culture, clear boundaries, mentorship, and growth support.",
+      tags: ["Safety", "Culture"],
+      company_name: "Sample Tech Team",
+      safety_rating: 5,
+      upvotes: 4,
+      created_at: new Date().toISOString(),
+    },
+  ],
+};
+
+function readLocal<T>(key: string): T[] {
+  try {
+    return JSON.parse(localStorage.getItem(key) || "[]") as T[];
+  } catch {
+    return [];
+  }
+}
+
+function writeLocal<T>(key: string, items: T[]): void {
+  try {
+    localStorage.setItem(key, JSON.stringify(items));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+export async function fetchPostsByTab(tab: CommunityTab): Promise<CommunityPost[]> {
+  const { data, error } = await supabase
+    .from("portal_content")
+    .select("id, title, body, metadata, created_at")
+    .eq("type", "community_post")
+    .eq("status", "published")
+    .order("created_at", { ascending: false });
+
+  if (!error && Array.isArray(data)) {
+    return data
+      .filter((row) => row.metadata?.tab_category === tab)
+      .map((row) => ({
+        id: String(row.id),
+        author_name: String(row.metadata?.author_name || "AuratTech Alumna"),
+        tab_category: tab,
+        title: String(row.title || ""),
+        body: String(row.body || ""),
+        tags: Array.isArray(row.metadata?.tags) ? row.metadata.tags.map(String) : [],
+        company_name: typeof row.metadata?.company_name === "string" ? row.metadata.company_name : null,
+        safety_rating: typeof row.metadata?.safety_rating === "number" ? row.metadata.safety_rating : null,
+        upvotes: 0,
+        created_at: String(row.created_at),
+      }));
+  }
+
+  return readLocal<CommunityPost>(LOCAL_POSTS_KEY).filter((p) => p.tab_category === tab);
+}
+
+export async function createCommunityPost(
+  payload: Omit<CommunityPost, "id" | "upvotes" | "created_at">
+): Promise<CommunityPost> {
+  const { data: userRes } = await supabase.auth.getUser();
+  const { data, error } = await supabase
+    .from("portal_content")
+    .insert({
+      type: "community_post",
+      created_by: userRes?.user?.id,
+      title: payload.title || `${payload.author_name}'s Update`,
+      body: payload.body,
+      status: "published",
+      metadata: {
+        tab_category: payload.tab_category,
+        author_name: payload.author_name,
+        tags: payload.tags || [],
+        company_name: payload.company_name || null,
+        safety_rating: payload.safety_rating ?? null,
+      },
+    })
+    .select("id, title, body, created_at")
+    .single();
+
+  if (!error && data) {
+    return data as CommunityPost;
+  }
+
+  const fallback: CommunityPost = {
+    ...payload,
+    id: crypto.randomUUID(),
+    upvotes: 0,
+    created_at: new Date().toISOString(),
+  };
+  const existing = readLocal<CommunityPost>(LOCAL_POSTS_KEY);
+  writeLocal(LOCAL_POSTS_KEY, [fallback, ...existing]);
+  return fallback;
+}
+
+export async function fetchFeatureIdeas(): Promise<FeatureIdea[]> {
+  const { data, error } = await supabase
+    .from("portal_content")
+    .select("id, title, metadata")
+    .eq("type", "feature_suggestion")
+    .eq("status", "published")
+    .order("created_at", { ascending: false });
+
+  if (!error && Array.isArray(data)) {
+    return data.map((row) => ({
+      id: String(row.id),
+      idea_text: String(row.title || ""),
+      votes: typeof row.metadata?.votes === "number" ? row.metadata.votes : 1,
+    })).sort((a, b) => b.votes - a.votes);
+  }
+  return readLocal<FeatureIdea>(LOCAL_IDEAS_KEY);
+}
+
+export async function createFeatureIdea(ideaText: string): Promise<FeatureIdea> {
+  const { data: userRes } = await supabase.auth.getUser();
+  const { data, error } = await supabase
+    .from("portal_content")
+    .insert({
+      type: "feature_suggestion",
+      created_by: userRes?.user?.id,
+      title: ideaText.trim(),
+      body: ideaText.trim(),
+      status: "published",
+      metadata: { votes: 1 },
+    })
+    .select("id")
+    .single();
+
+  if (!error && data) {
+    return { id: String(data.id), idea_text: ideaText.trim(), votes: 1 };
+  }
+
+  const fallback: FeatureIdea = {
+    id: crypto.randomUUID(),
+    idea_text: ideaText.trim(),
+    votes: 1,
+  };
+  const existing = readLocal<FeatureIdea>(LOCAL_IDEAS_KEY);
+  writeLocal(LOCAL_IDEAS_KEY, [fallback, ...existing]);
+  return fallback;
+}
+
+export async function upvoteFeatureIdea(idea: FeatureIdea): Promise<number> {
+  const nextVotes = idea.votes + 1;
+  const { data, error } = await supabase
+    .from("portal_content")
+    .select("metadata")
+    .eq("id", idea.id)
+    .single();
+  if (!error && data) {
+    const metadata = (data.metadata || {}) as Record<string, unknown>;
+    const { error: updateError } = await supabase
+      .from("portal_content")
+      .update({ metadata: { ...metadata, votes: nextVotes } })
+      .eq("id", idea.id);
+    if (!updateError) return nextVotes;
+  }
+
+  if (error) {
+    const list = readLocal<FeatureIdea>(LOCAL_IDEAS_KEY).map((item) =>
+      item.id === idea.id ? { ...item, votes: nextVotes } : item
+    );
+    writeLocal(LOCAL_IDEAS_KEY, list);
+  }
+  return nextVotes;
+}
+
+export async function reportCommunityPost(
+  postId: string,
+  reason = "Reported by community member"
+): Promise<void> {
+  if (!postId || postId.startsWith("seed-")) return;
+  const { data: userRes } = await supabase.auth.getUser();
+  const canonicalResult = await supabase.from("content_reports").insert({
+    content_id: postId,
+    reporter_id: userRes?.user?.id ?? null,
+    reason,
+  });
+  let error = canonicalResult.error;
+  if (error?.code === "42703") {
+    const legacyResult = await supabase.from("content_reports").insert({
+      post_id: postId,
+      reporter_id: userRes?.user?.id ?? null,
+      reason,
+    });
+    error = legacyResult.error;
+  }
+
+  if (error) {
+    if (error.code === "42703" || error.code === "PGRST204") {
+      const reports = readLocal<Record<string, unknown>>(LOCAL_REPORTS_KEY);
+      reports.push({ postId, reason, createdAt: new Date().toISOString() });
+      writeLocal(LOCAL_REPORTS_KEY, reports);
+      return;
+    }
+    throw new Error(error.message);
+  }
+}
+
+export async function initCommunitySection(): Promise<void> {
+  void hydratePortalHeader();
+  const updatesListEl = document.querySelector<HTMLElement>(
+    "#recentUpdatesList, [data-community-list], .recent-updates-list"
+  );
+  const ideasListEl = document.querySelector<HTMLElement>(
+    "#featureIdeasList, [data-ideas-list], .feature-ideas-list"
+  );
+  const postTextarea = document.querySelector<HTMLTextAreaElement>(
+    '#communityPostInput, textarea[placeholder*="community"], textarea[placeholder*="know"]'
+  );
+  const postBtn = Array.from(document.querySelectorAll<HTMLButtonElement>("button")).find((btn) =>
+    btn.textContent?.toLowerCase().includes("post to community")
+  );
+  const ideaInput = document.querySelector<HTMLInputElement>(
+    '#featureIdeaInput, input[placeholder*="AuratTech"], input[placeholder*="idea"]'
+  );
+  const addIdeaBtn = Array.from(document.querySelectorAll<HTMLButtonElement>("button")).find((btn) =>
+    btn.textContent?.toLowerCase().includes("add idea")
+  );
+
+  let activeTab: CommunityTab = "feed";
+  let currentUserName = "AuratTech Alumna";
+
+  const { data: userRes } = await supabase.auth.getUser();
+  if (userRes?.user) {
+    const { data: prof } = await supabase
+      .from("profiles")
+      .select("full_name")
+      .eq("id", userRes.user.id)
+      .maybeSingle();
+    currentUserName =
+      prof?.full_name?.trim() ||
+      String(userRes.user.user_metadata?.full_name || "").trim() ||
+      userRes.user.email?.split("@")[0] ||
+      "AuratTech Alumna";
+  }
+
+  async function renderTabPosts(tab: CommunityTab): Promise<void> {
+    if (!updatesListEl) return;
+    const dbPosts = await fetchPostsByTab(tab);
+    const posts = dbPosts.length ? dbPosts : STARTER_POSTS[tab];
+
+    updatesListEl.innerHTML = posts
+      .map(
+        (post) => `
+        <div class="at-post-card" data-post-id="${escapeHtml(post.id)}" style="padding:12px 14px;border:1px solid #eadcf0;border-radius:12px;background:#fff;margin-top:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
+            <strong style="color:#4a1c6b;font-size:0.9rem;">${escapeHtml(post.title || post.author_name)}</strong>
+            <span style="font-size:0.75rem;color:#6e5a7c;">${escapeHtml(post.author_name)}${post.safety_rating ? ` · ${post.safety_rating}/5 Safe` : ""}</span>
+          </div>
+          <p style="margin:0;color:#2a1d35;font-size:0.86rem;line-height:1.45;">${escapeHtml(post.body)}</p>
+          <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px;">
+            <button type="button" class="at-report-post-btn" data-report-id="${escapeHtml(post.id)}" style="background:transparent;border:1px solid #e5c6d4;color:#9e1b3b;border-radius:999px;padding:3px 10px;font-size:0.74rem;cursor:pointer;">Report</button>
+          </div>
+        </div>
+      `
+      )
+      .join("");
+
+    updatesListEl.querySelectorAll<HTMLButtonElement>(".at-report-post-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const postId = btn.dataset.reportId || "";
+        try {
+          await reportCommunityPost(postId);
+          btn.textContent = "Reported";
+          btn.disabled = true;
+        } catch (error) {
+          btn.textContent = error instanceof Error ? error.message : "Could not submit report.";
+          btn.disabled = false;
+        }
+      });
+    });
+  }
+
+  async function renderIdeas(): Promise<void> {
+    if (!ideasListEl) return;
+    const ideas: FeatureIdea[] = await fetchFeatureIdeas();
+    if (!ideas.length) {
+      ideasListEl.innerHTML =
+        '<div style="padding:12px 14px;border:1px solid #eadcf0;border-radius:12px;background:#fff;margin-top:10px;color:#6e5a7c;font-size:0.86rem;">No ideas yet. Add the first suggestion for the portal.</div>';
+      return;
+    }
+
+    ideasListEl.innerHTML = ideas
+      .map(
+        (idea) => `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border:1px solid #eadcf0;border-radius:12px;background:#fff;margin-top:10px;">
+          <span style="font-size:0.86rem;color:#2a1d35;">${escapeHtml(idea.idea_text)}</span>
+          <button type="button" class="at-upvote-btn" data-idea-id="${escapeHtml(idea.id)}" data-votes="${idea.votes}" style="background:#fdf5f7;border:1px solid #e2b8ce;color:#4a1c6b;border-radius:999px;padding:4px 10px;font-size:0.76rem;font-weight:600;cursor:pointer;white-space:nowrap;">▲ ${idea.votes}</button>
+        </div>
+      `
+      )
+      .join("");
+
+    ideasListEl.querySelectorAll<HTMLButtonElement>(".at-upvote-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const id = btn.dataset.ideaId || "";
+        const currentVotes = Number(btn.dataset.votes || 1);
+        const text = btn.parentElement?.querySelector("span")?.textContent || "";
+        const nextVotes = await upvoteFeatureIdea({ id, idea_text: text, votes: currentVotes });
+        btn.dataset.votes = String(nextVotes);
+        btn.textContent = `▲ ${nextVotes}`;
+      });
+    });
+  }
+
+  const tabButtons = Array.from(
+    document.querySelectorAll<HTMLElement>('button, [role="tab"], a')
+  ).filter((el) => TAB_MAP.some((t) => el.textContent?.trim() === t.label));
+
+  tabButtons.forEach((btn) => {
+    btn.addEventListener("click", async (event) => {
+      const matched = TAB_MAP.find((t) => btn.textContent?.trim() === t.label);
+      if (!matched) return;
+      event.preventDefault();
+      activeTab = matched.key;
+
+      tabButtons.forEach((b) => {
+        const isActive = b.textContent?.trim() === matched.label;
+        b.classList.toggle("active", isActive);
+        b.setAttribute("aria-selected", String(isActive));
+      });
+
+      if (postTextarea) {
+        postTextarea.placeholder =
+          activeTab === "company_safety"
+            ? "Share workplace safety, culture, or support feedback..."
+            : activeTab === "qa"
+              ? "Ask a question or share advice with fellow alumni..."
+              : activeTab === "showcase"
+                ? "Share a project link, skills used, or team collaboration note..."
+                : activeTab === "study_circles"
+                  ? "Start or join a study group topic..."
+                  : "What would you like the community to know?";
+      }
+
+      await renderTabPosts(activeTab);
+    });
+  });
+
+  postBtn?.addEventListener("click", async (event) => {
+    event.preventDefault();
+    const body = postTextarea?.value.trim() || "";
+    if (!body) return;
+
+    await createCommunityPost({
+      author_name: currentUserName,
+      tab_category: activeTab,
+      title: activeTab === "company_safety" ? "Company Safety Note" : `${currentUserName}'s Update`,
+      body,
+      safety_rating: activeTab === "company_safety" ? 5 : null,
+    });
+
+    if (postTextarea) postTextarea.value = "";
+    await renderTabPosts(activeTab);
+  });
+
+  addIdeaBtn?.addEventListener("click", async (event) => {
+    event.preventDefault();
+    const ideaText = ideaInput?.value.trim() || "";
+    if (!ideaText) return;
+
+    await createFeatureIdea(ideaText);
+    if (ideaInput) ideaInput.value = "";
+    await renderIdeas();
+  });
+
+  await Promise.all([renderTabPosts(activeTab), renderIdeas()]);
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", () => {
+    void initCommunitySection();
+  });
+} else {
+  void initCommunitySection();
+}

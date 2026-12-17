@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join AuratTech | Alumni Registration</title>
+    <link rel="stylesheet" href="css/register.css">
+    <link rel="stylesheet" href="css/aurattech-brand.css">
+</head>
+<body>
+
+<div class="page-wrapper">
+
+    <section class="brand-panel">
+        <div class="pattern pattern-top"></div>
+
+        <div class="brand-content">
+
+            <!-- UPDATED AURATTECH LOGO -->
+            <div class="logo-area">
+                <span class="aurattech-brand-lockup">
+                    <span class="aurattech-brand-left">
+                        <img class="aurattech-brand-emblem" src="/assets/logos/aurattech-logo.png" alt="AuratTech emblem">
+                        <span class="aurattech-brand-wordmark">AuratTech</span>
+                    </span>
+                    <span class="aurattech-brand-divider" aria-hidden="true"></span>
+                    <span class="aurattech-brand-network"><span>ALUMNI</span><span>NETWORK</span></span>
+                </span>
+            </div>
+
+            <div class="brand-text">
+                <p class="eyebrow">DATA &amp; AI FELLOWSHIP</p>
+                <h1>Be Part of<br>Something <span>Powerful.</span></h1>
+
+                <p class="description">
+                    Connect with fellow alumni, discover opportunities
+                    and grow together through the AuratTech community.
+                </p>
+            </div>
+
+            <div class="cultural-art">
+                <span>✿</span>
+                <span>❋</span>
+                <span>✦</span>
+                <span>❋</span>
+                <span>✿</span>
+            </div>
+
+            <div class="map-area">
+                <img src="assets/images/pakistan-region.jpg"
+                     alt="Pakistan regional map">
+
+                <div class="map-caption">
+                    <span>ONE PAKISTAN</span>
+                    <span class="gold-dot">✦</span>
+                    <span>ONE COMMUNITY</span>
+                </div>
+            </div>
+
+            <p class="tagline">
+                Rooted in Pakistan. Connected by Fellowship.
+                Empowered by Data &amp; AI.
+            </p>
+        </div>
+
+        <div class="pattern pattern-bottom"></div>
+    </section>
+
+    <main class="form-panel">
+        <div class="form-container">
+
+            <a href="index.html" class="back-link">← Back to Login</a>
+
+            <div class="form-heading">
+                <p class="eyebrow">ALUMNI COMMUNITY</p>
+                <h2>Create Your Account</h2>
+                <p>Enter your fellowship details to register.</p>
+            </div>
+
+            <form id="registerForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group full-width">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName"
+                               placeholder="Enter your name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email"
+                               placeholder="example@email.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="participantId">Participant ID</label>
+                        <input type="text" id="participantId"
+                               placeholder="Enter your participant ID" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="university">University</label>
+                        <input type="text" id="university"
+                               placeholder="Enter university" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="city">City</label>
+                        <select id="city" required>
+                            <option value="">Select city</option>
+                            <option value="Karachi">Karachi</option>
+                            <option value="Lahore">Lahore</option>
+                            <option value="Islamabad">Islamabad</option>
+                            <option value="Rawalpindi">Rawalpindi</option>
+                            <option value="Hyderabad">Hyderabad</option>
+                            <option value="Quetta">Quetta</option>
+                            <option value="Peshawar">Peshawar</option>
+                            <option value="Multan">Multan</option>
+                            <option value="Faisalabad">Faisalabad</option>
+                            <option value="Gilgit">Gilgit</option>
+                            <option value="Skardu">Skardu</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width" id="otherCityGroup" hidden>
+                        <label for="otherCity">Please Specify Your City</label>
+                        <input
+                            type="text"
+                            id="otherCity"
+                            placeholder="Enter your city name"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cluster">Fellowship Cluster</label>
+                        <select id="cluster" required>
+                            <option value="">Select cluster</option>
+                            <option value="Cluster 1">Cluster 1</option>
+                            <option value="Cluster 2">Cluster 2</option>
+                            <option value="Cluster 3">Cluster 3</option>
+                            <option value="Cluster 4">Cluster 4</option>
+                            <option value="Cluster 5">Cluster 5</option>
+                            <option value="Cluster 6">Cluster 6</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fellowshipYear">Fellowship Year</label>
+                        <select id="fellowshipYear" required>
+                            <option value="">Select year</option>
+                            <option>2022</option>
+                            <option>2023</option>
+                            <option>2024</option>
+                            <option>2025</option>
+                            <option>2026</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password"
+                               placeholder="Minimum 8 characters" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input type="password" id="confirmPassword"
+                               placeholder="Re-enter password" required>
+                    </div>
+
+                </div>
+
+                <label class="terms">
+                    <input type="checkbox" id="terms" required>
+                    <span>I confirm that my fellowship information is correct.</span>
+                </label>
+
+                <div id="registerMessage" class="message"></div>
+
+                <button type="submit" class="submit-btn">
+                    Create Account <span>→</span>
+                </button>
+
+            </form>
+
+            <p class="login-note">
+                Already registered?
+                <a href="index.html">Sign in</a>
+            </p>
+
+            <!-- FOOTER CREDIT -->
+            <footer class="portal-footer">
+                <p class="footer-tagline">
+                    A community of Pakistani women building the future of technology.
+                </p>
+                <p class="footer-copyright">
+                    © 2026 AuratTech | Designed &amp; Developed by Eshaal Atif
+                </p>
+            </footer>
+
+        </div>
+    </main>
+
+</div>
+
+<script type="module" src="src/js/register.ts"></script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alumni Directory | AuratTech Alumni Network</title>
+    <link rel="stylesheet" href="css/directory.css">
+    <link rel="stylesheet" href="css/aurattech-brand.css">
+</head>
+<body>
+
+    <!-- TOP SINDHI AJRAK PATTI BORDER -->
+    <div class="ajrak-border top" aria-hidden="true"></div>
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <a href="dashboard.html" class="brand-logo">
+                <span class="aurattech-brand-lockup">
+                    <span class="aurattech-brand-left">
+                        <img class="aurattech-brand-emblem" src="/assets/logos/aurattech-logo.png" alt="AuratTech emblem">
+                        <span class="aurattech-brand-wordmark">AuratTech</span>
+                    </span>
+                    <span class="aurattech-brand-divider" aria-hidden="true"></span>
+                    <span class="aurattech-brand-network"><span>ALUMNI</span><span>NETWORK</span></span>
+                </span>
+            </a>
+
+            <div class="sidebar-label">ALUMNI SPACE</div>
+            <nav class="sidebar-nav" aria-label="Alumni navigation">
+                <a href="dashboard.html" class="nav-link"><span class="nav-icon">⌂</span><span>Home</span></a>
+                <a href="directory.html" class="nav-link active"><span class="nav-icon">♧</span><span>Alumni Directory</span></a>
+                <a href="opportunities.html" class="nav-link"><span class="nav-icon">✧</span><span>Opportunities</span></a>
+                <a href="community.html" class="nav-link"><span class="nav-icon">✦</span><span>Community</span></a>
+                <a href="profile-setup.html?mode=edit" class="nav-link"><span class="nav-icon">◉</span><span>My Profile</span></a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-decoration">✿ ✦ ✿</div>
+                <p>From Karachi to Hunza,<br><strong>One Community.</strong></p>
+                <span>Pakistani women shaping tech.</span>
+                <a href="index.html" class="nav-link sidebar-signout" id="logoutLink"><span class="nav-icon">↪</span><span>Sign Out</span></a>
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+
+                <div class="mobile-brand">
+                    <span class="aurattech-brand-lockup">
+                        <span class="aurattech-brand-left">
+                            <img class="aurattech-brand-emblem" src="/assets/logos/aurattech-logo.png" alt="AuratTech emblem">
+                            <span class="aurattech-brand-wordmark">AuratTech</span>
+                        </span>
+                        <span class="aurattech-brand-divider" aria-hidden="true"></span>
+                        <span class="aurattech-brand-network"><span>ALUMNI</span><span>NETWORK</span></span>
+                    </span>
+                </div>
+
+                <div class="breadcrumb">
+                    <span>Pakistan Alumni</span>
+                    <span class="breadcrumb-separator">✦</span>
+                    <strong>Alumni Directory</strong>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="topbar-date" id="currentDate"></div>
+
+                    <div class="topbar-profile">
+                        <div class="avatar" id="topAvatar">A</div>
+                        <div class="topbar-user">
+                            <strong id="topName">Alumni Member</strong>
+                            <span>Alumni Member</span>
+                        </div>
+                    </div>
+                </div>
+
+            </header>
+
+            <div class="content-wrapper">
+
+                <!-- DIRECTORY HERO BANNER -->
+                <section class="directory-banner">
+                    <div class="banner-ajrak-strip" aria-hidden="true"></div>
+
+                    <div class="banner-flex">
+                        <div class="banner-content">
+                            <span class="banner-eyebrow">
+                                <span class="live-dot"></span>
+                                AURATTECH ALUMNI NETWORK · PAKISTAN
+                            </span>
+
+                            <h1>Alumni Directory <span class="flower-accent">✿</span></h1>
+
+                            <p>
+                                Discover, search, and connect with Pakistani women alumni working in
+                                technology, Data Analytics, AI, and engineering.
+                            </p>
+
+                            <div class="banner-actions">
+                                <a href="profile-setup.html?mode=edit" class="primary-action">
+                                    Update My Profile <span>→</span>
+                                </a>
+                                <button type="button" id="openToWorkToggle" class="secondary-action" aria-pressed="false">
+                                    Open to work: Off
+                                </button>
+                                <button type="button" id="resetFiltersBtn" class="secondary-action">
+                                    Reset Filters
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="banner-badge-box">
+                            <div class="badge-flower top-f">✿</div>
+                            <span class="badge-kicker">ALUMNI SHOWN</span>
+                            <strong id="directoryCount">0</strong>
+                            <small id="dataSourceBadge">Loading records...</small>
+                            <div class="badge-flower bottom-f">❋</div>
+                        </div>
+                    </div>
+
+                    <!-- CENTERED GOLD MOTIF STRIP -->
+                    <div class="banner-motif-bar" aria-hidden="true">
+                        <span>✿</span>
+                        <span>✦</span>
+                        <span>❋</span>
+                        <span>❖</span>
+                        <span>❋</span>
+                        <span>✦</span>
+                        <span>✿</span>
+                    </div>
+                </section>
+
+                <!-- SEARCH, FILTERS & SORTING -->
+                <section class="filter-card">
+                    <div class="filter-grid">
+                        <div class="filter-field search-field">
+                            <label for="searchInput">Search Alumni</label>
+                            <input
+                                type="search"
+                                id="searchInput"
+                                placeholder="Search by name, skill, university, or city..."
+                            >
+                        </div>
+
+                        <div class="filter-field">
+                            <label for="cityFilter">City</label>
+                            <select id="cityFilter">
+                                <option value="all">All Cities</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-field">
+                            <label for="clusterFilter">Cluster (1–6)</label>
+                            <select id="clusterFilter">
+                                <option value="all">All Clusters</option>
+                                <option value="1">Cluster 1</option>
+                                <option value="2">Cluster 2</option>
+                                <option value="3">Cluster 3</option>
+                                <option value="4">Cluster 4</option>
+                                <option value="5">Cluster 5</option>
+                                <option value="6">Cluster 6</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-field">
+                            <label for="skillFilter">Skill / Track</label>
+                            <select id="skillFilter">
+                                <option value="all">All Skills</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-field">
+                            <label for="workModeFilter">Work Mode</label>
+                            <select id="workModeFilter">
+                                <option value="all">All Work Modes</option>
+                                <option value="Remote">Remote</option>
+                                <option value="Hybrid">Hybrid</option>
+                                <option value="On-site">On-site</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-field">
+                            <label for="sortSelect">Sort By</label>
+                            <select id="sortSelect">
+                                <option value="name-asc">Name (A–Z)</option>
+                                <option value="name-desc">Name (Z–A)</option>
+                                <option value="cluster-asc">Cluster (1 to 6)</option>
+                                <option value="cluster-desc">Cluster (6 to 1)</option>
+                                <option value="city-asc">City (A–Z)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="filter-meta-row">
+                        <span id="resultsSummary">Showing alumni profiles</span>
+                        <span id="demoNoticeText" class="demo-pill" hidden>
+                            No approved alumni profiles are available yet.
+                        </span>
+                    </div>
+                </section>
+
+                <!-- ALUMNI CARDS GRID -->
+                <section class="alumni-grid" id="alumniGrid" aria-live="polite"></section>
+
+                <!-- EMPTY STATE -->
+                <section class="empty-state" id="emptyState" hidden>
+                    <div class="empty-icon">✿</div>
+                    <h2>No Matching Alumni Found</h2>
+                    <p>
+                        No alumni profiles match your current search or filter selection.
+                        Try clearing a filter or searching another keyword.
+                    </p>
+                    <button type="button" id="emptyResetBtn" class="primary-action">
+                        Clear All Filters
+                    </button>
+                </section>
+
+                <!-- FOOTER -->
+                <footer class="dashboard-footer">
+                    <span>A community of Pakistani women building the future of technology.</span>
+                    <span>© 2026 AuratTech | Designed &amp; Developed by Eshaal Atif</span>
+                </footer>
+
+            </div>
+        </main>
+
+    </div>
+
+    <!-- ALUMNI PROFILE DETAIL MODAL -->
+    <div class="profile-modal-backdrop" id="profileModal" hidden>
+        <div class="profile-modal" role="dialog" aria-modal="true" aria-labelledby="modalAlumniName">
+            <div class="modal-ajrak-bar" aria-hidden="true"></div>
+
+            <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close profile modal">
+                ✕
+            </button>
+
+            <div class="modal-header">
+                <div class="modal-avatar" id="modalAvatar">A</div>
+                <div>
+                    <span class="modal-cluster-tag" id="modalClusterTag">Cluster 1</span>
+                    <h2 id="modalAlumniName">Alumni Name</h2>
+                    <p id="modalRole">Role</p>
+                </div>
+            </div>
+
+            <div class="modal-body">
+                <div class="modal-info-list">
+                    <div class="modal-info-item">
+                        <strong>University</strong>
+                        <span id="modalUniversity">—</span>
+                    </div>
+                    <div class="modal-info-item">
+                        <strong>City</strong>
+                        <span id="modalCity">—</span>
+                    </div>
+                    <div class="modal-info-item">
+                        <strong>Track</strong>
+                        <span id="modalTrack">—</span>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <h3>About</h3>
+                    <p id="modalBio">No bio provided.</p>
+                </div>
+
+                <div class="modal-section">
+                    <h3>Skills</h3>
+                    <div class="skill-tags" id="modalSkills"></div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <a href="#" target="_blank" rel="noopener noreferrer" class="primary-action" id="modalLinkedInLink">
+                    View LinkedIn ↗
+                </a>
+                <button type="button" class="secondary-modal-btn" id="modalDoneBtn">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOTTOM SINDHI AJRAK PATTI BORDER -->
+    <div class="ajrak-border bottom" aria-hidden="true"></div>
+
+    <script type="module" src="src/js/directory.ts"></script>
+</body>
+</html>

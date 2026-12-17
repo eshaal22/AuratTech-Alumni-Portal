@@ -1,0 +1,537 @@
+/* =========================================
+   AURATTECH ALUMNI PORTAL
+   APPROVAL PAGE — SINGLE COLUMN + TRUCK ART
+   ========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap');
+
+:root {
+    --pink: #D81B60;
+    --purple: #5B21B6;
+    --deep: #321047;
+    --gold: #E9B84C;
+    --cream: #FFF8F0;
+    --text: #3D2947;
+    --muted: #7D6E85;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background:
+        radial-gradient(circle at 12% 14%, rgba(245, 158, 11, 0.14), transparent 32%),
+        radial-gradient(circle at 88% 82%, rgba(216, 27, 96, 0.09), transparent 36%),
+        var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* =========================================
+   AJRAK TOP & BOTTOM BORDERS
+   ========================================= */
+
+.ajrak-border {
+    position: fixed;
+    left: 0;
+    width: 100%;
+    height: 15px;
+    background-color: #F3D79C;
+    background-image:
+        repeating-linear-gradient(45deg, transparent 0 8px, #C81E52 8px 11.5px, transparent 11.5px 19px),
+        repeating-linear-gradient(-45deg, transparent 0 8px, #1D3557 8px 11.5px, transparent 11.5px 19px);
+    z-index: 30;
+}
+
+.ajrak-border.top {
+    top: 0;
+}
+
+.ajrak-border.bottom {
+    bottom: 0;
+}
+
+/* =========================================
+   TRUCK ART WOMAN & JHUMKA IN SIDE BLANK SPACE
+   ========================================= */
+
+.truck-art-side {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 245px;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.truck-art-side.left-truck {
+    left: max(12px, calc((100vw - 640px) / 2 - 265px));
+}
+
+.truck-art-side.right-truck {
+    right: max(12px, calc((100vw - 640px) / 2 - 255px));
+}
+
+.truck-art-side svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 8px 18px rgba(50, 16, 71, 0.10));
+}
+
+@media (max-width: 1160px) {
+    .truck-art-side {
+        width: 195px;
+    }
+    .truck-art-side.left-truck {
+        left: 10px;
+    }
+    .truck-art-side.right-truck {
+        right: 10px;
+    }
+}
+
+@media (max-width: 1040px) {
+    .truck-art-side {
+        display: none;
+    }
+}
+
+/* =========================================
+   MAIN SINGLE COLUMN CONTAINER
+   ========================================= */
+
+.approval-panel {
+    min-height: 100vh;
+    padding: 38px 20px 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 5;
+}
+
+.approval-container {
+    width: 100%;
+    max-width: 640px;
+}
+
+/* =========================================
+   TOP BAR & LOGO BLOCK
+   ========================================= */
+
+.top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--purple);
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: 0.2s ease;
+}
+
+.back-link:hover {
+    color: var(--pink);
+    transform: translateX(-3px);
+}
+
+.logo-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 14px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #2B0D3E 0%, #3E1152 60%, #4E1563 100%);
+    box-shadow: 0 8px 20px rgba(50, 16, 71, 0.16);
+    border: 1px solid rgba(233, 184, 76, 0.5);
+    flex-shrink: 0;
+}
+
+.logo-brand-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.logo-icon {
+    width: 82px;
+    height: 44px;
+    padding: 4px 8px;
+    background: #FFFFFF;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.logo-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.logo-title {
+    color: #FF8BBE;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.1;
+    text-align: center;
+}
+
+.logo-vert-line {
+    width: 1px;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.35);
+    flex-shrink: 0;
+}
+
+.logo-sub {
+    color: #FFFFFF;
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 1.45;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+}
+
+/* =========================================
+   APPROVAL CARD
+   ========================================= */
+
+.status-card {
+    position: relative;
+    padding: 34px 38px;
+    background: #FFFFFF;
+    border: 1px solid #E7DCE8;
+    border-radius: 18px;
+    box-shadow: 0 16px 45px rgba(50, 16, 71, 0.08);
+    overflow: hidden;
+}
+
+.status-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(100deg, var(--pink), var(--purple), var(--gold));
+}
+
+/* =========================================
+   STATUS ICON
+   ========================================= */
+
+.status-icon {
+    position: relative;
+    width: 85px;
+    height: 85px;
+    margin: 4px auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-circle {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(100deg, var(--pink), var(--purple));
+    box-shadow: 0 8px 20px rgba(91, 33, 182, 0.2);
+    z-index: 2;
+}
+
+.icon-circle span {
+    color: white;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.orbit {
+    position: absolute;
+    border: 1px solid rgba(216, 27, 96, 0.25);
+    border-radius: 50%;
+}
+
+.orbit-one {
+    width: 78px;
+    height: 78px;
+}
+
+.orbit-two {
+    width: 86px;
+    height: 86px;
+    border-color: rgba(233, 184, 76, 0.65);
+}
+
+/* =========================================
+   STATUS HEADING
+   ========================================= */
+
+.status-label {
+    text-align: center;
+    color: var(--pink);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.status-card h2 {
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+    color: var(--deep);
+    font-size: 36px;
+    line-height: 1.22;
+    margin-bottom: 12px;
+}
+
+.status-card h2 span {
+    color: var(--pink);
+}
+
+.main-description {
+    max-width: 470px;
+    margin: 0 auto;
+    color: var(--muted);
+    font-size: 12.5px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+/* =========================================
+   PENDING APPROVAL BOX
+   ========================================= */
+
+.pending-box {
+    margin-top: 24px;
+    padding: 16px 18px;
+    border: 1px solid #F0DDAE;
+    border-radius: 10px;
+    background: #FFFAEF;
+}
+
+.pending-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+    color: #795416;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.pending-dot {
+    width: 9px;
+    height: 9px;
+    background: var(--gold);
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(233, 184, 76, 0.22);
+}
+
+.pending-box p {
+    padding-left: 19px;
+    color: #8B7654;
+    font-size: 12px;
+    line-height: 1.65;
+}
+
+/* =========================================
+   NEXT STEPS
+   ========================================= */
+
+.next-steps {
+    margin-top: 24px;
+}
+
+.next-steps h3 {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 16px;
+}
+
+.step {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.step-number {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    color: var(--pink);
+    background: #F8E2ED;
+    border: 1px solid rgba(233, 184, 76, 0.35);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.step-content h4 {
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.step-content p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.55;
+}
+
+/* =========================================
+   RETURN TO LOGIN BUTTON
+   ========================================= */
+
+.login-button {
+    width: 100%;
+    height: 52px;
+    margin-top: 12px;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(100deg, var(--pink), var(--purple));
+    color: white;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 7px 17px rgba(91, 33, 182, 0.17);
+    transition: 0.25s ease;
+}
+
+#continueSetupLink[hidden] {
+    display: none !important;
+}
+
+.login-button span {
+    font-size: 18px;
+}
+
+.login-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(91, 33, 182, 0.25);
+}
+
+.help-text {
+    margin-top: 16px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* =========================================
+   FOOTER & COPYRIGHT
+   ========================================= */
+
+.page-footer {
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(233, 184, 76, 0.55);
+    text-align: center;
+}
+
+.footer-note {
+    color: var(--muted);
+    font-size: 10.5px;
+    line-height: 1.6;
+}
+
+.copyright-line {
+    margin-top: 6px;
+    color: var(--deep);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 600px) {
+    .approval-panel {
+        padding: 32px 14px 48px;
+    }
+
+    .top-bar {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .logo-pill {
+        gap: 10px;
+        padding: 7px 12px;
+    }
+
+    .logo-icon {
+        width: 72px;
+        height: 40px;
+    }
+
+    .logo-title {
+        font-size: 13px;
+    }
+
+    .status-card {
+        padding: 28px 20px;
+    }
+
+    .status-card h2 {
+        font-size: 31px;
+    }
+}
+
+/* =========================================
+   ACCESSIBILITY
+   ========================================= */
+
+a:focus-visible {
+    outline: 3px solid rgba(216, 27, 96, 0.35);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+    }
+}
