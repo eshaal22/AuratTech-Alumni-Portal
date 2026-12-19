@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Community Hub | AuratTech Alumni Network</title>
+    <title>Community | AuratTech Alumni Network</title>
     <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/discussions.css">
     <link rel="stylesheet" href="css/portal-features.css">
     <link rel="stylesheet" href="css/aurattech-brand.css">
 </head>
@@ -19,115 +20,62 @@
             <a href="directory.html" class="nav-link"><span class="nav-icon">♧</span><span>Alumni Directory</span></a>
             <a href="opportunities.html" class="nav-link"><span class="nav-icon">✧</span><span>Opportunities</span></a>
             <a href="community.html" class="nav-link active"><span class="nav-icon">✦</span><span>Community</span></a>
+            <a href="project-showcase.html" class="nav-link"><span class="nav-icon">◆</span><span>Project Showcase</span></a>
             <a href="profile-setup.html?mode=edit" class="nav-link"><span class="nav-icon">◉</span><span>My Profile</span></a>
         </nav>
         <div class="sidebar-bottom">
             <div class="sidebar-decoration">✿ ✦ ✿</div>
             <p>From Karachi to Hunza,<br><strong>One Community.</strong></p>
             <span>Pakistani women shaping tech.</span>
-            <a href="index.html" id="communityLogout" class="nav-link sidebar-signout"><span class="nav-icon">↪</span><span>Sign Out</span></a>
+            <a href="index.html" id="logoutLink" class="nav-link sidebar-signout"><span class="nav-icon">↪</span><span>Sign Out</span></a>
         </div>
     </aside>
     <main class="main-content">
-        <header class="topbar"><div class="breadcrumb"><span>Pakistan Alumni</span><span class="breadcrumb-separator">✦</span><strong>Community Hub</strong></div><div class="topbar-right"><div class="topbar-date" id="communityDate"></div><div class="topbar-profile"><div class="avatar" id="communityAvatar">A</div><div class="topbar-user"><strong id="communityName">Alumni Member</strong><span>Alumni Member</span></div></div></div></header>
+        <header class="topbar">
+            <div class="breadcrumb"><span>Pakistan Alumni</span><span class="breadcrumb-separator">✦</span><strong>Community</strong></div>
+            <div class="topbar-right"><div class="topbar-date" id="currentDate"></div><div class="topbar-profile"><div class="avatar" id="topAvatar">AT</div><div class="topbar-user"><strong id="topName">Alumni Member</strong><span>Alumni Member</span></div></div></div>
+        </header>
         <div class="content-wrapper">
-            <section class="welcome-banner"><div class="banner-ajrak-strip" aria-hidden="true"></div><div class="banner-flex"><div class="welcome-content"><span class="welcome-eyebrow"><span class="live-dot"></span> SHARE, STUDY &amp; BUILD TOGETHER</span><h1>Your <span>Community Circle</span></h1><p>Explore study circles, peer Q&amp;A, alumni projects, workplace insights, and community updates.</p></div></div><div class="banner-motif-line" aria-hidden="true"><span>✿</span><span>✦</span><span>❋</span><span>❖</span><span>❋</span><span>✦</span><span>✿</span></div></section>
-            <div class="community-tabs" role="tablist" aria-label="Community sections">
-                <button type="button" class="community-tab-btn active" id="feedTab" role="tab" aria-selected="true" aria-controls="feedPanel" data-community-tab="feed">Feed &amp; Ideas</button>
-                <button type="button" class="community-tab-btn" id="studyTab" role="tab" aria-selected="false" aria-controls="studyPanel" data-community-tab="study">Study Circles</button>
-                <button type="button" class="community-tab-btn" id="qaTab" role="tab" aria-selected="false" aria-controls="qaPanel" data-community-tab="qa">Peer Q&amp;A</button>
-                <button type="button" class="community-tab-btn" id="projectsTab" role="tab" aria-selected="false" aria-controls="projectsPanel" data-community-tab="projects">Project Showcase</button>
-                <button type="button" class="community-tab-btn" id="safetyTab" role="tab" aria-selected="false" aria-controls="safetyPanel" data-community-tab="safety">Company Safety</button>
+            <section class="welcome-banner">
+                <div class="banner-ajrak-strip" aria-hidden="true"></div>
+                <div class="banner-flex"><div class="welcome-content"><span class="welcome-eyebrow"><span class="live-dot"></span> PEER QUESTIONS &amp; DISCUSSIONS</span><h1>Community <span>Circle</span></h1><p>Ask a question, share a useful takeaway, or join a conversation.</p></div></div>
+                <div class="banner-motif-line" aria-hidden="true"><span>✿</span><span>✦</span><span>❋</span><span>❖</span><span>❋</span><span>✦</span><span>✿</span></div>
+            </section>
+
+            <div class="community-tabs community-post-tabs" role="tablist" aria-label="Community post types">
+                <button type="button" class="community-tab-btn active" role="tab" aria-selected="true" data-community-filter="all">All Posts</button>
+                <button type="button" class="community-tab-btn" role="tab" aria-selected="false" data-community-filter="qa">Peer Q&amp;A</button>
+                <button type="button" class="community-tab-btn" role="tab" aria-selected="false" data-community-filter="discussion">Discussions</button>
             </div>
-            <section class="community-tab-panel community-panel-grid" id="feedPanel" role="tabpanel" aria-labelledby="feedTab" data-community-panel="feed">
-                <section class="feature-panel" id="community-feed">
-                    <div class="panel-heading"><div><span class="section-kicker">COMMUNITY FEED</span><h2>Recent Updates</h2></div></div>
-                    <form id="feedForm" class="feature-form"><label>Share a milestone, resource, or update<textarea id="feedText" rows="3" required maxlength="500" placeholder="What would you like the community to know?"></textarea></label><button class="feature-button" type="submit">Post to Community</button></form>
-                    <div id="feedList" class="feature-list" aria-live="polite"></div>
-                </section>
-                <section class="feature-panel" id="feature-board">
-                    <div class="panel-heading"><div><span class="section-kicker">WHAT'S MISSING?</span><h2>Feature Board</h2></div></div>
-                    <p class="feature-muted">Suggest a feature or vote for ideas that would make the alumni portal more useful.</p>
-                    <form id="featureForm" class="feature-form"><label>Feature idea<input id="featureTitle" required maxlength="120" placeholder="What should AuratTech add?"></label><button class="feature-button" type="submit">Add Idea</button></form>
-                    <div id="featureBoardList" class="feature-list"></div>
-                </section>
-            </section>
-            <section class="community-tab-panel" id="studyPanel" role="tabpanel" aria-labelledby="studyTab" data-community-panel="study" hidden>
-                <div class="community-panel-grid tab-card-grid">
-                    <section class="feature-panel">
-                        <div class="panel-heading"><div><span class="section-kicker">START A CIRCLE</span><h2>Create a Study Circle</h2></div></div>
-                        <form id="studyCircleForm" class="feature-form">
-                            <label>Study circle topic<input id="studyTopic" required maxlength="100" placeholder="For example: SQL joins or React foundations"></label>
-                            <label>Track / cluster focus<input id="studyTrack" maxlength="80" placeholder="Data Analytics, Web Development, or Career Prep"></label>
-                            <label>Session notes<textarea id="studyNotes" rows="4" required maxlength="500" placeholder="Share meeting goals, resources, and availability"></textarea></label>
-                            <button class="feature-button" type="submit">Create Study Circle</button>
-                        </form>
-                    </section>
-                    <section class="feature-panel" id="study-peer-qa">
-                        <div class="panel-heading"><div><span class="section-kicker">ACTIVE CIRCLES</span><h2>Learn in Community</h2></div></div>
-                        <div id="studyCircleList" class="feature-list"></div>
-                    </section>
+
+            <section class="filter-card">
+                <div class="filter-grid">
+                    <div class="filter-field search-field"><label for="searchDiscussionsInput">Search Community</label><input type="search" id="searchDiscussionsInput" placeholder="Search questions, topics, or members..."></div>
+                    <div class="filter-field"><label for="sortDiscussionsSelect">Sort By</label><select id="sortDiscussionsSelect"><option value="newest">Most Recent</option><option value="replies">Most Replies</option><option value="likes">Most Appreciated</option></select></div>
+                    <button type="button" id="openNewPostBtn" class="primary-action">Start a Post</button>
                 </div>
+                <div class="filter-meta-row"><span id="threadsSummary">Showing community posts</span></div>
             </section>
-            <section class="community-tab-panel" id="qaPanel" role="tabpanel" aria-labelledby="qaTab" data-community-panel="qa" hidden>
-                <div class="community-panel-grid tab-card-grid">
-                    <section class="feature-panel">
-                        <div class="panel-heading"><div><span class="section-kicker">ASK THE COMMUNITY</span><h2>Start a Peer Question</h2></div></div>
-                        <form id="qaForm" class="feature-form">
-                            <label>Question title<input id="qaTitle" required maxlength="120" placeholder="What would you like to ask?"></label>
-                            <label>Question details<textarea id="qaDetails" rows="5" required maxlength="600" placeholder="Add context, what you tried, and the answer you need"></textarea></label>
-                            <label>Tags / topic<input id="qaTags" maxlength="160" placeholder="Career, Portfolio, SQL"></label>
-                            <button class="feature-button" type="submit">Publish Question</button>
-                        </form>
-                    </section>
-                    <section class="feature-panel">
-                        <div class="panel-heading"><div><span class="section-kicker">PEER DISCUSSIONS</span><h2>Recent Questions</h2></div></div>
-                        <div id="qaPreviewList" class="community-preview-list" aria-live="polite"></div>
-                    </section>
-                </div>
+
+            <section class="composer-card" id="composerCard" hidden>
+                <div class="composer-top"><h2>Start a Community Post</h2><button type="button" id="closeComposerBtn" class="icon-close-btn" aria-label="Close composer">✕</button></div>
+                <form id="newDiscussionForm" class="composer-form">
+                    <div class="composer-row">
+                        <div class="filter-field"><label for="postTitleInput">Title</label><input type="text" id="postTitleInput" maxlength="120" placeholder="What would you like to share?" required></div>
+                        <div class="filter-field"><label for="postCategoryInput">Post Type</label><select id="postCategoryInput"><option value="Peer Q&amp;A">Peer Q&amp;A</option><option value="Discussion">Discussion</option></select></div>
+                    </div>
+                    <div class="filter-field"><label for="postBodyInput">Details</label><textarea id="postBodyInput" rows="4" maxlength="600" placeholder="Add context, a question, or a helpful takeaway..." required></textarea></div>
+                    <div class="composer-actions"><button type="submit" class="primary-action">Publish Post</button><button type="button" id="cancelComposerBtn" class="secondary-modal-btn">Cancel</button></div>
+                </form>
             </section>
-            <section class="community-tab-panel" id="projectsPanel" role="tabpanel" aria-labelledby="projectsTab" data-community-panel="projects" hidden>
-                <div class="community-panel-grid tab-card-grid">
-                    <section class="feature-panel" id="project-showcase">
-                        <div class="panel-heading"><div><span class="section-kicker">PROJECT SHOWCASE</span><h2>Publish an Alumni Project</h2></div></div>
-                        <form id="projectForm" class="feature-form">
-                            <label>Project title<input id="projectTitle" required maxlength="100" placeholder="Name your project"></label>
-                            <label>Project Link (GitHub, live demo, or portfolio)<input id="projectLink" type="url" required placeholder="https://github.com/... or https://..."></label>
-                            <label>Cover Image URL<input id="projectCover" type="url" placeholder="https://.../project-cover.jpg"></label>
-                            <label>Brief project summary<textarea id="projectDescription" rows="4" required maxlength="500" placeholder="What did you build, what tools did you use, and what outcome did it achieve?"></textarea></label>
-                            <button class="feature-button" type="submit">Submit for Admin Approval</button>
-                        </form>
-                    </section>
-                    <section class="feature-panel project-showcase-panel">
-                        <div class="panel-heading"><div><span class="section-kicker">APPROVED SHOWCASE</span><h2>Alumni Projects</h2></div></div>
-                        <div id="projectList" class="feature-list project-cover-grid" aria-live="polite"></div>
-                        <div class="feature-subsection"><span class="section-kicker">MY SUBMISSIONS</span><div id="myProjectSubmissions" class="feature-list" aria-live="polite"></div></div>
-                    </section>
-                </div>
-            </section>
-            <section class="community-tab-panel" id="safetyPanel" role="tabpanel" aria-labelledby="safetyTab" data-community-panel="safety" hidden>
-                <div class="community-panel-grid tab-card-grid">
-                    <section class="feature-panel">
-                        <div class="panel-heading"><div><span class="section-kicker">WORKPLACE FEEDBACK</span><h2>Share Safety &amp; Culture Notes</h2></div></div>
-                        <form id="companySafetyForm" class="feature-form">
-                            <label>Company or team name<input id="companySafetyName" required maxlength="100" placeholder="Company or team"></label>
-                            <label>Safety / culture feedback<textarea id="companySafetyNotes" rows="5" required maxlength="600" placeholder="Share respectful culture, clear boundaries, support, or concerns"></textarea></label>
-                            <label>Safety rating (1–5)<select id="companySafetyRating"><option value="5">5 - Excellent support</option><option value="4">4 - Good</option><option value="3">3 - Mixed</option><option value="2">2 - Concerning</option><option value="1">1 - Unsafe</option></select></label>
-                            <button class="feature-button" type="submit">Share Safety Note</button>
-                        </form>
-                    </section>
-                    <section class="feature-panel">
-                        <div class="panel-heading"><div><span class="section-kicker">COMMUNITY SAFETY</span><h2>Workplace Insights</h2></div><a class="feature-button secondary" href="safety.html">Browse Companies</a></div>
-                        <p class="feature-muted">Share practical workplace guidance while protecting personal details and colleagues.</p>
-                        <div id="safetyPreviewList" class="community-preview-list" aria-live="polite"></div>
-                    </section>
-                </div>
-            </section>
+
+            <section class="threads-list" id="threadsList" aria-live="polite"></section>
+            <section class="empty-state" id="emptyThreadsState" hidden><div class="empty-icon">✿</div><h2>No matching posts</h2><p>Try another tab or start a new community post.</p></section>
             <footer class="dashboard-footer"><span>A community of Pakistani women building the future of technology.</span><span>© 2026 AuratTech | Designed &amp; Developed by Eshaal Atif</span></footer>
         </div>
     </main>
 </div>
 <div class="ajrak-border bottom" aria-hidden="true"></div>
-<script type="module" src="src/js/community.ts"></script>
+<script type="module" src="src/js/discussions.ts"></script>
 </body>
 </html>

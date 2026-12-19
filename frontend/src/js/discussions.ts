@@ -29,6 +29,7 @@ const postBodyInput = document.getElementById("postBodyInput") as HTMLTextAreaEl
 let currentUserId = "";
 let currentUserName = "";
 let threads: DiscussionThread[] = [];
+let communityFilter: "all" | "qa" | "discussion" = "all";
 
 function metadataText(item: PortalContent, key: string, fallback = "") {
     const value = item.metadata[key];
@@ -119,8 +120,12 @@ function filteredThreads() {
     const sort = sortSelect?.value || "newest";
     const filtered = threads.filter(thread => {
         const matchesCategory = category === "all" || thread.category === category;
+        const postType = thread.category.toLowerCase().includes("q&a") || thread.category.toLowerCase().includes("question")
+            ? "qa"
+            : "discussion";
+        const matchesCommunityTab = communityFilter === "all" || postType === communityFilter;
         const text = [thread.title, thread.body, thread.author, thread.category, ...thread.replies.map(reply => `${reply.author} ${reply.text}`)].join(" ").toLowerCase();
-        return matchesCategory && (!query || text.includes(query));
+        return matchesCategory && matchesCommunityTab && (!query || text.includes(query));
     });
     filtered.sort((a, b) => {
         if (sort === "replies") return b.replies.length - a.replies.length;
@@ -182,6 +187,20 @@ document.getElementById("closeComposerBtn")?.addEventListener("click", closeComp
 document.getElementById("cancelComposerBtn")?.addEventListener("click", closeComposer);
 document.getElementById("resetFiltersBtn")?.addEventListener("click", resetFilters);
 document.getElementById("emptyResetBtn")?.addEventListener("click", resetFilters);
+
+document.querySelectorAll<HTMLButtonElement>("[data-community-filter]").forEach(button => {
+    button.addEventListener("click", () => {
+        const filter = button.dataset.communityFilter;
+        if (filter !== "all" && filter !== "qa" && filter !== "discussion") return;
+        communityFilter = filter;
+        document.querySelectorAll<HTMLButtonElement>("[data-community-filter]").forEach(tab => {
+            const isActive = tab === button;
+            tab.classList.toggle("active", isActive);
+            tab.setAttribute("aria-selected", String(isActive));
+        });
+        renderThreads();
+    });
+});
 
 threadsList?.addEventListener("click", async event => {
     const target = event.target;

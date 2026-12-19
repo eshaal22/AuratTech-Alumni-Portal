@@ -1,4 +1,12 @@
+:empty {
+    display: none;
+}
+
 .feature-panel {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
     background: #FFFDF9;
     border: 1px solid rgba(74, 28, 107, 0.08);
     border-top: 2px solid var(--gold, #E9B84C);
@@ -130,6 +138,8 @@
 }
 
 .feature-item {
+    height: 100%;
+    box-sizing: border-box;
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
@@ -171,6 +181,7 @@
     align-items: center;
     flex-wrap: wrap;
     flex-shrink: 0;
+    margin-top: auto;
 }
 
 .feature-actions button {
@@ -298,15 +309,112 @@
 .project-cover-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    align-items: stretch;
+    gap: 16px;
 }
 
 .at-post-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
     padding: 12px 14px;
     border: 1px solid rgba(74, 28, 107, 0.10);
     border-radius: 12px;
     background: #FFFDF9;
     margin-top: 10px;
+}
+
+.project-showcase-card {
+    border: 1px solid rgba(233, 184, 76, 0.35);
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 8px 22px rgba(74, 28, 107, 0.055);
+    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.project-showcase-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(233, 184, 76, 0.70);
+    box-shadow: 0 14px 28px rgba(74, 28, 107, 0.12);
+}
+
+.project-card-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.project-submitter {
+    margin-top: 10px;
+}
+
+.project-card-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: auto;
+    padding-top: 14px;
+}
+
+.project-card-actions .feature-button {
+    margin-top: 0;
+}
+
+.project-showcase-layout {
+    margin-top: 20px;
+}
+
+.approved-projects-section {
+    margin-top: 20px;
+}
+
+.approved-projects-section .project-cover-grid {
+    margin-top: 14px;
+}
+
+.my-project-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.my-project-wrapper > .feature-status {
+    align-self: flex-start;
+    margin: 8px 14px 0;
+}
+
+.project-edit-dialog {
+    width: min(560px, calc(100vw - 32px));
+    max-height: calc(100vh - 32px);
+    margin: auto;
+    border: 1px solid rgba(233, 184, 76, 0.45);
+    border-radius: 16px;
+    padding: 22px;
+    background: #FFFDF9;
+    color: #382B3D;
+    box-shadow: 0 24px 60px rgba(74, 28, 107, 0.22);
+}
+
+.project-edit-dialog::backdrop {
+    background: rgba(22, 11, 30, 0.55);
+}
+
+.project-edit-dialog .icon-close-btn {
+    border: 1px solid rgba(74, 28, 107, 0.12);
+    border-radius: 999px;
+    background: #FFFDF9;
+    color: #4A1C6B;
+    width: 34px;
+    height: 34px;
+    cursor: pointer;
+}
+
+.composer-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: auto;
 }
 
 .at-post-heading {
@@ -383,6 +491,10 @@
 }
 
 .community-preview-item {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
     padding: 14px;
     border: 1px solid rgba(74, 28, 107, 0.08);
     border-radius: 16px;
@@ -798,6 +910,10 @@
     .admin-table-controls input,
     .admin-table-controls select {
         transition: none;
+    }
+
+    :empty {
+        display: none;
     }
 
     .feature-item:hover,

@@ -47,17 +47,23 @@ function renderNews(items: PortalContent[]) {
 function renderProjects(items: PortalContent[]) {
     const list = document.getElementById("projectApprovalList");
     if (!list) return;
-    const projects = items.filter(item => item.type === "project");
+    const projects = items.filter(item => item.type === "project" && item.status === "pending");
     if (!projects.length) {
-        list.innerHTML = '<div class="feature-item"><p>No alumni projects have been submitted yet.</p></div>';
+        list.innerHTML = '<div class="feature-item"><p>No projects are waiting for approval.</p></div>';
         return;
     }
-    list.innerHTML = projects.map(project => `
+    list.innerHTML = projects.map(project => {
+        const liveLink = getMetadataText(project, "live_link");
+        const githubLink = getMetadataText(project, "github_link");
+        const safeLiveLink = safeHttpUrl(liveLink) ? liveLink : "";
+        const safeGithubLink = safeHttpUrl(githubLink) ? githubLink : "";
+        return `
         <article class="feature-item">
-            <div><h3>${escapeHtml(project.title)}</h3><p>${escapeHtml(project.body)}</p><span class="feature-meta">Submitted by ${escapeHtml(getMetadataText(project, "author_name", "Alumni member"))}</span></div>
+            <div><h3>${escapeHtml(project.title)}</h3><p>${escapeHtml(project.body)}</p><span class="feature-meta">Submitted by ${escapeHtml(getMetadataText(project, "author_name", "Alumni member"))}</span>${safeLiveLink ? `<a class="feature-meta" href="${escapeHtml(safeLiveLink)}" target="_blank" rel="noopener noreferrer">Live project</a>` : ""}${safeGithubLink ? `<a class="feature-meta" href="${escapeHtml(safeGithubLink)}" target="_blank" rel="noopener noreferrer">GitHub</a>` : ""}</div>
             <div class="feature-actions"><span class="feature-status ${escapeHtml(project.status)}">${escapeHtml(project.status)}</span>${project.status === "pending" ? `<button class="approve" type="button" data-project-action="approved" data-project-id="${escapeHtml(project.id)}">Approve</button><button class="reject" type="button" data-project-action="rejected" data-project-id="${escapeHtml(project.id)}">Reject</button>` : ""}</div>
         </article>
-    `).join("");
+    `;
+    }).join("");
 }
 
 async function loadAdminContent() {

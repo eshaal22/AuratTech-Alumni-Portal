@@ -291,6 +291,20 @@ to authenticated
 using ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin')
 with check ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
 
+drop policy if exists "Project owners update pending projects" on public.portal_content;
+create policy "Project owners update pending projects"
+on public.portal_content for update
+to authenticated
+using (
+    created_by = (select auth.uid())
+    and type = 'project'
+)
+with check (
+    created_by = (select auth.uid())
+    and type = 'project'
+    and status = 'pending'
+);
+
 create table if not exists public.event_rsvps (
     event_id uuid not null references public.portal_content (id) on delete cascade,
     user_id uuid not null references auth.users (id) on delete cascade,

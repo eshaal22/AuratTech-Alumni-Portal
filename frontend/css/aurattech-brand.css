@@ -201,6 +201,22 @@ body[data-theme="dark"] .at-post-card {
     color: #FFFDF9;
 }
 
+body[data-theme="dark"] .project-showcase-card {
+    border-color: rgba(233, 184, 76, 0.35);
+}
+
+body[data-theme="dark"] .project-edit-dialog {
+    background: #221130;
+    color: #FFFDF9;
+    border-color: rgba(233, 184, 76, 0.35);
+}
+
+body[data-theme="dark"] .project-edit-dialog .icon-close-btn {
+    background: #160B1E;
+    color: #FFFDF9;
+    border-color: rgba(255, 253, 249, 0.12);
+}
+
 body[data-theme="dark"] .feature-form label,
 body[data-theme="dark"] .at-post-heading strong,
 body[data-theme="dark"] .at-post-heading span,

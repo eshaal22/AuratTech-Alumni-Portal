@@ -1,5 +1,5 @@
 import { supabase } from "../lib/supabaseClient";
-import { hydratePortalHeader } from "../lib/portalData";
+import { hydratePortalHeader, safeHttpUrl } from "../lib/portalData";
 
 export type CommunityTab =
   | "feed"
@@ -35,7 +35,7 @@ const LOCAL_IDEAS_KEY = "at_feature_ideas_v1";
 const LOCAL_REPORTS_KEY = "at_content_reports_v1";
 
 const TAB_MAP: Array<{ label: string; key: CommunityTab }> = [
-  { label: "Feed & Ideas", key: "feed" },
+  { label: "Discussions / Feed", key: "feed" },
   { label: "Study Circles", key: "study_circles" },
   { label: "Peer Q&A", key: "qa" },
   { label: "Project Showcase", key: "showcase" },
@@ -373,7 +373,83 @@ export async function initCommunitySection(): Promise<void> {
       "AuratTech Alumna";
   }
 
+  async function renderProjects(): Promise<void> {
+    const projectList = document.querySelector<HTMLElement>("#projectList");
+    const mySubmissions = document.querySelector<HTMLElement>("#myProjectSubmissions");
+    if (projectList) {
+      const { data, error } = await supabase
+        .from("portal_content")
+        .select("id, title, body, metadata, created_at")
+        .eq("type", "project")
+        .eq("status", "approved")
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        projectList.innerHTML = `<div class="feature-item"><p>${escapeHtml(error.message)}</p></div>`;
+      } else if (!data?.length) {
+        projectList.innerHTML = '<div class="feature-item"><p>No approved projects are in the showcase yet.</p></div>';
+      } else {
+        projectList.innerHTML = data.map((project) => {
+          const metadata = (project.metadata || {}) as Record<string, unknown>;
+          const author = typeof metadata.author_name === "string" ? metadata.author_name : "AuratTech Alumna";
+          const liveLinkValue = typeof metadata.live_link === "string" ? metadata.live_link : "";
+          const githubLinkValue = typeof metadata.github_link === "string" ? metadata.github_link : "";
+          const coverValue = typeof metadata.cover_image_url === "string" ? metadata.cover_image_url : "";
+          const liveLink = safeHttpUrl(liveLinkValue) ? liveLinkValue : "";
+          const githubLink = safeHttpUrl(githubLinkValue) ? githubLinkValue : "";
+          const cover = safeHttpUrl(coverValue) ? coverValue : "";
+          const techStack = Array.isArray(metadata.tech_stack)
+            ? metadata.tech_stack.map(String).filter(Boolean)
+            : typeof metadata.tech_stack === "string"
+              ? metadata.tech_stack.split(",").map(value => value.trim()).filter(Boolean)
+              : [];
+          return `
+            <article class="at-post-card project-showcase-card" data-project-id="${escapeHtml(String(project.id))}">
+              ${cover ? `<div class="project-cover-image" role="img" aria-label="${escapeHtml(String(project.title || "Project"))} cover" style="background-image:url('${escapeHtml(cover)}')"></div>` : ""}
+              <div class="project-card-content">
+                <div class="at-post-heading"><strong>${escapeHtml(String(project.title || "Alumni Project"))}</strong></div>
+                <p class="at-post-body">${escapeHtml(String(project.body || ""))}</p>
+                ${techStack.length ? `<div class="feature-tags">${techStack.map(tag => `<span>${escapeHtml(tag)}</span>`).join("")}</div>` : ""}
+                <span class="feature-meta project-submitter">Submitted by ${escapeHtml(author)}</span>
+              </div>
+              <div class="project-card-actions">
+                ${liveLink ? `<a class="feature-button secondary" href="${escapeHtml(liveLink)}" target="_blank" rel="noopener noreferrer">View Live</a>` : ""}
+                ${githubLink ? `<a class="feature-button secondary" href="${escapeHtml(githubLink)}" target="_blank" rel="noopener noreferrer">GitHub</a>` : ""}
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+    }
+
+    if (mySubmissions && userRes?.user) {
+      const { data, error } = await supabase
+        .from("portal_content")
+        .select("id, title, body, status, metadata, created_at")
+        .eq("type", "project")
+        .eq("created_by", userRes.user.id)
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        mySubmissions.innerHTML = `<div class="feature-item"><p>${escapeHtml(error.message)}</p></div>`;
+      } else if (!data?.length) {
+        mySubmissions.innerHTML = '<div class="feature-item"><p>You have not submitted a project yet.</p></div>';
+      } else {
+        mySubmissions.innerHTML = data.map((project) => `
+          <article class="feature-item my-project-item">
+            <div><h3>${escapeHtml(String(project.title))}</h3><p>${escapeHtml(String(project.body))}</p></div>
+            <span class="feature-status ${escapeHtml(String(project.status))}">${escapeHtml(String(project.status))}</span>
+          </article>
+        `).join("");
+      }
+    }
+  }
+
   async function renderTabPosts(tab: CommunityTab): Promise<void> {
+    if (tab === "showcase") {
+      await renderProjects();
+      return;
+    }
     const dbPosts = await fetchPostsByTab(tab);
     const posts = dbPosts.length ? dbPosts : STARTER_POSTS[tab];
     const listByTab: Record<CommunityTab, string> = {
@@ -497,20 +573,49 @@ export async function initCommunitySection(): Promise<void> {
     event.preventDefault();
     const title = (document.querySelector<HTMLInputElement>("#projectTitle")?.value || "").trim();
     const projectLink = (document.querySelector<HTMLInputElement>("#projectLink")?.value || "").trim();
+    const liveLink = (document.querySelector<HTMLInputElement>("#projectLiveLink")?.value || "").trim();
     const coverImageUrl = (document.querySelector<HTMLInputElement>("#projectCover")?.value || "").trim();
     const summary = (document.querySelector<HTMLTextAreaElement>("#projectDescription")?.value || "").trim();
-    if (!title || !projectLink || !summary) return;
-    await createCommunityPost({
-      author_name: currentUserName,
-      tab_category: "showcase",
+    const techStack = (document.querySelector<HTMLInputElement>("#projectTechStack")?.value || "")
+      .split(",").map(value => value.trim()).filter(Boolean);
+    const message = document.querySelector<HTMLElement>("#projectSubmissionMessage");
+    if (!title || (!projectLink && !liveLink) || !summary || !techStack.length) {
+      if (message) message.textContent = "Add a project title, summary, tech stack, and at least one project link.";
+      return;
+    }
+    if (
+      (liveLink && !safeHttpUrl(liveLink)) ||
+      (projectLink && !safeHttpUrl(projectLink)) ||
+      (coverImageUrl && !safeHttpUrl(coverImageUrl))
+    ) {
+      if (message) message.textContent = "Use valid HTTP or HTTPS URLs for project and cover links.";
+      return;
+    }
+    if (!userRes?.user) {
+      if (message) message.textContent = "Sign in again before submitting a project.";
+      return;
+    }
+    const { error } = await supabase.from("portal_content").insert({
+      type: "project",
+      created_by: userRes.user.id,
       title,
       body: summary,
-      tags: ["Project Showcase"],
-      project_link: projectLink,
-      cover_image_url: coverImageUrl || null,
+      status: "pending",
+      metadata: {
+        author_name: currentUserName,
+        live_link: liveLink || null,
+        github_link: projectLink || null,
+        cover_image_url: coverImageUrl || null,
+        tech_stack: techStack,
+      },
     });
+    if (error) {
+      if (message) message.textContent = error.message;
+      return;
+    }
     projectForm.reset();
-    await renderTabPosts("showcase");
+    if (message) message.textContent = "Project submitted! It is pending Admin approval.";
+    await renderProjects();
   });
 
   const safetyForm = document.querySelector<HTMLFormElement>("#companySafetyForm");
