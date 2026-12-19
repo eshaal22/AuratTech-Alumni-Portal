@@ -32,31 +32,31 @@
     <main class="main-content">
         <header class="topbar"><div class="breadcrumb"><span>Pakistan Alumni</span><span class="breadcrumb-separator">✦</span><strong>Project Showcase</strong></div><div class="topbar-right"><div class="topbar-date" id="projectShowcaseDate"></div><div class="topbar-profile"><div class="avatar" id="projectShowcaseAvatar">AT</div><div class="topbar-user"><strong id="projectShowcaseName">Alumni Member</strong><span>Alumni Member</span></div></div></div></header>
         <div class="content-wrapper">
-            <section class="welcome-banner"><div class="banner-ajrak-strip" aria-hidden="true"></div><div class="banner-flex"><div class="welcome-content"><span class="welcome-eyebrow"><span class="live-dot"></span> BUILD, SHARE &amp; INSPIRE</span><h1>Alumni <span>Project Showcase</span></h1><p>Discover approved projects and share your own work with the community.</p></div></div><div class="banner-motif-line" aria-hidden="true"><span>✿</span><span>✦</span><span>❋</span><span>❖</span><span>❋</span><span>✦</span><span>✿</span></div></section>
+            <section class="welcome-banner"><div class="banner-ajrak-strip" aria-hidden="true"></div><div class="banner-flex"><div class="welcome-content"><span class="welcome-eyebrow"><span class="live-dot"></span> BUILD, SHARE &amp; INSPIRE</span><h1>Alumni <span>Project Showcase</span></h1><p>Discover approved projects and share your own work with the community.</p><div class="welcome-actions"><button type="button" id="openProjectSubmit" class="primary-action project-hero-action" aria-haspopup="dialog"><span class="plus" aria-hidden="true">+</span> Submit Project</button></div></div></div><div class="banner-motif-line" aria-hidden="true"><span>✿</span><span>✦</span><span>❋</span><span>❖</span><span>❋</span><span>✦</span><span>✿</span></div></section>
 
-            <section class="community-panel-grid tab-card-grid project-showcase-layout">
-                <section class="feature-panel">
-                    <div class="panel-heading"><div><span class="section-kicker">SUBMIT A PROJECT</span><h2>Share Your Work</h2></div></div>
-                    <form id="projectForm" class="feature-form">
-                        <label>Project title<input id="projectTitle" required maxlength="100" placeholder="Name your project"></label>
-                        <label>Short description<textarea id="projectDescription" rows="4" required maxlength="500" placeholder="What did you build and what problem does it solve?"></textarea></label>
-                        <label>Tech stack<input id="projectTechStack" required maxlength="160" placeholder="React, Supabase, TypeScript"></label>
-                        <label>Live project link<input id="projectLiveLink" type="url" placeholder="https://..."></label>
-                        <label>GitHub link<input id="projectLink" type="url" placeholder="https://github.com/..."></label>
-                        <label>Cover image URL<input id="projectCover" type="url" placeholder="https://.../cover.jpg"></label>
-                        <button class="feature-button" type="submit">Submit for Admin Approval</button>
-                    </form>
-                    <p id="projectSubmissionMessage" class="feature-message" role="status" aria-live="polite"></p>
-                </section>
-                <section class="feature-panel project-showcase-panel">
-                    <div class="panel-heading"><div><span class="section-kicker">MY PROJECTS</span><h2>My Submissions</h2></div></div>
-                    <div id="myProjectSubmissions" class="feature-list" aria-live="polite"></div>
-                </section>
+            <p id="projectSubmissionMessage" class="feature-message" role="status" aria-live="polite"></p>
+
+            <section class="project-toolbar" aria-label="Project views and filters">
+                <div class="community-tabs project-tabs" role="tablist" aria-label="Project views">
+                    <button type="button" class="community-tab-btn active" role="tab" id="projectTabApproved" data-project-tab="approved" aria-selected="true" aria-controls="projectPanelApproved">Approved Showcase<span class="project-tab-count" id="approvedProjectCount">0</span></button>
+                    <button type="button" class="community-tab-btn" role="tab" id="projectTabMine" data-project-tab="mine" aria-selected="false" aria-controls="projectPanelMine" tabindex="-1">My Submissions<span class="project-tab-count" id="myProjectCount">0</span></button>
+                </div>
+                <div class="project-filters">
+                    <label class="sr-only" for="projectSearch">Search projects</label>
+                    <input type="search" id="projectSearch" placeholder="Search by title, alumna or description">
+                    <label class="sr-only" for="projectSkillFilter">Filter by skill</label>
+                    <select id="projectSkillFilter"><option value="">All skills</option></select>
+                </div>
             </section>
 
-            <section class="feature-panel approved-projects-section">
-                <div class="panel-heading"><div><span class="section-kicker">APPROVED PROJECTS</span><h2>Project Showcase</h2></div></div>
-                <div id="projectList" class="project-cover-grid" aria-live="polite"></div>
+            <section class="project-panel" id="projectPanelApproved" role="tabpanel" aria-labelledby="projectTabApproved">
+                <p class="project-results-note" id="approvedResultsNote" aria-live="polite"></p>
+                <div id="projectList" class="project-grid" aria-live="polite"><p class="project-empty">Loading approved projects…</p></div>
+            </section>
+
+            <section class="project-panel" id="projectPanelMine" role="tabpanel" aria-labelledby="projectTabMine" hidden>
+                <p class="project-results-note" id="myResultsNote" aria-live="polite"></p>
+                <div id="myProjectSubmissions" class="project-grid" aria-live="polite"><p class="project-empty">Loading your submissions…</p></div>
             </section>
 
             <footer class="dashboard-footer"><span>A community of Pakistani women building the future of technology.</span><span>© 2026 AuratTech | Designed &amp; Developed by Eshaal Atif</span></footer>
@@ -64,18 +64,30 @@
     </main>
 </div>
 
-<dialog id="projectEditDialog" class="project-edit-dialog">
-    <form id="projectEditForm" class="feature-form">
-        <div class="panel-heading"><div><span class="section-kicker">EDIT PROJECT</span><h2>Update Project Details</h2></div><button type="button" id="closeProjectEdit" class="icon-close-btn" aria-label="Close edit dialog">✕</button></div>
-        <input type="hidden" id="editProjectId">
-        <label>Project title<input id="editProjectTitle" required maxlength="100"></label>
-        <label>Short description<textarea id="editProjectDescription" rows="4" required maxlength="500"></textarea></label>
-        <label>Tech stack<input id="editProjectTechStack" required maxlength="160"></label>
-        <label>Live project link<input id="editProjectLiveLink" type="url"></label>
-        <label>GitHub link<input id="editProjectLink" type="url"></label>
-        <label>Cover image URL<input id="editProjectCover" type="url"></label>
-        <div class="composer-actions"><button class="feature-button" type="submit">Save Changes</button><button type="button" id="cancelProjectEdit" class="feature-button secondary">Cancel</button></div>
-        <p id="projectEditMessage" class="feature-message" role="status" aria-live="polite"></p>
+<dialog id="projectDialog" class="project-modal" aria-labelledby="projectDialogTitle">
+    <div class="project-modal-head">
+        <div>
+            <span class="section-kicker" id="projectDialogKicker">SUBMIT A PROJECT</span>
+            <h2 id="projectDialogTitle">Share Your Work</h2>
+            <p id="projectDialogHint">Projects appear in the showcase after an admin approves them.</p>
+        </div>
+        <button type="button" id="closeProjectDialog" class="project-modal-close" aria-label="Close project form">✕</button>
+    </div>
+    <form id="projectForm" class="project-modal-form" novalidate>
+        <input type="hidden" id="projectId">
+        <label>Project title<input id="projectTitle" required maxlength="100" placeholder="Name your project" autocomplete="off"></label>
+        <label>Short description<textarea id="projectDescription" rows="4" required maxlength="500" placeholder="What did you build and what problem does it solve?"></textarea></label>
+        <label>Tech stack<input id="projectTechStack" required maxlength="160" placeholder="React, Supabase, TypeScript" autocomplete="off"><span class="field-hint">Separate each skill with a comma.</span></label>
+        <div class="feature-form-row">
+            <label>Live project link<input id="projectLiveLink" type="url" placeholder="https://..."></label>
+            <label>GitHub link<input id="projectLink" type="url" placeholder="https://github.com/..."></label>
+        </div>
+        <label>Cover image URL <span class="field-hint">Optional. A brand gradient is used if left empty.</span><input id="projectCover" type="url" placeholder="https://.../cover.jpg"></label>
+        <p id="projectFormMessage" class="feature-message" role="status" aria-live="polite"></p>
+        <div class="project-modal-actions">
+            <button type="button" id="cancelProjectDialog" class="feature-button secondary">Cancel</button>
+            <button class="feature-button" type="submit" id="projectFormSubmit">Submit for Admin Approval</button>
+        </div>
     </form>
 </dialog>
 

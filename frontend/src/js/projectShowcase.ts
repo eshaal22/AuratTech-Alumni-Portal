@@ -4,28 +4,66 @@ import { routeGuard } from "../lib/routeGuard";
 
 void routeGuard;
 
+type ProjectStatus = "published" | "pending" | "approved" | "rejected";
+
 type ProjectRow = {
     id: string;
     created_by: string;
     title: string;
     body: string;
-    status: "published" | "pending" | "approved" | "rejected";
+    status: ProjectStatus;
     metadata: Record<string, unknown>;
+    created_at: string;
+};
+
+type ProjectTab = "approved" | "mine";
+
+const PROJECT_COLUMNS = "id, created_by, title, body, status, metadata, created_at";
+const STATUS_LABELS: Record<ProjectStatus, string> = {
+    approved: "Approved",
+    published: "Approved",
+    pending: "Pending",
+    rejected: "Rejected"
 };
 
 let currentUserId = "";
 let currentUserName = "AuratTech Alumna";
+let approvedProjects: ProjectRow[] = [];
+let myProjects: ProjectRow[] = [];
+let activeTab: ProjectTab = "approved";
+let approvedError = "";
+let myError = "";
+
+function byId<T extends HTMLElement>(id: string): T | null {
+    return document.getElementById(id) as T | null;
+}
+
+function setText(id: string, text: string) {
+    const element = byId(id);
+    if (element) element.textContent = text;
+}
 
 function metadataText(project: ProjectRow, key: string): string {
-    const value = project.metadata[key];
+    const value = project.metadata?.[key];
     return typeof value === "string" ? value : "";
 }
 
 function techTags(project: ProjectRow): string[] {
-    const value = project.metadata.tech_stack;
-    if (Array.isArray(value)) return value.map(String).map(tag => tag.trim()).filter(Boolean);
-    if (typeof value === "string") return value.split(",").map(tag => tag.trim()).filter(Boolean);
-    return [];
+    const value = project.metadata?.tech_stack;
+    const tags = Array.isArray(value)
+        ? value.map(String)
+        : typeof value === "string"
+            ? value.split(",")
+            : [];
+    return [...new Set(tags.map(tag => tag.trim()).filter(Boolean))];
+}
+
+function parseTechStack(value: string): string[] {
+    return [...new Set(value.split(",").map(tag => tag.trim()).filter(Boolean))];
+}
+
+function projectInitials(title: string): string {
+    return title.split(/\s+/).filter(Boolean).slice(0, 2).map(word => word[0]?.toUpperCase()).join("") || "AT";
 }
 
 async function loadUser() {
@@ -42,214 +80,343 @@ async function loadUser() {
         String(data.user.user_metadata?.full_name || "").trim() ||
         data.user.email?.split("@")[0] ||
         "AuratTech Alumna";
-    const name = document.getElementById("projectShowcaseName");
-    const avatar = document.getElementById("projectShowcaseAvatar");
-    if (name) name.textContent = currentUserName;
-    if (avatar) avatar.textContent = currentUserName.split(/\s+/).slice(0, 2).map(part => part[0]?.toUpperCase()).join("") || "AT";
+    setText("projectShowcaseName", currentUserName);
+    setText("projectShowcaseAvatar", projectInitials(currentUserName));
 }
 
-function projectCard(project: ProjectRow, includeEdit: boolean): string {
+function projectCard(project: ProjectRow): string {
     const author = metadataText(project, "author_name") || "AuratTech Alumna";
-    const liveLink = metadataText(project, "live_link");
-    const githubLink = metadataText(project, "github_link");
-    const cover = metadataText(project, "cover_image_url");
-    const safeLiveLink = safeHttpUrl(liveLink) ? liveLink : "";
-    const safeGithubLink = safeHttpUrl(githubLink) ? githubLink : "";
-    const safeCover = safeHttpUrl(cover) ? cover : "";
+    const liveLink = safeHttpUrl(metadataText(project, "live_link"));
+    const githubLink = safeHttpUrl(metadataText(project, "github_link"));
+    const cover = safeHttpUrl(metadataText(project, "cover_image_url"));
     const tags = techTags(project);
+    const status = STATUS_LABELS[project.status] ? project.status : "pending";
+    const statusLabel = STATUS_LABELS[status];
+    const canEdit = Boolean(currentUserId) && project.created_by === currentUserId;
+    const title = project.title || "Alumni Project";
+
     return `
-        <article class="at-post-card project-showcase-card" data-project-id="${escapeHtml(project.id)}">
-            ${safeCover ? `<div class="project-cover-image" role="img" aria-label="${escapeHtml(project.title)} cover" style="background-image:url('${escapeHtml(safeCover)}')"></div>` : ""}
-            <div class="project-card-content">
-                <div class="at-post-heading"><strong>${escapeHtml(project.title)}</strong></div>
-                <p class="at-post-body">${escapeHtml(project.body)}</p>
-                ${tags.length ? `<div class="feature-tags">${tags.map(tag => `<span>${escapeHtml(tag)}</span>`).join("")}</div>` : ""}
-                <span class="feature-meta project-submitter">Submitted by ${escapeHtml(author)}</span>
+        <article class="project-card" data-project-id="${escapeHtml(project.id)}">
+            <div class="project-card-cover">
+                <span class="project-card-mark" aria-hidden="true">${escapeHtml(projectInitials(title))}</span>
+                ${cover ? `<img src="${escapeHtml(cover)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ""}
+                <span class="project-status-badge ${escapeHtml(status === "published" ? "approved" : status)}">${escapeHtml(statusLabel)}</span>
             </div>
-            <div class="project-card-actions">
-                ${safeLiveLink ? `<a class="feature-button secondary" href="${escapeHtml(safeLiveLink)}" target="_blank" rel="noopener noreferrer">View Live</a>` : ""}
-                ${safeGithubLink ? `<a class="feature-button secondary" href="${escapeHtml(safeGithubLink)}" target="_blank" rel="noopener noreferrer">GitHub</a>` : ""}
-                ${includeEdit ? `<button type="button" class="feature-button secondary" data-project-edit="${escapeHtml(project.id)}">Edit</button>` : ""}
+            <div class="project-card-body">
+                <h3>${escapeHtml(title)}</h3>
+                <span class="project-card-author">By ${escapeHtml(author)}</span>
+                <p class="project-card-desc">${escapeHtml(project.body)}</p>
+                ${tags.length ? `<ul class="project-stack" aria-label="Tech stack">${tags.map(tag => `<li>${escapeHtml(tag)}</li>`).join("")}</ul>` : ""}
+            </div>
+            <div class="project-card-footer">
+                ${liveLink ? `<a class="project-btn live" href="${escapeHtml(liveLink)}" target="_blank" rel="noopener noreferrer" aria-label="Open live version of ${escapeHtml(title)}">Live ↗</a>` : ""}
+                ${githubLink ? `<a class="project-btn github" href="${escapeHtml(githubLink)}" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub repository for ${escapeHtml(title)}">GitHub</a>` : ""}
+                ${canEdit ? `<button type="button" class="project-btn edit" data-project-edit="${escapeHtml(project.id)}" aria-label="Edit ${escapeHtml(title)}">Edit</button>` : ""}
             </div>
         </article>
     `;
 }
 
-async function renderProjects() {
-    const projectList = document.getElementById("projectList");
-    const myList = document.getElementById("myProjectSubmissions");
+function matchesFilters(project: ProjectRow, search: string, skill: string): boolean {
+    const tags = techTags(project);
+    if (skill && !tags.some(tag => tag.toLowerCase() === skill)) return false;
+    if (!search) return true;
+    const haystack = [
+        project.title,
+        project.body,
+        metadataText(project, "author_name"),
+        ...tags
+    ].join(" ").toLowerCase();
+    return haystack.includes(search);
+}
 
+function refreshSkillOptions() {
+    const select = byId<HTMLSelectElement>("projectSkillFilter");
+    if (!select) return;
+    const source = activeTab === "approved" ? approvedProjects : myProjects;
+    const skills = new Map<string, string>();
+    source.flatMap(techTags).forEach(tag => {
+        const key = tag.toLowerCase();
+        if (!skills.has(key)) skills.set(key, tag);
+    });
+    const previous = select.value;
+    const sorted = [...skills.entries()].sort((a, b) => a[1].localeCompare(b[1]));
+    select.innerHTML = `<option value="">All skills</option>${sorted
+        .map(([key, label]) => `<option value="${escapeHtml(key)}">${escapeHtml(label)}</option>`)
+        .join("")}`;
+    select.value = skills.has(previous) ? previous : "";
+}
+
+function renderList(
+    containerId: string,
+    noteId: string,
+    projects: ProjectRow[],
+    loadError: string,
+    emptyText: string
+) {
+    const container = byId(containerId);
+    if (!container) return;
+    if (loadError) {
+        container.innerHTML = `<p class="project-empty">${escapeHtml(loadError)}</p>`;
+        setText(noteId, "");
+        return;
+    }
+    const search = (byId<HTMLInputElement>("projectSearch")?.value || "").trim().toLowerCase();
+    const skill = byId<HTMLSelectElement>("projectSkillFilter")?.value || "";
+    const filtered = projects.filter(project => matchesFilters(project, search, skill));
+    const filtering = Boolean(search || skill);
+
+    if (!projects.length) {
+        container.innerHTML = `<p class="project-empty">${escapeHtml(emptyText)}</p>`;
+    } else if (!filtered.length) {
+        container.innerHTML = '<p class="project-empty">No projects match your search or skill filter.</p>';
+    } else {
+        container.innerHTML = filtered.map(projectCard).join("");
+    }
+    setText(noteId, filtering && projects.length
+        ? `Showing ${filtered.length} of ${projects.length} project${projects.length === 1 ? "" : "s"}.`
+        : "");
+}
+
+function renderActiveTab() {
+    if (activeTab === "approved") {
+        renderList("projectList", "approvedResultsNote", approvedProjects, approvedError, "No approved projects are in the showcase yet.");
+    } else {
+        renderList(
+            "myProjectSubmissions",
+            "myResultsNote",
+            myProjects,
+            myError,
+            currentUserId ? "You have not submitted a project yet. Use “+ Submit Project” to share your work." : "Sign in to see your submissions."
+        );
+    }
+}
+
+async function loadProjects() {
     const approvedResult = await supabase
         .from("portal_content")
-        .select("id, created_by, title, body, status, metadata")
+        .select(PROJECT_COLUMNS)
         .eq("type", "project")
         .eq("status", "approved")
         .order("created_at", { ascending: false });
-    if (projectList) {
-        if (approvedResult.error) {
-            projectList.innerHTML = `<div class="feature-item"><p>${escapeHtml(approvedResult.error.message)}</p></div>`;
-        } else if (!approvedResult.data?.length) {
-            projectList.innerHTML = '<div class="feature-item"><p>No approved projects are in the showcase yet.</p></div>';
-        } else {
-            projectList.innerHTML = (approvedResult.data as ProjectRow[]).map(project => projectCard(project, false)).join("");
-        }
-    }
+    approvedError = approvedResult.error?.message || "";
+    approvedProjects = (approvedResult.data || []) as ProjectRow[];
 
-    if (myList && currentUserId) {
+    if (currentUserId) {
         const ownResult = await supabase
             .from("portal_content")
-            .select("id, created_by, title, body, status, metadata")
+            .select(PROJECT_COLUMNS)
             .eq("type", "project")
             .eq("created_by", currentUserId)
             .order("created_at", { ascending: false });
-        if (ownResult.error) {
-            myList.innerHTML = `<div class="feature-item"><p>${escapeHtml(ownResult.error.message)}</p></div>`;
-        } else if (!ownResult.data?.length) {
-            myList.innerHTML = '<div class="feature-item"><p>You have not submitted a project yet.</p></div>';
-        } else {
-            myList.innerHTML = (ownResult.data as ProjectRow[]).map(project => `
-                <div class="my-project-wrapper">
-                    ${projectCard(project, true)}
-                    <span class="feature-status ${escapeHtml(project.status)}">${escapeHtml(project.status)}</span>
-                </div>
-            `).join("");
-        }
+        myError = ownResult.error?.message || "";
+        myProjects = (ownResult.data || []) as ProjectRow[];
+    } else {
+        myError = "";
+        myProjects = [];
     }
+
+    setText("approvedProjectCount", String(approvedProjects.length));
+    setText("myProjectCount", String(myProjects.length));
+    refreshSkillOptions();
+    renderActiveTab();
 }
 
-const projectForm = document.getElementById("projectForm") as HTMLFormElement | null;
-projectForm?.addEventListener("submit", async event => {
-    event.preventDefault();
-    const title = (document.getElementById("projectTitle") as HTMLInputElement).value.trim();
-    const description = (document.getElementById("projectDescription") as HTMLTextAreaElement).value.trim();
-    const techStack = (document.getElementById("projectTechStack") as HTMLInputElement).value.split(",").map(tag => tag.trim()).filter(Boolean);
-    const liveLink = (document.getElementById("projectLiveLink") as HTMLInputElement).value.trim();
-    const githubLink = (document.getElementById("projectLink") as HTMLInputElement).value.trim();
-    const cover = (document.getElementById("projectCover") as HTMLInputElement).value.trim();
-    const message = document.getElementById("projectSubmissionMessage");
-    if (!title || !description || !techStack.length || (!liveLink && !githubLink)) {
-        if (message) message.textContent = "Add a title, description, tech stack, and at least one project link.";
-        return;
-    }
-    if ([liveLink, githubLink, cover].some(link => link && !safeHttpUrl(link))) {
-        if (message) message.textContent = "Use valid HTTP or HTTPS URLs.";
-        return;
-    }
-    if (!currentUserId) {
-        if (message) message.textContent = "Sign in again before submitting a project.";
-        return;
-    }
-    const { error } = await supabase.from("portal_content").insert({
-        type: "project",
-        created_by: currentUserId,
-        title,
-        body: description,
-        status: "pending",
-        metadata: {
-            author_name: currentUserName,
-            live_link: liveLink || null,
-            github_link: githubLink || null,
-            cover_image_url: cover || null,
-            tech_stack: techStack
-        }
+function selectTab(tab: ProjectTab, focus = false) {
+    activeTab = tab;
+    document.querySelectorAll<HTMLButtonElement>("[data-project-tab]").forEach(button => {
+        const selected = button.dataset.projectTab === tab;
+        button.classList.toggle("active", selected);
+        button.setAttribute("aria-selected", String(selected));
+        button.tabIndex = selected ? 0 : -1;
+        if (selected && focus) button.focus();
     });
-    if (error) {
-        if (message) message.textContent = error.message;
-        return;
-    }
-    projectForm.reset();
-    if (message) message.textContent = "Project submitted! It is pending Admin approval.";
-    await renderProjects();
+    const approvedPanel = byId("projectPanelApproved");
+    const minePanel = byId("projectPanelMine");
+    if (approvedPanel) approvedPanel.hidden = tab !== "approved";
+    if (minePanel) minePanel.hidden = tab !== "mine";
+    refreshSkillOptions();
+    renderActiveTab();
+}
+
+document.querySelectorAll<HTMLButtonElement>("[data-project-tab]").forEach(button => {
+    button.addEventListener("click", () => selectTab(button.dataset.projectTab === "mine" ? "mine" : "approved"));
+    button.addEventListener("keydown", event => {
+        if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+        event.preventDefault();
+        selectTab(activeTab === "approved" ? "mine" : "approved", true);
+    });
 });
 
-const editDialog = document.getElementById("projectEditDialog") as HTMLDialogElement | null;
-function closeEditDialog() {
-    editDialog?.close();
-}
-document.getElementById("closeProjectEdit")?.addEventListener("click", closeEditDialog);
-document.getElementById("cancelProjectEdit")?.addEventListener("click", closeEditDialog);
+byId<HTMLInputElement>("projectSearch")?.addEventListener("input", renderActiveTab);
+byId<HTMLSelectElement>("projectSkillFilter")?.addEventListener("change", renderActiveTab);
 
-document.getElementById("myProjectSubmissions")?.addEventListener("click", async event => {
+// A broken cover URL falls back to the brand gradient underneath.
+["projectList", "myProjectSubmissions"].forEach(id => {
+    byId(id)?.addEventListener("error", event => {
+        const target = event.target;
+        if (target instanceof HTMLImageElement) target.remove();
+    }, true);
+});
+
+/* ---------- Submit / edit modal ---------- */
+
+const dialog = byId<HTMLDialogElement>("projectDialog");
+const form = byId<HTMLFormElement>("projectForm");
+const field = {
+    id: () => byId<HTMLInputElement>("projectId"),
+    title: () => byId<HTMLInputElement>("projectTitle"),
+    description: () => byId<HTMLTextAreaElement>("projectDescription"),
+    techStack: () => byId<HTMLInputElement>("projectTechStack"),
+    liveLink: () => byId<HTMLInputElement>("projectLiveLink"),
+    githubLink: () => byId<HTMLInputElement>("projectLink"),
+    cover: () => byId<HTMLInputElement>("projectCover")
+};
+let lastTrigger: HTMLElement | null = null;
+
+function setFormMessage(text: string) {
+    setText("projectFormMessage", text);
+}
+
+function openProjectDialog(project?: ProjectRow) {
+    if (!dialog || !form) return;
+    form.reset();
+    setFormMessage("");
+    const editing = Boolean(project);
+    setText("projectDialogKicker", editing ? "EDIT PROJECT" : "SUBMIT A PROJECT");
+    setText("projectDialogTitle", editing ? "Update Project Details" : "Share Your Work");
+    setText("projectDialogHint", editing
+        ? "Saving sends the project back to an admin for review before it reappears in the showcase."
+        : "Projects appear in the showcase after an admin approves them.");
+    setText("projectFormSubmit", editing ? "Save Changes" : "Submit for Admin Approval");
+    const idInput = field.id();
+    if (idInput) idInput.value = project?.id || "";
+    if (project) {
+        field.title()!.value = project.title;
+        field.description()!.value = project.body;
+        field.techStack()!.value = techTags(project).join(", ");
+        field.liveLink()!.value = metadataText(project, "live_link");
+        field.githubLink()!.value = metadataText(project, "github_link");
+        field.cover()!.value = metadataText(project, "cover_image_url");
+    }
+    lastTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    dialog.showModal();
+    field.title()?.focus();
+}
+
+function closeProjectDialog() {
+    dialog?.close();
+}
+
+dialog?.addEventListener("close", () => {
+    lastTrigger?.focus();
+    lastTrigger = null;
+});
+
+// Clicking the dimmed backdrop (outside the dialog box) closes it.
+dialog?.addEventListener("click", event => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    const inside = event.clientX >= rect.left && event.clientX <= rect.right &&
+        event.clientY >= rect.top && event.clientY <= rect.bottom;
+    if (!inside) closeProjectDialog();
+});
+
+byId("openProjectSubmit")?.addEventListener("click", () => openProjectDialog());
+byId("closeProjectDialog")?.addEventListener("click", closeProjectDialog);
+byId("cancelProjectDialog")?.addEventListener("click", closeProjectDialog);
+
+function handleEditClick(event: Event) {
     const target = event.target;
     if (!(target instanceof Element)) return;
     const button = target.closest<HTMLButtonElement>("[data-project-edit]");
     const projectId = button?.dataset.projectEdit;
-    if (!button || !projectId) return;
-    const { data, error } = await supabase
-        .from("portal_content")
-        .select("id, created_by, title, body, status, metadata")
-        .eq("id", projectId)
-        .eq("created_by", currentUserId)
-        .maybeSingle();
-    if (error || !data) return;
-    const project = data as ProjectRow;
-    (document.getElementById("editProjectId") as HTMLInputElement).value = project.id;
-    (document.getElementById("editProjectTitle") as HTMLInputElement).value = project.title;
-    (document.getElementById("editProjectDescription") as HTMLTextAreaElement).value = project.body;
-    (document.getElementById("editProjectTechStack") as HTMLInputElement).value = techTags(project).join(", ");
-    (document.getElementById("editProjectLiveLink") as HTMLInputElement).value = metadataText(project, "live_link");
-    (document.getElementById("editProjectLink") as HTMLInputElement).value = metadataText(project, "github_link");
-    (document.getElementById("editProjectCover") as HTMLInputElement).value = metadataText(project, "cover_image_url");
-    editDialog?.showModal();
-});
+    if (!projectId) return;
+    const project = myProjects.find(item => item.id === projectId) ||
+        approvedProjects.find(item => item.id === projectId && item.created_by === currentUserId);
+    if (project) openProjectDialog(project);
+}
 
-const editForm = document.getElementById("projectEditForm") as HTMLFormElement | null;
-editForm?.addEventListener("submit", async event => {
+byId("projectList")?.addEventListener("click", handleEditClick);
+byId("myProjectSubmissions")?.addEventListener("click", handleEditClick);
+
+form?.addEventListener("submit", async event => {
     event.preventDefault();
-    const projectId = (document.getElementById("editProjectId") as HTMLInputElement).value;
-    const title = (document.getElementById("editProjectTitle") as HTMLInputElement).value.trim();
-    const description = (document.getElementById("editProjectDescription") as HTMLTextAreaElement).value.trim();
-    const techStack = (document.getElementById("editProjectTechStack") as HTMLInputElement).value.split(",").map(tag => tag.trim()).filter(Boolean);
-    const liveLink = (document.getElementById("editProjectLiveLink") as HTMLInputElement).value.trim();
-    const githubLink = (document.getElementById("editProjectLink") as HTMLInputElement).value.trim();
-    const cover = (document.getElementById("editProjectCover") as HTMLInputElement).value.trim();
-    const message = document.getElementById("projectEditMessage");
+    const projectId = field.id()?.value || "";
+    const title = field.title()?.value.trim() || "";
+    const description = field.description()?.value.trim() || "";
+    const techStack = parseTechStack(field.techStack()?.value || "");
+    const liveLink = field.liveLink()?.value.trim() || "";
+    const githubLink = field.githubLink()?.value.trim() || "";
+    const cover = field.cover()?.value.trim() || "";
+
     if (!title || !description || !techStack.length || (!liveLink && !githubLink)) {
-        if (message) message.textContent = "Add a title, description, tech stack, and at least one project link.";
+        setFormMessage("Add a title, description, tech stack, and at least one project link.");
         return;
     }
     if ([liveLink, githubLink, cover].some(link => link && !safeHttpUrl(link))) {
-        if (message) message.textContent = "Use valid HTTP or HTTPS URLs.";
+        setFormMessage("Use valid HTTP or HTTPS URLs.");
         return;
     }
-    const { data: existing, error: loadError } = await supabase
-        .from("portal_content")
-        .select("metadata")
-        .eq("id", projectId)
-        .eq("created_by", currentUserId)
-        .maybeSingle();
-    if (loadError || !existing) {
-        if (message) message.textContent = loadError?.message || "Project could not be found.";
+    if (!currentUserId) {
+        setFormMessage("Sign in again before submitting a project.");
         return;
     }
-    const metadata = (existing.metadata || {}) as Record<string, unknown>;
-    const { error } = await supabase
-        .from("portal_content")
-        .update({
+
+    const submitButton = byId<HTMLButtonElement>("projectFormSubmit");
+    if (submitButton) submitButton.disabled = true;
+    setFormMessage(projectId ? "Saving changes…" : "Submitting project…");
+
+    const projectMetadata = {
+        author_name: currentUserName,
+        live_link: liveLink || null,
+        github_link: githubLink || null,
+        cover_image_url: cover || null,
+        tech_stack: techStack
+    };
+
+    let errorMessage = "";
+    if (projectId) {
+        const existing = myProjects.find(item => item.id === projectId);
+        const { error } = await supabase
+            .from("portal_content")
+            .update({
+                title,
+                body: description,
+                status: "pending",
+                metadata: { ...(existing?.metadata || {}), ...projectMetadata }
+            })
+            .eq("id", projectId)
+            .eq("created_by", currentUserId);
+        errorMessage = error?.message || "";
+    } else {
+        const { error } = await supabase.from("portal_content").insert({
+            type: "project",
+            created_by: currentUserId,
             title,
             body: description,
             status: "pending",
-            metadata: {
-                ...metadata,
-                author_name: currentUserName,
-                live_link: liveLink || null,
-                github_link: githubLink || null,
-                cover_image_url: cover || null,
-                tech_stack: techStack
-            }
-        })
-        .eq("id", projectId)
-        .eq("created_by", currentUserId);
-    if (error) {
-        if (message) message.textContent = error.message;
+            metadata: projectMetadata
+        });
+        errorMessage = error?.message || "";
+    }
+
+    if (submitButton) submitButton.disabled = false;
+    if (errorMessage) {
+        setFormMessage(errorMessage);
         return;
     }
-    if (message) message.textContent = "Changes saved! Pending Admin approval.";
-    await renderProjects();
-    window.setTimeout(closeEditDialog, 900);
+
+    closeProjectDialog();
+    setText("projectSubmissionMessage", projectId
+        ? "Changes saved! Your project is pending Admin approval again."
+        : "Project submitted! It is pending Admin approval.");
+    await loadProjects();
+    selectTab("mine");
+    window.setTimeout(() => setText("projectSubmissionMessage", ""), 6000);
 });
 
 void (async () => {
     await loadUser();
-    await renderProjects();
+    await loadProjects();
 })();

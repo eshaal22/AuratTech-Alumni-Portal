@@ -19,7 +19,9 @@
             <button type="button" class="nav-link admin-tab-link" data-admin-tab="opportunities" aria-selected="false"><span class="nav-icon">✧</span><span>Verified Opportunities</span></button>
             <button type="button" class="nav-link admin-tab-link" data-admin-tab="events" aria-selected="false"><span class="nav-icon">✿</span><span>Official Events</span></button>
             <button type="button" class="nav-link admin-tab-link" data-admin-tab="announcements" aria-selected="false"><span class="nav-icon">❖</span><span>Announcements</span></button>
-            <button type="button" class="nav-link admin-tab-link" data-admin-tab="projects" aria-selected="false"><span class="nav-icon">▤</span><span>Pending Approvals</span></button>
+            <button type="button" class="nav-link admin-tab-link" data-admin-tab="projects" aria-selected="false"><span class="nav-icon">▤</span><span>Project Review</span><span class="nav-count" id="pendingProjectNavCount" hidden></span></button>
+            <button type="button" class="nav-link admin-tab-link" data-admin-tab="community" aria-selected="false"><span class="nav-icon">✦</span><span>Community &amp; Q&amp;A</span></button>
+            <button type="button" class="nav-link admin-tab-link" data-admin-tab="activity" aria-selected="false"><span class="nav-icon">◷</span><span>Activity Records</span></button>
         </nav>
         <nav class="sidebar-nav admin-signout"><a href="/" id="adminLogout" class="nav-link"><span class="nav-icon">↪</span><span>Sign Out</span></a></nav>
     </aside>
@@ -101,8 +103,54 @@
                     <div id="newsAdminList" class="feature-list"></div>
                 </section>
                 <section class="feature-panel feature-wide" data-admin-panel="projects" hidden>
-                    <span class="section-kicker">PROJECT SHOWCASE</span><h2>Pending Approvals</h2>
+                    <span class="section-kicker">PROJECT SHOWCASE</span><h2>All Project Submissions</h2>
+                    <div class="admin-review-counts" id="projectStatusCounts"></div>
+                    <div class="admin-review-controls">
+                        <label class="sr-only" for="projectStatusFilter">Project status</label>
+                        <select id="projectStatusFilter">
+                            <option value="all">All statuses</option>
+                            <option value="pending">Pending</option>
+                            <option value="approved">Approved</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                        <label class="sr-only" for="projectReviewSearch">Search projects</label>
+                        <input type="search" id="projectReviewSearch" placeholder="Search title, alumna or skills">
+                    </div>
                     <div id="projectApprovalList" class="feature-list" aria-live="polite"></div>
+                </section>
+                <section class="feature-panel feature-wide" data-admin-panel="community" hidden>
+                    <span class="section-kicker">COMMUNITY MODERATION</span><h2>All Community Posts &amp; Q&amp;A</h2>
+                    <div class="admin-review-counts" id="communityTypeCounts"></div>
+                    <div class="admin-review-controls">
+                        <label class="sr-only" for="communityTypeFilter">Content type</label>
+                        <select id="communityTypeFilter">
+                            <option value="all">All posts &amp; Q&amp;A</option>
+                            <option value="community_post">Community posts</option>
+                            <option value="discussion_thread">Q&amp;A questions</option>
+                            <option value="discussion_reply">Q&amp;A replies</option>
+                        </select>
+                        <label class="sr-only" for="communitySearch">Search posts</label>
+                        <input type="search" id="communitySearch" placeholder="Search title, text or author">
+                    </div>
+                    <div id="communityAdminList" class="feature-list" aria-live="polite"></div>
+                </section>
+                <section class="feature-panel feature-wide" data-admin-panel="activity" hidden>
+                    <span class="section-kicker">ALUMNI ENGAGEMENT</span><h2>Activity Records</h2>
+                    <p class="feature-muted" id="activitySummary">Loading activity…</p>
+                    <div class="admin-table-wrap" role="region" aria-label="Alumni activity records" tabindex="0">
+                        <table class="admin-master-table admin-activity-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Alumna</th>
+                                    <th scope="col" class="num">Posts &amp; Q&amp;A</th>
+                                    <th scope="col" class="num">Projects</th>
+                                    <th scope="col" class="num">Approved</th>
+                                    <th scope="col">Latest Activity</th>
+                                </tr>
+                            </thead>
+                            <tbody id="activityTableBody"></tbody>
+                        </table>
+                    </div>
                 </section>
                 <p id="adminMessage" class="feature-message" role="status" aria-live="polite"></p>
             </div>
