@@ -44,14 +44,18 @@ function renderNews(items: PortalContent[]) {
     }).join("");
 }
 
-type CommunityType = "community_post" | "discussion_thread" | "discussion_reply";
+type CommunityType = "community_post" | "discussion_thread" | "discussion_reply" | "safety_review";
+type CommunityCategory = "discussion" | "qa" | "reply" | "safety" | "community_post";
 
-const COMMUNITY_TYPES: CommunityType[] = ["community_post", "discussion_thread", "discussion_reply"];
-const COMMUNITY_TYPE_LABELS: Record<CommunityType, string> = {
-    community_post: "Community post",
-    discussion_thread: "Q&A question",
-    discussion_reply: "Q&A reply"
+const COMMUNITY_TYPES: CommunityType[] = ["community_post", "discussion_thread", "discussion_reply", "safety_review"];
+const COMMUNITY_CATEGORY_LABELS: Record<CommunityCategory, string> = {
+    discussion: "Discussion",
+    qa: "Peer Q&A",
+    reply: "Reply / answer",
+    safety: "Safety review",
+    community_post: "Community post"
 };
+const COMMUNITY_CATEGORY_ORDER: CommunityCategory[] = ["discussion", "qa", "reply", "safety", "community_post"];
 const PROJECT_STATUS_LABELS: Record<string, string> = {
     pending: "Pending",
     approved: "Approved",
@@ -66,7 +70,24 @@ function isCommunityType(type: string): type is CommunityType {
     return (COMMUNITY_TYPES as string[]).includes(type);
 }
 
+function isAnonymousReview(item: PortalContent): boolean {
+    return item.type === "safety_review" && item.metadata?.anonymous !== false;
+}
+
+function communityCategory(item: PortalContent): CommunityCategory {
+    if (item.type === "discussion_reply") return "reply";
+    if (item.type === "safety_review") return "safety";
+    if (item.type === "community_post") return "community_post";
+    const kind = item.metadata?.post_kind;
+    if (kind === "qa") return "qa";
+    if (kind === "discussion") return "discussion";
+    const category = getMetadataText(item, "category").toLowerCase();
+    return category.includes("q&a") || category.includes("question") ? "qa" : "discussion";
+}
+
 function authorName(item: PortalContent): string {
+    // Anonymous safety reviews stay anonymous, even in the admin portal.
+    if (isAnonymousReview(item)) return "Anonymous alumna";
     return profileNames.get(item.created_by) ||
         getMetadataText(item, "author_name") ||
         "Alumni member";
@@ -172,19 +193,24 @@ function renderCommunity() {
     const countsEl = document.getElementById("communityTypeCounts");
     if (countsEl) {
         countsEl.innerHTML = countChip("Total", posts.length) +
-            COMMUNITY_TYPES.map(type => countChip(`${COMMUNITY_TYPE_LABELS[type]}s`, posts.filter(item => item.type === type).length)).join("");
+            COMMUNITY_CATEGORY_ORDER
+                .map(category => [category, posts.filter(item => communityCategory(item) === category).length] as const)
+                .filter(([category, count]) => category !== "community_post" || count > 0)
+                .map(([category, count]) => countChip(COMMUNITY_CATEGORY_LABELS[category], count))
+                .join("");
     }
 
-    const type = readFilter("communityTypeFilter") || "all";
+    const filter = readFilter("communityTypeFilter") || "all";
     const search = readFilter("communitySearch");
     const visible = posts.filter(item => {
-        if (type !== "all" && item.type !== type) return false;
+        if (filter !== "all" && communityCategory(item) !== filter) return false;
         if (!search) return true;
-        return [item.title, item.body, authorName(item)].join(" ").toLowerCase().includes(search);
+        return [item.title, item.body, authorName(item), getMetadataText(item, "company_name"), getMetadataText(item, "city")]
+            .join(" ").toLowerCase().includes(search);
     });
 
     if (!posts.length) {
-        list.innerHTML = '<div class="feature-item"><p>No community posts or Q&amp;A yet.</p></div>';
+        list.innerHTML = '<div class="feature-item"><p>No discussions, Q&amp;A or safety reviews yet.</p></div>';
         return;
     }
     if (!visible.length) {
@@ -193,15 +219,26 @@ function renderCommunity() {
     }
 
     list.innerHTML = visible.map(item => {
-        const kind = item.type as CommunityType;
+        const category = communityCategory(item);
         const threadId = getMetadataText(item, "thread_id");
-        const context = kind === "discussion_reply"
-            ? `Reply to “${threadTitles.get(threadId) || "a Q&A question"}”`
-            : kind === "community_post"
-                ? getMetadataText(item, "tab_category")
-                : getMetadataText(item, "category");
-        const heading = kind === "discussion_reply" ? "Q&A reply" : item.title;
-        const label = kind === "discussion_reply" ? "reply" : kind === "discussion_thread" ? "question" : "post";
+        let heading = item.title;
+        let context = getMetadataText(item, "topic") || getMetadataText(item, "category");
+        let label = "post";
+        if (category === "reply") {
+            heading = "Reply / answer";
+            context = `On “${threadTitles.get(threadId) || "a community thread"}”`;
+            label = "reply";
+        } else if (category === "qa") {
+            context = [getMetadataText(item, "topic"), item.metadata?.solved === true ? "Solved" : "Open"].filter(Boolean).join(" · ");
+            label = "question";
+        } else if (category === "safety") {
+            const rating = Number(item.metadata?.rating) || 0;
+            heading = getMetadataText(item, "company_name", item.title);
+            context = [getMetadataText(item, "role"), getMetadataText(item, "city"), `${rating}/5 stars`].filter(Boolean).join(" · ");
+            label = "safety review";
+        } else if (category === "community_post") {
+            context = getMetadataText(item, "tab_category");
+        }
         return `
         <article class="feature-item admin-review-item">
             <div>
@@ -210,7 +247,7 @@ function renderCommunity() {
                 <span class="feature-meta">${escapeHtml(authorName(item))} · ${escapeHtml(shortDate(item.created_at))}${context ? ` · ${escapeHtml(context)}` : ""}</span>
             </div>
             <div class="feature-actions">
-                <span class="feature-status admin-review-type">${escapeHtml(COMMUNITY_TYPE_LABELS[kind])}</span>
+                <span class="feature-status admin-review-type">${escapeHtml(COMMUNITY_CATEGORY_LABELS[category])}</span>
                 ${item.status !== "published" && item.status !== "approved" ? `<span class="feature-status ${escapeHtml(item.status)}">${escapeHtml(PROJECT_STATUS_LABELS[item.status] || item.status)}</span>` : ""}
                 <button class="delete" type="button" data-content-delete="${escapeHtml(item.id)}" data-content-label="${label}">Delete</button>
             </div>
@@ -234,7 +271,8 @@ function renderActivity() {
     if (!body) return;
     const records = new Map<string, ActivityRecord>();
     adminItems
-        .filter(item => item.type === "project" || isCommunityType(item.type))
+        // Anonymous safety reviews are left out so they cannot be traced to a person.
+        .filter(item => (item.type === "project" || isCommunityType(item.type)) && !isAnonymousReview(item))
         .forEach(item => {
             const record = records.get(item.created_by) || {
                 userId: item.created_by,
@@ -257,7 +295,7 @@ function renderActivity() {
     const rows = [...records.values()].sort((a, b) => new Date(b.latest).getTime() - new Date(a.latest).getTime());
     if (summary) {
         summary.textContent = rows.length
-            ? `${rows.length} active alumn${rows.length === 1 ? "a" : "ae"} with posts, Q&A or project submissions.`
+            ? `${rows.length} active alumn${rows.length === 1 ? "a" : "ae"} with discussions, Q&A, named safety reviews or project submissions.`
             : "No alumni activity recorded yet.";
     }
     body.innerHTML = rows.length

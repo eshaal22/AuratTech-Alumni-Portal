@@ -98,6 +98,8 @@ export type SampleThread = {
     author: string;
     role: string;
     category: "Peer Q&A" | "Discussion";
+    topic: string;
+    solved?: boolean;
     likes: number;
     replies: { id: string; author: string; text: string }[];
     created_at: string;
@@ -111,6 +113,8 @@ export const SAMPLE_THREADS: SampleThread[] = [
         author: "Fatima Noor",
         role: "Data Analytics Alumna",
         category: "Peer Q&A",
+        topic: "Career",
+        solved: true,
         likes: 12,
         replies: [
             { id: `${SAMPLE_ID_PREFIX}reply-1`, author: "Sana Malik", text: "Joins, GROUP BY and window functions came up every time. Practise explaining your thinking out loud." },
@@ -125,6 +129,7 @@ export const SAMPLE_THREADS: SampleThread[] = [
         author: "Zainab Ahmed",
         role: "Alumni Member",
         category: "Peer Q&A",
+        topic: "Tech",
         likes: 7,
         replies: [
             { id: `${SAMPLE_ID_PREFIX}reply-3`, author: "Hira Qureshi", text: "Power BI helped me in Pakistan-based roles. The concepts transfer, so pick one and finish a project." }
@@ -138,6 +143,7 @@ export const SAMPLE_THREADS: SampleThread[] = [
         author: "Maryam Shah",
         role: "Study Circle Host",
         category: "Discussion",
+        topic: "Tech",
         likes: 15,
         replies: [
             { id: `${SAMPLE_ID_PREFIX}reply-4`, author: "Areeba Khan", text: "Count me in! Could we also cover CTEs one week?" },
@@ -152,10 +158,86 @@ export const SAMPLE_THREADS: SampleThread[] = [
         author: "Ayesha Raza",
         role: "Software Engineer",
         category: "Discussion",
+        topic: "Career",
         likes: 9,
         replies: [
             { id: `${SAMPLE_ID_PREFIX}reply-6`, author: "Zainab Ahmed", text: "Async video walkthroughs saved me so many meetings." }
         ],
         created_at: "2026-12-05T11:00:00.000Z"
+    },
+    {
+        id: `${SAMPLE_ID_PREFIX}thread-campus-laptop`,
+        title: "Is there a quiet place on campus to join evening online classes?",
+        body: "My online cohort sessions run until 8 pm. Has anyone found a safe, quiet spot near campus with reliable Wi-Fi in the evenings?",
+        author: "Mahnoor Iqbal",
+        role: "Current Fellow",
+        category: "Peer Q&A",
+        topic: "Campus",
+        likes: 4,
+        replies: [],
+        created_at: "2026-12-13T16:20:00.000Z"
+    },
+    {
+        id: `${SAMPLE_ID_PREFIX}thread-campus-meetup`,
+        title: "Alumni meetup photos and highlights",
+        body: "Thank you to everyone who came to last weekend's Lahore meetup. Share your favourite moment or a connection you made!",
+        author: "Areeba Khan",
+        role: "Community Volunteer",
+        category: "Discussion",
+        topic: "Campus",
+        likes: 21,
+        replies: [
+            { id: `${SAMPLE_ID_PREFIX}reply-7`, author: "Sana Malik", text: "The portfolio speed-review table was brilliant. Please repeat it!" }
+        ],
+        created_at: "2026-12-12T20:00:00.000Z"
+    }
+];
+
+export type SampleSafetyReview = {
+    id: string;
+    company_name: string;
+    role: string;
+    city: string;
+    work_mode: string;
+    rating: number;
+    tags: string[];
+    body: string;
+    created_at: string;
+};
+
+/* Companies are described generically on purpose: sample reviews never name a real employer. */
+export const SAMPLE_SAFETY_REVIEWS: SampleSafetyReview[] = [
+    {
+        id: `${SAMPLE_ID_PREFIX}safety-fintech`,
+        company_name: "A Karachi fintech startup",
+        role: "Junior Data Analyst",
+        city: "Karachi",
+        work_mode: "Hybrid",
+        rating: 5,
+        tags: ["Safe Environment", "Flexible Hours", "Female Mentors"],
+        body: "Respectful team, clear written policies and a manager who checks in on workload. Late meetings are rare and always optional.",
+        created_at: "2026-12-10T12:00:00.000Z"
+    },
+    {
+        id: `${SAMPLE_ID_PREFIX}safety-software-house`,
+        company_name: "A Lahore software house",
+        role: "Frontend Developer Intern",
+        city: "Lahore",
+        work_mode: "On-site",
+        rating: 4,
+        tags: ["Clear Contract", "Safe Commute", "Paid Internship"],
+        body: "Good onboarding and a pick-and-drop service for evening shifts. Feedback can be blunt, but it is fair and professional.",
+        created_at: "2026-12-06T12:00:00.000Z"
+    },
+    {
+        id: `${SAMPLE_ID_PREFIX}safety-bpo`,
+        company_name: "An Islamabad contact centre",
+        role: "Customer Support Associate",
+        city: "Islamabad",
+        work_mode: "On-site",
+        rating: 2,
+        tags: ["Night Shift Warning", "No Transport", "Unclear Overtime"],
+        body: "Night shifts end after midnight without transport support, and overtime pay was not explained in the contract. Ask about both before accepting.",
+        created_at: "2026-12-01T12:00:00.000Z"
     }
 ];

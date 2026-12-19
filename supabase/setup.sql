@@ -308,15 +308,41 @@ with check (
     and status in ('pending', 'approved')
 );
 
+-- Authors may update their own published discussion threads, e.g. to mark a
+-- Peer Q&A question as solved (metadata.solved).
+drop policy if exists "Thread owners update their threads" on public.portal_content;
+create policy "Thread owners update their threads"
+on public.portal_content for update
+to authenticated
+using (
+    created_by = (select auth.uid())
+    and type = 'discussion_thread'
+)
+with check (
+    created_by = (select auth.uid())
+    and type = 'discussion_thread'
+    and status = 'published'
+);
+
 -- RLS cannot compare old and new rows, so this trigger makes sure only an
 -- admin can move a project INTO 'approved'. Owners can keep an approved
 -- project approved, but can never self-approve a pending or rejected one.
+-- It also stops non-admins from changing a row's type or owner on update
+-- (owner update policies are permissive and would otherwise combine).
 create or replace function public.guard_project_self_approval()
 returns trigger
 language plpgsql
 set search_path = ''
 as $$
 begin
+    if (select auth.role()) = 'authenticated'
+        and coalesce((select auth.jwt() -> 'app_metadata' ->> 'role'), '') <> 'admin'
+        and (new.type is distinct from old.type or new.created_by is distinct from old.created_by)
+    then
+        raise exception 'Only an admin can change the type or owner of portal content.'
+            using errcode = '42501';
+    end if;
+
     if new.type = 'project'
         and new.status = 'approved'
         and old.status is distinct from 'approved'

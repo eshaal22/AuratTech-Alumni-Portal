@@ -20,7 +20,7 @@
             <button type="button" class="nav-link admin-tab-link" data-admin-tab="events" aria-selected="false"><span class="nav-icon">✿</span><span>Official Events</span></button>
             <button type="button" class="nav-link admin-tab-link" data-admin-tab="announcements" aria-selected="false"><span class="nav-icon">❖</span><span>Announcements</span></button>
             <button type="button" class="nav-link admin-tab-link" data-admin-tab="projects" aria-selected="false"><span class="nav-icon">▤</span><span>Project Review</span><span class="nav-count" id="pendingProjectNavCount" hidden></span></button>
-            <button type="button" class="nav-link admin-tab-link" data-admin-tab="community" aria-selected="false"><span class="nav-icon">✦</span><span>Community &amp; Q&amp;A</span></button>
+            <button type="button" class="nav-link admin-tab-link" data-admin-tab="community" aria-selected="false"><span class="nav-icon">✦</span><span>Community &amp; Safety</span></button>
             <button type="button" class="nav-link admin-tab-link" data-admin-tab="activity" aria-selected="false"><span class="nav-icon">◷</span><span>Activity Records</span></button>
         </nav>
         <nav class="sidebar-nav admin-signout"><a href="/" id="adminLogout" class="nav-link"><span class="nav-icon">↪</span><span>Sign Out</span></a></nav>
@@ -119,18 +119,20 @@
                     <div id="projectApprovalList" class="feature-list" aria-live="polite"></div>
                 </section>
                 <section class="feature-panel feature-wide" data-admin-panel="community" hidden>
-                    <span class="section-kicker">COMMUNITY MODERATION</span><h2>All Community Posts &amp; Q&amp;A</h2>
+                    <span class="section-kicker">COMMUNITY MODERATION</span><h2>Discussions, Peer Q&amp;A &amp; Safety Reviews</h2>
                     <div class="admin-review-counts" id="communityTypeCounts"></div>
                     <div class="admin-review-controls">
                         <label class="sr-only" for="communityTypeFilter">Content type</label>
                         <select id="communityTypeFilter">
-                            <option value="all">All posts &amp; Q&amp;A</option>
-                            <option value="community_post">Community posts</option>
-                            <option value="discussion_thread">Q&amp;A questions</option>
-                            <option value="discussion_reply">Q&amp;A replies</option>
+                            <option value="all">All community content</option>
+                            <option value="discussion">Discussions</option>
+                            <option value="qa">Peer Q&amp;A questions</option>
+                            <option value="reply">Replies &amp; answers</option>
+                            <option value="safety">Company safety reviews</option>
+                            <option value="community_post">Older community posts</option>
                         </select>
                         <label class="sr-only" for="communitySearch">Search posts</label>
-                        <input type="search" id="communitySearch" placeholder="Search title, text or author">
+                        <input type="search" id="communitySearch" placeholder="Search title, text, author or company">
                     </div>
                     <div id="communityAdminList" class="feature-list" aria-live="polite"></div>
                 </section>

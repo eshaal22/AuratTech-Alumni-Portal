@@ -28,6 +28,8 @@ type Options = {
     maxSkills?: number;
     maxLength?: number;
     onChange?: (skills: string[]) => void;
+    /** Word used in hints and messages, e.g. "skill" or "tag". */
+    noun?: string;
 };
 
 export function normalizeSkill(value: string): string {
@@ -56,6 +58,7 @@ export function createSkillTagInput(options: Options): SkillTagInput {
     const { root, chips, entry, addButton, status = null, onChange } = options;
     const maxSkills = options.maxSkills ?? 12;
     const maxLength = options.maxLength ?? 32;
+    const noun = options.noun ?? "skill";
     let skills: string[] = [];
 
     function announce(text: string) {
@@ -79,10 +82,10 @@ export function createSkillTagInput(options: Options): SkillTagInput {
         }));
         root.classList.toggle("has-skills", skills.length > 0);
         entry.placeholder = skills.length >= maxSkills
-            ? `Maximum of ${maxSkills} skills reached`
+            ? `Maximum of ${maxSkills} ${noun}s reached`
             : skills.length
-                ? "Add another skill"
-                : "Type a skill, then press Enter";
+                ? `Add another ${noun}`
+                : `Type a ${noun}, then press Enter`;
         onChange?.([...skills]);
     }
 
@@ -92,7 +95,7 @@ export function createSkillTagInput(options: Options): SkillTagInput {
             const skill = normalizeSkill(value);
             if (!skill) continue;
             if (skill.length > maxLength) {
-                announce(`Keep each skill under ${maxLength} characters.`);
+                announce(`Keep each ${noun} under ${maxLength} characters.`);
                 return false;
             }
             if (skills.some(existing => existing.toLowerCase() === skill.toLowerCase())) {
@@ -100,7 +103,7 @@ export function createSkillTagInput(options: Options): SkillTagInput {
                 continue;
             }
             if (skills.length >= maxSkills) {
-                announce(`You can add up to ${maxSkills} skills.`);
+                announce(`You can add up to ${maxSkills} ${noun}s.`);
                 break;
             }
             skills.push(skill);
@@ -108,7 +111,7 @@ export function createSkillTagInput(options: Options): SkillTagInput {
         }
         if (added) {
             render();
-            announce(added === 1 ? `${skills[skills.length - 1]} added.` : `${added} skills added.`);
+            announce(added === 1 ? `${skills[skills.length - 1]} added.` : `${added} ${noun}s added.`);
         }
         return true;
     }

@@ -38,44 +38,140 @@
         <div class="content-wrapper">
             <section class="welcome-banner">
                 <div class="banner-ajrak-strip" aria-hidden="true"></div>
-                <div class="banner-flex"><div class="welcome-content"><span class="welcome-eyebrow"><span class="live-dot"></span> PEER QUESTIONS &amp; DISCUSSIONS</span><h1>Community <span>Circle</span></h1><p>Ask a question, share a useful takeaway, or join a conversation.</p></div></div>
+                <div class="banner-flex"><div class="welcome-content"><span class="welcome-eyebrow"><span class="live-dot"></span> DISCUSSIONS · PEER Q&amp;A · COMPANY SAFETY</span><h1>Community <span>Circle</span></h1><p>Join a conversation, ask your peers for help, or check the Workplace Pulse before your next job move.</p></div></div>
                 <div class="banner-motif-line" aria-hidden="true"><span>✿</span><span>✦</span><span>❋</span><span>❖</span><span>❋</span><span>✦</span><span>✿</span></div>
             </section>
 
-            <div class="community-tabs community-post-tabs" role="tablist" aria-label="Community post types">
-                <button type="button" class="community-tab-btn active" role="tab" aria-selected="true" data-community-filter="all">All Posts</button>
-                <button type="button" class="community-tab-btn" role="tab" aria-selected="false" data-community-filter="qa">Peer Q&amp;A</button>
-                <button type="button" class="community-tab-btn" role="tab" aria-selected="false" data-community-filter="discussion">Discussions</button>
+            <div class="community-tabs hub-tabs" role="tablist" aria-label="Community sections">
+                <button type="button" class="community-tab-btn hub-tab active" role="tab" id="hubTabDiscussions" data-community-tab="discussions" aria-selected="true" aria-controls="hubPanelThreads"><span class="hub-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span> Discussions <span class="project-tab-count" id="hubCountDiscussions">0</span></button>
+                <button type="button" class="community-tab-btn hub-tab" role="tab" id="hubTabQa" data-community-tab="qa" aria-selected="false" aria-controls="hubPanelThreads" tabindex="-1"><span class="hub-tab-icon" aria-hidden="true">?</span> Peer Q&amp;A <span class="project-tab-count" id="hubCountQa">0</span></button>
+                <button type="button" class="community-tab-btn hub-tab hub-tab-safety" role="tab" id="hubTabSafety" data-community-tab="safety" aria-selected="false" aria-controls="hubPanelSafety" tabindex="-1"><span class="hub-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/></svg></span> Company Safety <span class="project-tab-count" id="hubCountSafety">0</span></button>
             </div>
 
-            <section class="filter-card">
-                <div class="filter-grid">
-                    <div class="filter-field search-field"><label for="searchDiscussionsInput">Search Community</label><input type="search" id="searchDiscussionsInput" placeholder="Search questions, topics, or members..."></div>
-                    <div class="filter-field"><label for="sortDiscussionsSelect">Sort By</label><select id="sortDiscussionsSelect"><option value="newest">Most Recent</option><option value="replies">Most Replies</option><option value="likes">Most Appreciated</option></select></div>
-                    <button type="button" id="openNewPostBtn" class="primary-action">Start a Post</button>
+            <section class="hub-intro" id="hubIntro" aria-live="polite">
+                <div>
+                    <span class="section-kicker" id="hubIntroKicker">DISCUSSIONS</span>
+                    <h2 id="hubIntroTitle">Conversations, experiences &amp; updates</h2>
+                    <p id="hubIntroText">Share a win, swap experiences, or start a conversation with fellow alumnae.</p>
                 </div>
-                <div class="filter-meta-row"><span id="threadsSummary">Showing community posts</span></div>
+                <button type="button" id="hubPrimaryAction" class="primary-action hub-primary-action">+ Start a Discussion</button>
             </section>
 
-            <section class="composer-card" id="composerCard" hidden>
-                <div class="composer-top"><h2>Start a Community Post</h2><button type="button" id="closeComposerBtn" class="icon-close-btn" aria-label="Close composer">✕</button></div>
-                <form id="newDiscussionForm" class="composer-form">
-                    <div class="composer-row">
-                        <div class="filter-field"><label for="postTitleInput">Title</label><input type="text" id="postTitleInput" maxlength="120" placeholder="What would you like to share?" required></div>
-                        <div class="filter-field"><label for="postCategoryInput">Post Type</label><select id="postCategoryInput"><option value="Peer Q&amp;A">Peer Q&amp;A</option><option value="Discussion">Discussion</option></select></div>
-                    </div>
-                    <div class="filter-field"><label for="postBodyInput">Details</label><textarea id="postBodyInput" rows="4" maxlength="600" placeholder="Add context, a question, or a helpful takeaway..." required></textarea></div>
-                    <div class="composer-actions"><button type="submit" class="primary-action">Publish Post</button><button type="button" id="cancelComposerBtn" class="secondary-modal-btn">Cancel</button></div>
-                </form>
+            <section class="filter-card hub-filters">
+                <div class="filter-grid">
+                    <div class="filter-field search-field"><label for="hubSearch" id="hubSearchLabel">Search discussions</label><input type="search" id="hubSearch" placeholder="Search titles, people or topics..."></div>
+                    <div class="filter-field"><label for="hubFilter" id="hubFilterLabel">Topic</label><select id="hubFilter"></select></div>
+                    <div class="filter-field"><label for="hubSort">Sort by</label><select id="hubSort"></select></div>
+                </div>
+                <div class="filter-meta-row"><span id="hubSummary" role="status" aria-live="polite">Loading community…</span></div>
             </section>
 
-            <section class="threads-list" id="threadsList" aria-live="polite"></section>
-            <section class="empty-state" id="emptyThreadsState" hidden><div class="empty-icon">✿</div><h2>No matching posts</h2><p>Try another tab or start a new community post.</p></section>
+            <p id="hubMessage" class="feature-message" role="status" aria-live="polite"></p>
+
+            <section class="threads-list hub-thread-list" id="hubPanelThreads" role="tabpanel" aria-labelledby="hubTabDiscussions"></section>
+            <section class="hub-safety-grid" id="hubPanelSafety" role="tabpanel" aria-labelledby="hubTabSafety" hidden></section>
+            <section class="empty-state" id="hubEmptyState" hidden><div class="empty-icon">✿</div><h2 id="hubEmptyTitle">No matching posts</h2><p id="hubEmptyText">Try a different search or filter.</p></section>
             <footer class="dashboard-footer"><span>A community of Pakistani women building the future of technology.</span><span>© 2026 AuratTech | Designed &amp; Developed by Eshaal Atif</span></footer>
         </div>
     </main>
 </div>
+
+<dialog id="postDialog" class="project-modal" aria-labelledby="postDialogTitle">
+    <div class="project-modal-head">
+        <div>
+            <span class="section-kicker" id="postDialogKicker">NEW DISCUSSION</span>
+            <h2 id="postDialogTitle">Start a Discussion</h2>
+            <p id="postDialogHint">Share an experience, update or idea with the community.</p>
+        </div>
+        <button type="button" class="project-modal-close" data-close-dialog="postDialog" aria-label="Close">✕</button>
+    </div>
+    <form id="postForm" class="project-modal-form" novalidate>
+        <input type="hidden" id="postKind" value="discussion">
+        <label>Title<input id="postTitle" required maxlength="120" placeholder="What would you like to share?" autocomplete="off"></label>
+        <label>Topic
+            <select id="postTopic">
+                <option>Career</option>
+                <option>Tech</option>
+                <option>Campus</option>
+                <option>Data &amp; AI</option>
+                <option>Fellowship</option>
+                <option>Community</option>
+            </select>
+        </label>
+        <label id="postBodyLabel">Details<textarea id="postBody" rows="5" required maxlength="800" placeholder="Add context or a helpful takeaway..."></textarea></label>
+        <p id="postFormMessage" class="feature-message" role="status" aria-live="polite"></p>
+        <div class="project-modal-actions">
+            <button type="button" class="feature-button secondary" data-close-dialog="postDialog">Cancel</button>
+            <button type="submit" class="feature-button" id="postSubmit">Publish Discussion</button>
+        </div>
+    </form>
+</dialog>
+
+<dialog id="safetyDialog" class="project-modal" aria-labelledby="safetyDialogTitle">
+    <div class="project-modal-head">
+        <div>
+            <span class="section-kicker">WORKPLACE PULSE</span>
+            <h2 id="safetyDialogTitle">Add Safety Review</h2>
+            <p>Help other alumnae choose safe, respectful workplaces. Reviews are anonymous unless you choose otherwise.</p>
+        </div>
+        <button type="button" class="project-modal-close" data-close-dialog="safetyDialog" aria-label="Close">✕</button>
+    </div>
+    <form id="safetyForm" class="project-modal-form" novalidate>
+        <label>Company name<input id="safetyCompany" required maxlength="100" placeholder="Company or team name" autocomplete="off"></label>
+        <div class="feature-form-row">
+            <label>Your role<input id="safetyRole" maxlength="80" placeholder="e.g., Data Analyst Intern" autocomplete="off"></label>
+            <label>City<input id="safetyCity" required maxlength="60" placeholder="e.g., Karachi" autocomplete="off"></label>
+        </div>
+        <div class="feature-form-row">
+            <label>Work mode
+                <select id="safetyMode">
+                    <option>On-site</option>
+                    <option>Hybrid</option>
+                    <option>Remote</option>
+                </select>
+            </label>
+            <fieldset class="star-rating-input">
+                <legend>Safety rating</legend>
+                <div class="star-rating-options">
+                    <input type="radio" name="safetyRating" id="safetyRating5" value="5"><label for="safetyRating5" title="5 stars: very safe">★<span class="sr-only">5 stars</span></label>
+                    <input type="radio" name="safetyRating" id="safetyRating4" value="4" checked><label for="safetyRating4" title="4 stars">★<span class="sr-only">4 stars</span></label>
+                    <input type="radio" name="safetyRating" id="safetyRating3" value="3"><label for="safetyRating3" title="3 stars">★<span class="sr-only">3 stars</span></label>
+                    <input type="radio" name="safetyRating" id="safetyRating2" value="2"><label for="safetyRating2" title="2 stars">★<span class="sr-only">2 stars</span></label>
+                    <input type="radio" name="safetyRating" id="safetyRating1" value="1"><label for="safetyRating1" title="1 star: unsafe">★<span class="sr-only">1 star</span></label>
+                </div>
+            </fieldset>
+        </div>
+        <div class="skill-field">
+            <label for="safetyTagEntry">Workplace tags</label>
+            <div class="skill-tag-input" id="safetyTagInput">
+                <ul class="skill-chips" id="safetyTagChips" aria-label="Added tags"></ul>
+                <div class="skill-entry">
+                    <input id="safetyTagEntry" maxlength="32" placeholder="Type a tag, then press Enter" autocomplete="off">
+                    <button type="button" id="safetyTagAdd" class="skill-add-btn">Add</button>
+                </div>
+            </div>
+            <div class="tag-suggestions" id="safetyTagSuggestions" aria-label="Suggested tags">
+                <button type="button" data-suggest-tag="Safe Environment">+ Safe Environment</button>
+                <button type="button" data-suggest-tag="Flexible Hours">+ Flexible Hours</button>
+                <button type="button" data-suggest-tag="Female Mentors">+ Female Mentors</button>
+                <button type="button" data-suggest-tag="Safe Commute">+ Safe Commute</button>
+                <button type="button" data-suggest-tag="Clear Contract">+ Clear Contract</button>
+                <button type="button" data-suggest-tag="Night Shift Warning" class="warn">+ Night Shift Warning</button>
+                <button type="button" data-suggest-tag="Unclear Overtime" class="warn">+ Unclear Overtime</button>
+            </div>
+            <span class="sr-only" id="safetyTagStatus" role="status" aria-live="polite"></span>
+        </div>
+        <label>Your experience<textarea id="safetyNotes" rows="4" required maxlength="800" placeholder="Work hours, respect from management, commute safety, contract clarity..."></textarea></label>
+        <label class="feature-check"><input id="safetyAnonymous" type="checkbox" checked> Post anonymously</label>
+        <p id="safetyFormMessage" class="feature-message" role="status" aria-live="polite"></p>
+        <div class="project-modal-actions">
+            <button type="button" class="feature-button secondary" data-close-dialog="safetyDialog">Cancel</button>
+            <button type="submit" class="feature-button" id="safetySubmit">Publish Review</button>
+        </div>
+    </form>
+</dialog>
+
 <div class="ajrak-border bottom" aria-hidden="true"></div>
-<script type="module" src="src/js/discussions.ts"></script>
+<script type="module" src="src/js/communityHub.ts"></script>
 </body>
 </html>
