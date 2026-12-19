@@ -77,7 +77,18 @@
         <input type="hidden" id="projectId">
         <label>Project title<input id="projectTitle" required maxlength="100" placeholder="Name your project" autocomplete="off"></label>
         <label>Short description<textarea id="projectDescription" rows="4" required maxlength="500" placeholder="What did you build and what problem does it solve?"></textarea></label>
-        <label>Tech stack<input id="projectTechStack" required maxlength="160" placeholder="React, Supabase, TypeScript" autocomplete="off"><span class="field-hint">Separate each skill with a comma.</span></label>
+        <div class="skill-field">
+            <label for="projectSkillEntry">Tech stack &amp; skills</label>
+            <div class="skill-tag-input" id="projectSkillInput">
+                <ul class="skill-chips" id="projectSkillChips" aria-label="Added skills"></ul>
+                <div class="skill-entry">
+                    <input id="projectSkillEntry" maxlength="32" placeholder="Type a skill, then press Enter" autocomplete="off" aria-describedby="projectSkillHint">
+                    <button type="button" id="projectSkillAdd" class="skill-add-btn">Add</button>
+                </div>
+            </div>
+            <span class="field-hint" id="projectSkillHint">Add one skill at a time, like LinkedIn. Press Enter or click Add. Up to 12 skills.</span>
+            <span class="sr-only" id="projectSkillStatus" role="status" aria-live="polite"></span>
+        </div>
         <div class="feature-form-row">
             <label>Live project link<input id="projectLiveLink" type="url" placeholder="https://..."></label>
             <label>GitHub link<input id="projectLink" type="url" placeholder="https://github.com/..."></label>

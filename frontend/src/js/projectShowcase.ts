@@ -1,6 +1,8 @@
 import { supabase } from "../lib/supabaseClient";
 import { escapeHtml, hydratePortalHeader, safeHttpUrl } from "../lib/portalData";
 import { routeGuard } from "../lib/routeGuard";
+import { isSampleId, SAMPLE_PROJECTS, shouldShowSamples } from "../lib/sampleContent";
+import { createSkillTagInput, toSkillList } from "../components/skillTagInput";
 
 void routeGuard;
 
@@ -49,17 +51,13 @@ function metadataText(project: ProjectRow, key: string): string {
 }
 
 function techTags(project: ProjectRow): string[] {
-    const value = project.metadata?.tech_stack;
-    const tags = Array.isArray(value)
-        ? value.map(String)
-        : typeof value === "string"
-            ? value.split(",")
-            : [];
-    return [...new Set(tags.map(tag => tag.trim()).filter(Boolean))];
+    return toSkillList(project.metadata?.tech_stack);
 }
 
-function parseTechStack(value: string): string[] {
-    return [...new Set(value.split(",").map(tag => tag.trim()).filter(Boolean))];
+/** Real approved projects, topped up with labeled samples while the gallery is sparse. */
+function galleryProjects(): ProjectRow[] {
+    if (approvedError || !shouldShowSamples(approvedProjects.length)) return approvedProjects;
+    return [...approvedProjects, ...(SAMPLE_PROJECTS as ProjectRow[])];
 }
 
 function projectInitials(title: string): string {
@@ -92,8 +90,29 @@ function projectCard(project: ProjectRow): string {
     const tags = techTags(project);
     const status = STATUS_LABELS[project.status] ? project.status : "pending";
     const statusLabel = STATUS_LABELS[status];
-    const canEdit = Boolean(currentUserId) && project.created_by === currentUserId;
+    const isSample = isSampleId(project.id);
+    const canEdit = !isSample && Boolean(currentUserId) && project.created_by === currentUserId;
     const title = project.title || "Alumni Project";
+
+    if (isSample) {
+        return `
+        <article class="project-card is-sample" data-project-id="${escapeHtml(project.id)}">
+            <div class="project-card-cover">
+                <span class="project-card-mark" aria-hidden="true">${escapeHtml(projectInitials(title))}</span>
+                <span class="project-status-badge sample">Sample</span>
+            </div>
+            <div class="project-card-body">
+                <h3>${escapeHtml(title)}</h3>
+                <span class="project-card-author">By ${escapeHtml(author)}</span>
+                <p class="project-card-desc">${escapeHtml(project.body)}</p>
+                ${tags.length ? `<ul class="project-stack" aria-label="Tech stack">${tags.map(tag => `<li>${escapeHtml(tag)}</li>`).join("")}</ul>` : ""}
+            </div>
+            <div class="project-card-footer">
+                <span class="project-btn sample-note">Sample project for demo purposes</span>
+            </div>
+        </article>
+    `;
+    }
 
     return `
         <article class="project-card" data-project-id="${escapeHtml(project.id)}">
@@ -133,7 +152,7 @@ function matchesFilters(project: ProjectRow, search: string, skill: string): boo
 function refreshSkillOptions() {
     const select = byId<HTMLSelectElement>("projectSkillFilter");
     if (!select) return;
-    const source = activeTab === "approved" ? approvedProjects : myProjects;
+    const source = activeTab === "approved" ? galleryProjects() : myProjects;
     const skills = new Map<string, string>();
     source.flatMap(techTags).forEach(tag => {
         const key = tag.toLowerCase();
@@ -180,7 +199,7 @@ function renderList(
 
 function renderActiveTab() {
     if (activeTab === "approved") {
-        renderList("projectList", "approvedResultsNote", approvedProjects, approvedError, "No approved projects are in the showcase yet.");
+        renderList("projectList", "approvedResultsNote", galleryProjects(), approvedError, "No approved projects are in the showcase yet.");
     } else {
         renderList(
             "myProjectSubmissions",
@@ -216,7 +235,7 @@ async function loadProjects() {
         myProjects = [];
     }
 
-    setText("approvedProjectCount", String(approvedProjects.length));
+    setText("approvedProjectCount", String(galleryProjects().length));
     setText("myProjectCount", String(myProjects.length));
     refreshSkillOptions();
     renderActiveTab();
@@ -267,12 +286,24 @@ const field = {
     id: () => byId<HTMLInputElement>("projectId"),
     title: () => byId<HTMLInputElement>("projectTitle"),
     description: () => byId<HTMLTextAreaElement>("projectDescription"),
-    techStack: () => byId<HTMLInputElement>("projectTechStack"),
     liveLink: () => byId<HTMLInputElement>("projectLiveLink"),
     githubLink: () => byId<HTMLInputElement>("projectLink"),
     cover: () => byId<HTMLInputElement>("projectCover")
 };
 let lastTrigger: HTMLElement | null = null;
+
+const skillRoot = byId("projectSkillInput");
+const skillChips = byId("projectSkillChips");
+const skillEntry = byId<HTMLInputElement>("projectSkillEntry");
+const skillInput = skillRoot && skillChips && skillEntry
+    ? createSkillTagInput({
+        root: skillRoot,
+        chips: skillChips,
+        entry: skillEntry,
+        addButton: byId<HTMLButtonElement>("projectSkillAdd"),
+        status: byId("projectSkillStatus")
+    })
+    : null;
 
 function setFormMessage(text: string) {
     setText("projectFormMessage", text);
@@ -281,20 +312,24 @@ function setFormMessage(text: string) {
 function openProjectDialog(project?: ProjectRow) {
     if (!dialog || !form) return;
     form.reset();
+    skillInput?.clear();
     setFormMessage("");
     const editing = Boolean(project);
+    const editingApproved = project?.status === "approved";
     setText("projectDialogKicker", editing ? "EDIT PROJECT" : "SUBMIT A PROJECT");
     setText("projectDialogTitle", editing ? "Update Project Details" : "Share Your Work");
-    setText("projectDialogHint", editing
-        ? "Saving sends the project back to an admin for review before it reappears in the showcase."
-        : "Projects appear in the showcase after an admin approves them.");
+    setText("projectDialogHint", editingApproved
+        ? "This project is already approved. Your changes go live in the showcase right away."
+        : editing
+            ? "Saving keeps this project in the admin review queue until it is approved."
+            : "New projects appear in the showcase after an admin approves them.");
     setText("projectFormSubmit", editing ? "Save Changes" : "Submit for Admin Approval");
     const idInput = field.id();
     if (idInput) idInput.value = project?.id || "";
     if (project) {
         field.title()!.value = project.title;
         field.description()!.value = project.body;
-        field.techStack()!.value = techTags(project).join(", ");
+        skillInput?.setSkills(techTags(project));
         field.liveLink()!.value = metadataText(project, "live_link");
         field.githubLink()!.value = metadataText(project, "github_link");
         field.cover()!.value = metadataText(project, "cover_image_url");
@@ -331,7 +366,7 @@ function handleEditClick(event: Event) {
     if (!(target instanceof Element)) return;
     const button = target.closest<HTMLButtonElement>("[data-project-edit]");
     const projectId = button?.dataset.projectEdit;
-    if (!projectId) return;
+    if (!projectId || isSampleId(projectId)) return;
     const project = myProjects.find(item => item.id === projectId) ||
         approvedProjects.find(item => item.id === projectId && item.created_by === currentUserId);
     if (project) openProjectDialog(project);
@@ -340,18 +375,29 @@ function handleEditClick(event: Event) {
 byId("projectList")?.addEventListener("click", handleEditClick);
 byId("myProjectSubmissions")?.addEventListener("click", handleEditClick);
 
+function flashPageMessage(text: string) {
+    setText("projectSubmissionMessage", text);
+    window.setTimeout(() => setText("projectSubmissionMessage", ""), 6000);
+}
+
 form?.addEventListener("submit", async event => {
     event.preventDefault();
     const projectId = field.id()?.value || "";
     const title = field.title()?.value.trim() || "";
     const description = field.description()?.value.trim() || "";
-    const techStack = parseTechStack(field.techStack()?.value || "");
     const liveLink = field.liveLink()?.value.trim() || "";
     const githubLink = field.githubLink()?.value.trim() || "";
     const cover = field.cover()?.value.trim() || "";
 
+    // A skill still sitting in the entry box counts too.
+    if (skillInput && !skillInput.commitPending()) {
+        setFormMessage("Check the skill you are adding, then try again.");
+        return;
+    }
+    const techStack = skillInput?.getSkills() || [];
+
     if (!title || !description || !techStack.length || (!liveLink && !githubLink)) {
-        setFormMessage("Add a title, description, tech stack, and at least one project link.");
+        setFormMessage("Add a title, description, at least one skill, and at least one project link.");
         return;
     }
     if ([liveLink, githubLink, cover].some(link => link && !safeHttpUrl(link))) {
@@ -375,45 +421,57 @@ form?.addEventListener("submit", async event => {
         tech_stack: techStack
     };
 
-    let errorMessage = "";
     if (projectId) {
-        const existing = myProjects.find(item => item.id === projectId);
+        const existing = myProjects.find(item => item.id === projectId) ||
+            approvedProjects.find(item => item.id === projectId);
+        // Already-approved projects stay approved; pending/rejected ones go (back) to review.
+        const keepApproved = existing?.status === "approved";
         const { error } = await supabase
             .from("portal_content")
             .update({
                 title,
                 body: description,
-                status: "pending",
+                status: keepApproved ? "approved" : "pending",
                 metadata: { ...(existing?.metadata || {}), ...projectMetadata }
             })
             .eq("id", projectId)
             .eq("created_by", currentUserId);
-        errorMessage = error?.message || "";
-    } else {
-        const { error } = await supabase.from("portal_content").insert({
-            type: "project",
-            created_by: currentUserId,
-            title,
-            body: description,
-            status: "pending",
-            metadata: projectMetadata
-        });
-        errorMessage = error?.message || "";
-    }
 
-    if (submitButton) submitButton.disabled = false;
-    if (errorMessage) {
-        setFormMessage(errorMessage);
+        if (submitButton) submitButton.disabled = false;
+        if (error) {
+            setFormMessage(keepApproved && error.code === "42501"
+                ? "This approved project could not be updated yet. An admin needs to apply the latest database rules (supabase/setup.sql)."
+                : error.message);
+            return;
+        }
+        closeProjectDialog();
+        await loadProjects();
+        if (keepApproved) {
+            flashPageMessage("Project updated successfully!");
+        } else {
+            flashPageMessage("Changes saved! Your project is pending Admin approval.");
+            selectTab("mine");
+        }
         return;
     }
 
+    const { error } = await supabase.from("portal_content").insert({
+        type: "project",
+        created_by: currentUserId,
+        title,
+        body: description,
+        status: "pending",
+        metadata: projectMetadata
+    });
+    if (submitButton) submitButton.disabled = false;
+    if (error) {
+        setFormMessage(error.message);
+        return;
+    }
     closeProjectDialog();
-    setText("projectSubmissionMessage", projectId
-        ? "Changes saved! Your project is pending Admin approval again."
-        : "Project submitted! It is pending Admin approval.");
     await loadProjects();
     selectTab("mine");
-    window.setTimeout(() => setText("projectSubmissionMessage", ""), 6000);
+    flashPageMessage("Project submitted! It is pending Admin approval.");
 });
 
 void (async () => {

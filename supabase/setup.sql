@@ -291,8 +291,11 @@ to authenticated
 using ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin')
 with check ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
 
+-- Owners may edit their own projects. Edits to pending/rejected projects go
+-- (back) to 'pending'; edits to an already-approved project may stay 'approved'.
 drop policy if exists "Project owners update pending projects" on public.portal_content;
-create policy "Project owners update pending projects"
+drop policy if exists "Project owners update their projects" on public.portal_content;
+create policy "Project owners update their projects"
 on public.portal_content for update
 to authenticated
 using (
@@ -302,8 +305,36 @@ using (
 with check (
     created_by = (select auth.uid())
     and type = 'project'
-    and status = 'pending'
+    and status in ('pending', 'approved')
 );
+
+-- RLS cannot compare old and new rows, so this trigger makes sure only an
+-- admin can move a project INTO 'approved'. Owners can keep an approved
+-- project approved, but can never self-approve a pending or rejected one.
+create or replace function public.guard_project_self_approval()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+    if new.type = 'project'
+        and new.status = 'approved'
+        and old.status is distinct from 'approved'
+        and (select auth.role()) = 'authenticated'
+        and coalesce((select auth.jwt() -> 'app_metadata' ->> 'role'), '') <> 'admin'
+    then
+        raise exception 'Only an admin can approve a project.'
+            using errcode = '42501';
+    end if;
+    return new;
+end;
+$$;
+
+drop trigger if exists portal_content_guard_project_approval on public.portal_content;
+create trigger portal_content_guard_project_approval
+before update on public.portal_content
+for each row
+execute function public.guard_project_self_approval();
 
 create table if not exists public.event_rsvps (
     event_id uuid not null references public.portal_content (id) on delete cascade,

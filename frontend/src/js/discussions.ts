@@ -1,6 +1,7 @@
 import { supabase } from "../lib/supabaseClient";
 import { routeGuard } from "../lib/routeGuard";
 import { escapeHtml, hydratePortalHeader, PortalContent } from "../lib/portalData";
+import { SAMPLE_THREADS, shouldShowSamples } from "../lib/sampleContent";
 
 void routeGuard;
 
@@ -11,7 +12,31 @@ type DiscussionThread = PortalContent & {
     replies: { id: string; author: string; text: string }[];
     likes: number;
     likedByMe: boolean;
+    isSample?: boolean;
 };
+
+const sampleThreads: DiscussionThread[] = SAMPLE_THREADS.map(sample => ({
+    id: sample.id,
+    type: "discussion_thread",
+    created_by: "",
+    title: sample.title,
+    body: sample.body,
+    status: "published",
+    metadata: { is_sample: true },
+    created_at: sample.created_at,
+    author: sample.author,
+    role: sample.role,
+    category: sample.category,
+    replies: sample.replies,
+    likes: sample.likes,
+    likedByMe: false,
+    isSample: true
+}));
+
+/** Real threads, topped up with labeled sample threads while the feed is quiet. */
+function allThreads(): DiscussionThread[] {
+    return shouldShowSamples(threads.length) ? [...threads, ...sampleThreads] : threads;
+}
 
 const threadsList = document.getElementById("threadsList");
 const emptyThreadsState = document.getElementById("emptyThreadsState");
@@ -118,7 +143,7 @@ function filteredThreads() {
     const query = searchInput?.value.trim().toLowerCase() || "";
     const category = categoryFilter?.value || "all";
     const sort = sortSelect?.value || "newest";
-    const filtered = threads.filter(thread => {
+    const filtered = allThreads().filter(thread => {
         const matchesCategory = category === "all" || thread.category === category;
         const postType = thread.category.toLowerCase().includes("q&a") || thread.category.toLowerCase().includes("question")
             ? "qa"
@@ -128,6 +153,8 @@ function filteredThreads() {
         return matchesCategory && matchesCommunityTab && (!query || text.includes(query));
     });
     filtered.sort((a, b) => {
+        // Real member posts always come before sample posts.
+        if (Boolean(a.isSample) !== Boolean(b.isSample)) return a.isSample ? 1 : -1;
         if (sort === "replies") return b.replies.length - a.replies.length;
         if (sort === "likes") return b.likes - a.likes;
         return new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
@@ -137,9 +164,14 @@ function filteredThreads() {
 
 function renderThreads() {
     const visible = filteredThreads();
+    const total = allThreads().length;
+    const sampleCount = total - threads.length;
     const filtered = Boolean(searchInput?.value.trim()) || (categoryFilter?.value || "all") !== "all";
     if (activeThreadsCount) activeThreadsCount.textContent = String(threads.length);
-    if (threadsSummary) threadsSummary.textContent = `Showing ${visible.length} of ${threads.length} community threads`;
+    if (threadsSummary) {
+        threadsSummary.textContent = `Showing ${visible.length} of ${total} community threads` +
+            (sampleCount ? ` (including ${sampleCount} sample post${sampleCount === 1 ? "" : "s"})` : "");
+    }
     if (filterStatusPill) filterStatusPill.hidden = !filtered;
     if (!threadsList) return;
     if (!visible.length) {
@@ -148,17 +180,27 @@ function renderThreads() {
         return;
     }
     if (emptyThreadsState) emptyThreadsState.hidden = true;
-    threadsList.innerHTML = visible.map(thread => `
-        <article class="thread-card" data-thread-id="${escapeHtml(thread.id)}">
+    threadsList.innerHTML = visible.map(thread => {
+        const id = escapeHtml(thread.id);
+        const replyCount = `💬 ${thread.replies.length} ${thread.replies.length === 1 ? "Reply" : "Replies"}`;
+        const likeControl = thread.isSample
+            ? `<span class="thread-action-btn is-static">♡ Appreciated (${thread.likes})</span>`
+            : `<button type="button" class="thread-action-btn like-btn" data-id="${id}" aria-pressed="${thread.likedByMe}">${thread.likedByMe ? "♥" : "♡"} Appreciate (${thread.likes})</button>`;
+        const replyControl = thread.isSample
+            ? '<p class="sample-thread-note">Sample post for demo purposes. Replies are turned off.</p>'
+            : `<form class="reply-form" data-id="${id}"><input type="text" class="reply-input" placeholder="Write a helpful reply..." aria-label="Write a reply" required><button type="submit" class="primary-action">Reply</button></form>`;
+        return `
+        <article class="thread-card${thread.isSample ? " is-sample" : ""}" data-thread-id="${id}">
             <div class="card-ajrak-accent" aria-hidden="true"></div>
             <div class="thread-body">
-                <div class="thread-header"><div class="thread-author"><div class="thread-avatar">${escapeHtml(initials(thread.author))}</div><div><strong>${escapeHtml(thread.author)}</strong><span>${escapeHtml(thread.role)}</span></div></div><span class="category-tag">${escapeHtml(thread.category)}</span></div>
+                <div class="thread-header"><div class="thread-author"><div class="thread-avatar">${escapeHtml(initials(thread.author))}</div><div><strong>${escapeHtml(thread.author)}</strong><span>${escapeHtml(thread.role)}</span></div></div><div class="thread-tags">${thread.isSample ? '<span class="sample-tag">Sample</span>' : ""}<span class="category-tag">${escapeHtml(thread.category)}</span></div></div>
                 <h3>${escapeHtml(thread.title)}</h3><p>${escapeHtml(thread.body)}</p>
-                <div class="thread-footer"><button type="button" class="thread-action-btn like-btn" data-id="${escapeHtml(thread.id)}">${thread.likedByMe ? "♥" : "♡"} Appreciate (${thread.likes})</button><span class="thread-action-btn" style="cursor:default;">💬 ${thread.replies.length} ${thread.replies.length === 1 ? "Reply" : "Replies"}</span></div>
-                <div class="replies-box">${thread.replies.map(reply => `<div class="reply-item"><strong>${escapeHtml(reply.author)}:</strong> ${escapeHtml(reply.text)}</div>`).join("")}<form class="reply-form" data-id="${escapeHtml(thread.id)}"><input type="text" class="reply-input" placeholder="Write a helpful reply..." required><button type="submit" class="primary-action">Reply</button></form></div>
+                <div class="thread-footer">${likeControl}<span class="thread-action-btn is-static">${replyCount}</span></div>
+                <div class="replies-box">${thread.replies.map(reply => `<div class="reply-item"><strong>${escapeHtml(reply.author)}:</strong> ${escapeHtml(reply.text)}</div>`).join("")}${replyControl}</div>
             </div>
         </article>
-    `).join("");
+    `;
+    }).join("");
 }
 
 function openComposer() {
