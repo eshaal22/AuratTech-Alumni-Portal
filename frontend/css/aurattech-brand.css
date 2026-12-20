@@ -1140,15 +1140,60 @@ body[data-theme="dark"] :where(a, button, select, summary, [role="tab"], [tabind
 }
 
 /* =========================================================
+   PORTAL SHELL — every logged-in page (the ones with the portal footer)
+   Clean, borderless desktop grid: no patterned Ajrak frame strips and
+   no 14px frame padding, so the purple sidebar sits flush against the
+   left and top edges, the top bar sticks flush to the top, and the
+   content flows on #FFFDF9 straight into the footer.
+   ========================================================= */
+
+body:has(> .portal-site-footer) {
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+body:not([data-theme="dark"]):has(> .portal-site-footer) {
+    background-color: #FFFDF9;
+}
+
+body:has(> .portal-site-footer) > .ajrak-border {
+    display: none;
+}
+
+body:has(> .portal-site-footer) .dashboard-layout {
+    min-height: 100vh;
+}
+
+body:has(> .portal-site-footer) .sidebar {
+    top: 0;
+    height: 100vh;
+    min-height: 100vh;
+}
+
+body:has(> .portal-site-footer) .topbar {
+    top: 0;
+}
+
+/* =========================================================
    PORTAL FOOTER — shared by every logged-in page
-   Full-width band below the whole app shell (sidebar + content row):
-   it spans the purple sidebar and the content area, sits in normal
-   document flow and scrolls with the page (never fixed, sticky or
-   overlapping). Stay Connected bar, logo + tagline
-   with Subscribe, then the credit bar. Light and Dark Mode.
+   Full-width band below the whole app shell (sidebar + content row),
+   one continuous surface with the content (no top line, box or gap),
+   flush with the bottom edge of the scrolling page (never fixed,
+   sticky or overlapping).
+   Desktop layout:  logo + tagline  |  Stay Connected + pills
+                                    |  Subscribe card
+                    ------------- credit (centred) -------------
+   Light Mode: warm blush tint. Dark Mode: the sidebar's deep purple.
    ========================================================= */
 
 .dashboard-footer.portal-site-footer {
+    /* Shared tokens: one centred max-width container whose side padding
+       matches the main content (42px desktop). */
+    --footer-gutter: max(42px, calc((100% - 1240px) / 2));
+    --footer-ink: #4A1C6B;
+    --footer-soft: rgba(74, 28, 107, 0.78);
+    --footer-gold-rim: rgba(233, 184, 76, 0.6);
+    --footer-accent-line: linear-gradient(90deg, rgba(233, 184, 76, 0) 0%, #E9B84C 18%, #4A1C6B 50%, #E9B84C 82%, rgba(233, 184, 76, 0) 100%);
     position: static;
     display: flex;
     flex-direction: column;
@@ -1160,71 +1205,15 @@ body[data-theme="dark"] :where(a, button, select, summary, [role="tab"], [tabind
     margin: 0;
     padding: 0;
     border: 0;
-    border-top: 1px solid #E9B84C;
     border-radius: 0;
-    background: linear-gradient(115deg, #FDF0F3 0%, #FDF6F2 45%, #F1EAFB 100%);
-    color: #4A1C6B;
+    background:
+        radial-gradient(60% 140% at 100% 100%, rgba(241, 234, 251, 0.6) 0%, rgba(241, 234, 251, 0) 70%),
+        linear-gradient(180deg, #FFFDF9 0%, #FDF7F5 48px, #FFF9F7 100%);
+    color: var(--footer-ink);
     font-size: 13px;
     font-weight: 500;
     text-align: left;
     box-shadow: none;
-}
-
-/* ---- Top bar: Stay Connected + social links ---- */
-.portal-footer-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 10px 20px;
-    padding: 16px 42px;
-    border-bottom: 1px solid rgba(233, 184, 76, 0.45);
-    background: rgba(255, 253, 249, 0.55);
-}
-
-.portal-footer-bar-title {
-    margin: 0;
-    color: #4A1C6B;
-    font-family: 'Playfair Display', serif;
-    font-size: 17px;
-    font-weight: 700;
-}
-
-.portal-footer-social {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.portal-footer-social a {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    min-height: 36px;
-    padding: 0 14px 0 11px;
-    border: 1px solid rgba(233, 184, 76, 0.6);
-    border-radius: 999px;
-    background: #FFFDF9;
-    color: #4A1C6B;
-    font-size: 12.5px;
-    font-weight: 700;
-    text-decoration: none;
-    transition: transform 180ms ease, color 180ms ease, border-color 180ms ease, background-color 180ms ease;
-}
-
-.portal-footer-social a:hover,
-.portal-footer-social a:focus-visible {
-    transform: translateY(-2px);
-    border-color: #D92B7B;
-    background: #D92B7B;
-    color: #FFFDF9;
-}
-
-.portal-footer-social svg {
-    width: 16px;
-    height: 16px;
-    flex: none;
 }
 
 /* The global ":empty { display: none }" rule also matches empty SVG shapes
@@ -1233,14 +1222,85 @@ body[data-theme="dark"] :where(a, button, select, summary, [role="tab"], [tabind
     display: revert;
 }
 
-/* ---- Main row: brand + Subscribe card ---- */
+/* ---- Stay Connected: ✦ title + social pills ---- */
+.portal-footer-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    padding: 14px var(--footer-gutter) 0;
+}
+
+.portal-footer-bar-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    color: var(--footer-ink);
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+/* Tiny gold sparkle (decorative: empty alt text after the slash). */
+.portal-footer-bar-title::before {
+    content: "\2726" / "";
+    color: #E9B84C;
+    font-family: system-ui, sans-serif;
+    font-size: 11px;
+    line-height: 1;
+    text-shadow: 0 0 6px rgba(233, 184, 76, 0.55);
+}
+
+.portal-footer-social {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.portal-footer-social a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 28px;
+    padding: 0 12px 0 9px;
+    border: 1px solid var(--footer-gold-rim);
+    border-radius: 999px;
+    background: #FFFDF9;
+    color: var(--footer-ink);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.15px;
+    text-decoration: none;
+    transition: transform 180ms ease, box-shadow 180ms ease, color 180ms ease, border-color 180ms ease, background-color 180ms ease;
+}
+
+.portal-footer-social a:hover,
+.portal-footer-social a:focus-visible {
+    transform: translateY(-2px);
+    border-color: #4A1C6B;
+    background: #4A1C6B;
+    color: #FFFDF9;
+    box-shadow: 0 0 0 3px rgba(233, 184, 76, 0.18), 0 8px 18px -8px rgba(74, 28, 107, 0.55);
+}
+
+.portal-footer-social svg {
+    width: 13px;
+    height: 13px;
+    flex: none;
+}
+
+/* ---- Brand + Subscribe ---- */
 .portal-footer-main {
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 20px 36px;
-    padding: 26px 42px;
+    gap: 14px 40px;
+    padding: 12px var(--footer-gutter) 16px;
 }
 
 .portal-footer-brand {
@@ -1251,11 +1311,13 @@ body[data-theme="dark"] :where(a, button, select, summary, [role="tab"], [tabind
     min-width: 0;
 }
 
+/* Authentic logo: the transparent butterfly mark + deep-plum wordmark,
+   directly on the background with no box, pill or card around it. */
 .portal-footer-logo {
     display: inline-flex;
     flex: none;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     padding: 0;
     border: 0;
     border-radius: 0;
@@ -1263,55 +1325,74 @@ body[data-theme="dark"] :where(a, button, select, summary, [role="tab"], [tabind
     box-shadow: none;
     color: #4A1C6B;
     font-family: 'Playfair Display', serif;
-    font-size: 21px;
+    font-size: 18px;
     font-weight: 700;
-    letter-spacing: 0.2px;
+    letter-spacing: 0.3px;
+    line-height: 1;
 }
 
-/* Standalone mark (transparent PNG) straight on the footer background. */
 .portal-footer-logo img {
     display: block;
-    width: 48px;
-    height: 46px;
+    width: 36px;
+    height: 34px;
     object-fit: contain;
 }
 
+/* Tagline with a gold-to-plum hairline on its left. */
 .portal-footer-brand p {
+    position: relative;
     margin: 0;
-    max-width: 400px;
-    color: #4A1C6B;
+    max-width: 360px;
+    padding-left: 16px;
+    color: var(--footer-soft);
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: 0.1px;
     line-height: 1.5;
-    opacity: 0.85;
 }
 
+.portal-footer-brand p::before {
+    content: "";
+    position: absolute;
+    top: 2px;
+    bottom: 2px;
+    left: 0;
+    width: 1px;
+    background: linear-gradient(180deg, #E9B84C 0%, #4A1C6B 100%);
+}
+
+/* Compact cream card with a delicate gold rim. */
 .portal-footer-subscribe {
-    flex: 0 1 340px;
+    flex: 0 1 320px;
     min-width: 0;
     margin: 0;
-    padding: 14px 16px 12px;
-    border: 1px solid rgba(233, 184, 76, 0.55);
-    border-radius: 16px;
-    background: #FFFDF9;
-    box-shadow: 0 8px 20px -16px rgba(74, 28, 107, 0.45);
+    padding: 9px 11px 10px;
+    border: 1px solid rgba(233, 184, 76, 0.7);
+    border-radius: 14px;
+    background: #FFFCF6;
+    box-shadow: 0 8px 20px -16px rgba(74, 28, 107, 0.4);
 }
 
 .portal-footer-subscribe-title {
     display: block;
-    margin: 0 0 8px;
+    margin: 0 0 5px 4px;
     color: #4A1C6B;
-    font-size: 13px;
+    font-size: 10px;
     font-weight: 800;
-    letter-spacing: 0.3px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
 }
 
 .portal-footer-subscribe-field {
     display: flex;
     align-items: center;
     gap: 6px;
-    padding: 4px 4px 4px 12px;
-    border: 1px solid rgba(74, 28, 107, 0.16);
+    min-height: 36px;
+    box-sizing: border-box;
+    padding: 3px 3px 3px 13px;
+    border: 1px solid rgba(74, 28, 107, 0.14);
     border-radius: 999px;
-    background: #FDF6F2;
+    background: #FFFFFF;
     transition: border-color 180ms ease, box-shadow 180ms ease;
 }
 
@@ -1322,8 +1403,10 @@ body[data-theme="dark"] :where(a, button, select, summary, [role="tab"], [tabind
 
 html body .portal-footer-subscribe-field input {
     flex: 1 1 auto;
+    align-self: stretch;
     min-width: 0;
-    height: 34px;
+    height: auto;
+    margin: 0;
     padding: 0;
     border: 0;
     outline: none;
@@ -1331,33 +1414,36 @@ html body .portal-footer-subscribe-field input {
     box-shadow: none;
     color: #4A1C6B;
     font: inherit;
-    font-size: 13px;
+    font-size: 12.5px;
 }
 
 .portal-footer-subscribe-field input::placeholder {
-    color: rgba(74, 28, 107, 0.5);
+    color: rgba(74, 28, 107, 0.48);
 }
 
 .portal-footer-subscribe-field button {
-    display: inline-flex;
+    display: inline-grid;
     flex: none;
-    align-items: center;
-    justify-content: center;
-    width: 34px;
-    height: 34px;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    margin: 0;
     padding: 0;
     border: 0;
     border-radius: 50%;
-    background: #4A1C6B;
+    background: #D92B7B;
     color: #FFFDF9;
+    line-height: 0;
     cursor: pointer;
-    transition: background-color 180ms ease, transform 180ms ease;
+    box-shadow: 0 5px 12px -5px rgba(217, 43, 123, 0.7);
+    transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
 }
 
 .portal-footer-subscribe-field button:hover,
 .portal-footer-subscribe-field button:focus-visible {
-    background: #D92B7B;
+    background: #B81F66;
     transform: translateX(2px);
+    box-shadow: 0 0 0 3px rgba(217, 43, 123, 0.18), 0 6px 14px -5px rgba(217, 43, 123, 0.75);
 }
 
 .portal-footer-subscribe-field button:focus-visible,
@@ -1367,14 +1453,15 @@ html body .portal-footer-subscribe-field input {
 }
 
 .portal-footer-subscribe-field svg {
-    width: 16px;
-    height: 16px;
+    display: block;
+    width: 14px;
+    height: 14px;
 }
 
 .portal-footer-subscribe-note {
-    margin: 8px 2px 0;
+    margin: 6px 4px 0;
     color: #D92B7B;
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 600;
 }
 
@@ -1382,111 +1469,181 @@ html body .portal-footer-subscribe-field input {
     display: none;
 }
 
-/* ---- Bottom bar: gold hairline + credit ---- */
+/* ---- Credit: gold-to-plum hairline + centred fine plum type ---- */
 .portal-footer-bottom {
-    padding: 13px 42px 16px;
-    border-top: 1px solid #E9B84C;
-    background: rgba(255, 253, 249, 0.6);
+    position: relative;
+    padding: 9px var(--footer-gutter) 14px;
+}
+
+.portal-footer-bottom::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: var(--footer-gutter);
+    right: var(--footer-gutter);
+    height: 1px;
+    background: var(--footer-accent-line);
+    opacity: 0.5;
 }
 
 .portal-footer-credit {
     margin: 0;
-    color: #4A1C6B;
-    font-size: 11.5px;
-    font-weight: 600;
+    color: var(--footer-ink);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
     text-align: center;
     opacity: 0.85;
 }
 
-@media (max-width: 1200px) {
-    .portal-footer-bar,
-    .portal-footer-main,
+/* ---- Desktop grid: logo left, Stay Connected + Subscribe stacked right ---- */
+@media (min-width: 761px) {
+    .dashboard-footer.portal-site-footer {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, max-content);
+        grid-template-areas:
+            "brand connect"
+            "brand subscribe"
+            "bottom bottom";
+        column-gap: 40px;
+        row-gap: 10px;
+        padding: 16px var(--footer-gutter) 0;
+    }
+
+    .portal-footer-bar {
+        grid-area: connect;
+        justify-content: flex-end;
+        padding: 0;
+    }
+
+    .portal-footer-main {
+        display: contents;
+    }
+
+    .portal-footer-brand {
+        grid-area: brand;
+        align-self: center;
+    }
+
+    .portal-footer-subscribe {
+        grid-area: subscribe;
+        justify-self: end;
+        width: 320px;
+        box-sizing: border-box;
+    }
+
+    /* Keep the credit and the Subscribe card clear of the floating
+       "Alumni AI Assistant" launcher (about 180x48px, fixed 24px from the
+       right and bottom edges): reserve its width on the right and its
+       height below, so at the end of the page the card sits above it. */
     .portal-footer-bottom {
-        padding-left: 25px;
-        padding-right: 25px;
+        grid-area: bottom;
+        margin-top: 4px;
+        padding: 9px max(0px, calc(240px - var(--footer-gutter))) 56px 0;
+    }
+
+    .portal-footer-bottom::before {
+        left: 0;
+        right: 0;
+    }
+}
+
+@media (max-width: 1200px) {
+    .dashboard-footer.portal-site-footer {
+        --footer-gutter: 25px;
     }
 }
 
 @media (max-width: 760px) {
+    .dashboard-footer.portal-site-footer {
+        --footer-gutter: 16px;
+    }
+
     .portal-footer-bar,
     .portal-footer-main {
         flex-direction: column;
         justify-content: center;
-        padding-left: 16px;
-        padding-right: 16px;
         text-align: center;
     }
 
     .portal-footer-brand {
         flex-direction: column;
         flex-basis: auto;
+        gap: 8px;
+    }
+
+    .portal-footer-brand p {
+        padding-left: 0;
+    }
+
+    .portal-footer-brand p::before {
+        display: none;
     }
 
     .portal-footer-subscribe {
         flex-basis: auto;
         width: 100%;
+        box-sizing: border-box;
         text-align: left;
     }
 
+    /* Room for the floating assistant button below the credit. */
     .portal-footer-bottom {
-        padding-left: 16px;
-        padding-right: 16px;
+        padding-bottom: 80px;
     }
 }
 
-/* ---- Dark Mode: deep plum / charcoal, light text, gold hairlines ---- */
+/* ---- Dark Mode: the sidebar's deep-purple gradient ---- */
 body[data-theme="dark"] .dashboard-footer.portal-site-footer {
-    background: linear-gradient(115deg, #2A1238 0%, #221130 50%, #1C1820 100%);
+    --footer-ink: #FFFDF9;
+    --footer-soft: rgba(233, 222, 247, 0.82);
+    --footer-gold-rim: rgba(233, 184, 76, 0.5);
+    --footer-accent-line: linear-gradient(90deg, rgba(233, 184, 76, 0) 0%, #E9B84C 20%, rgba(233, 222, 247, 0.6) 50%, #E9B84C 80%, rgba(233, 184, 76, 0) 100%);
+    background: linear-gradient(135deg, #1E0830 0%, #36134F 65%, #2A0D3C 100%);
+}
+
+body[data-theme="dark"] .portal-footer-logo {
     color: #FFFDF9;
-    border-top-color: #E9B84C;
-}
-
-body[data-theme="dark"] .portal-footer-bar {
-    border-bottom-color: rgba(233, 184, 76, 0.4);
-    background: rgba(255, 253, 249, 0.04);
-}
-
-body[data-theme="dark"] .portal-footer-bar-title,
-body[data-theme="dark"] .portal-footer-logo,
-body[data-theme="dark"] .portal-footer-subscribe-title {
-    color: #FFFDF9;
-}
-
-body[data-theme="dark"] .portal-footer-brand p,
-body[data-theme="dark"] .portal-footer-credit {
-    color: rgba(255, 253, 249, 0.82);
 }
 
 body[data-theme="dark"] .portal-footer-logo img {
-    filter: brightness(1.2) drop-shadow(0 0 1px rgba(255, 253, 249, 0.9)) drop-shadow(0 0 1px rgba(255, 253, 249, 0.6));
+    filter: brightness(1.25) saturate(1.1) drop-shadow(0 0 1px rgba(255, 253, 249, 0.95)) drop-shadow(0 0 1px rgba(255, 253, 249, 0.7));
+}
+
+body[data-theme="dark"] .portal-footer-brand p::before {
+    background: linear-gradient(180deg, #E9B84C 0%, rgba(233, 222, 247, 0.5) 100%);
 }
 
 body[data-theme="dark"] .portal-footer-social a {
-    border-color: rgba(233, 184, 76, 0.5);
-    background: rgba(255, 253, 249, 0.06);
+    background: rgba(255, 255, 255, 0.08);
     color: #FFFDF9;
 }
 
 body[data-theme="dark"] .portal-footer-social a:hover,
 body[data-theme="dark"] .portal-footer-social a:focus-visible {
-    border-color: #D92B7B;
-    background: #D92B7B;
-    color: #FFFDF9;
+    border-color: #E9B84C;
+    background: rgba(233, 184, 76, 0.16);
+    box-shadow: 0 0 0 3px rgba(233, 184, 76, 0.16), 0 8px 22px -8px rgba(233, 184, 76, 0.65);
 }
 
 body[data-theme="dark"] .portal-footer-subscribe {
-    border-color: rgba(233, 184, 76, 0.45);
-    background: rgba(255, 253, 249, 0.05);
-    box-shadow: none;
+    border-color: rgba(233, 184, 76, 0.55);
+    background: rgba(255, 255, 255, 0.07);
+    box-shadow: 0 16px 34px -22px rgba(0, 0, 0, 0.7);
+}
+
+body[data-theme="dark"] .portal-footer-subscribe-title {
+    color: #E9B84C;
 }
 
 body[data-theme="dark"] .portal-footer-subscribe-field {
-    border-color: rgba(233, 184, 76, 0.35);
-    background: rgba(18, 8, 26, 0.55);
+    border-color: rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.08);
 }
 
 body[data-theme="dark"] .portal-footer-subscribe-field:focus-within {
-    border-color: #D92B7B;
+    border-color: #E9B84C;
+    box-shadow: 0 0 0 3px rgba(233, 184, 76, 0.22);
 }
 
 html body[data-theme="dark"] .portal-footer-subscribe-field input {
@@ -1494,33 +1651,18 @@ html body[data-theme="dark"] .portal-footer-subscribe-field input {
 }
 
 body[data-theme="dark"] .portal-footer-subscribe-field input::placeholder {
-    color: rgba(255, 253, 249, 0.55);
-}
-
-body[data-theme="dark"] .portal-footer-subscribe-field button {
-    background: #E9B84C;
-    color: #2A1238;
-}
-
-body[data-theme="dark"] .portal-footer-subscribe-field button:hover,
-body[data-theme="dark"] .portal-footer-subscribe-field button:focus-visible {
-    background: #D92B7B;
-    color: #FFFDF9;
+    color: rgba(233, 222, 247, 0.6);
 }
 
 body[data-theme="dark"] .portal-footer-subscribe-note {
-    color: #F6A6CB;
-}
-
-body[data-theme="dark"] .portal-footer-bottom {
-    border-top-color: #E9B84C;
-    background: rgba(0, 0, 0, 0.18);
+    color: #F6C9DE;
 }
 
 @media (prefers-reduced-motion: reduce) {
     .portal-footer-social a,
     .portal-footer-social a:hover,
     .portal-footer-social a:focus-visible,
+    .portal-footer-subscribe-field,
     .portal-footer-subscribe-field button,
     .portal-footer-subscribe-field button:hover,
     .portal-footer-subscribe-field button:focus-visible {
