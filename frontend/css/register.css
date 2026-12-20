@@ -1283,3 +1283,20 @@ html body .form-container .form-group :is(input, select):focus {
         transition: none;
     }
 }
+
+/* ---- Left panel credit footer (matches the Login panel footer) ---- */
+.brand-panel .brand-footer {
+    position: relative;
+    z-index: 2;
+    margin-top: 17px;
+    text-align: center;
+    color: #F6E6F0;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+}
+
+@media (min-width: 900px) {
+    .brand-panel .brand-footer {
+        margin-top: clamp(6px, 1.2vh, 12px);
+    }
+}
