@@ -1138,3 +1138,393 @@ body[data-theme="dark"] :where(a, button, select, summary, [role="tab"], [tabind
         transform: none;
     }
 }
+
+/* =========================================================
+   PORTAL FOOTER — shared by every logged-in page
+   Full-width band below the whole app shell (sidebar + content row):
+   it spans the purple sidebar and the content area, sits in normal
+   document flow and scrolls with the page (never fixed, sticky or
+   overlapping). Stay Connected bar, logo + tagline
+   with Subscribe, then the credit bar. Light and Dark Mode.
+   ========================================================= */
+
+.dashboard-footer.portal-site-footer {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    width: 100%;
+    box-sizing: border-box;
+    flex: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-top: 1px solid #E9B84C;
+    border-radius: 0;
+    background: linear-gradient(115deg, #FDF0F3 0%, #FDF6F2 45%, #F1EAFB 100%);
+    color: #4A1C6B;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+    box-shadow: none;
+}
+
+/* ---- Top bar: Stay Connected + social links ---- */
+.portal-footer-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    padding: 16px 42px;
+    border-bottom: 1px solid rgba(233, 184, 76, 0.45);
+    background: rgba(255, 253, 249, 0.55);
+}
+
+.portal-footer-bar-title {
+    margin: 0;
+    color: #4A1C6B;
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.portal-footer-social {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.portal-footer-social a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 36px;
+    padding: 0 14px 0 11px;
+    border: 1px solid rgba(233, 184, 76, 0.6);
+    border-radius: 999px;
+    background: #FFFDF9;
+    color: #4A1C6B;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 180ms ease, color 180ms ease, border-color 180ms ease, background-color 180ms ease;
+}
+
+.portal-footer-social a:hover,
+.portal-footer-social a:focus-visible {
+    transform: translateY(-2px);
+    border-color: #D92B7B;
+    background: #D92B7B;
+    color: #FFFDF9;
+}
+
+.portal-footer-social svg {
+    width: 16px;
+    height: 16px;
+    flex: none;
+}
+
+/* The global ":empty { display: none }" rule also matches empty SVG shapes
+   (path, rect, circle); keep the footer icons visible. */
+.portal-site-footer svg :empty {
+    display: revert;
+}
+
+/* ---- Main row: brand + Subscribe card ---- */
+.portal-footer-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px 36px;
+    padding: 26px 42px;
+}
+
+.portal-footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex: 1 1 320px;
+    min-width: 0;
+}
+
+.portal-footer-logo {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 10px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    color: #4A1C6B;
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+/* Standalone mark (transparent PNG) straight on the footer background. */
+.portal-footer-logo img {
+    display: block;
+    width: 48px;
+    height: 46px;
+    object-fit: contain;
+}
+
+.portal-footer-brand p {
+    margin: 0;
+    max-width: 400px;
+    color: #4A1C6B;
+    line-height: 1.5;
+    opacity: 0.85;
+}
+
+.portal-footer-subscribe {
+    flex: 0 1 340px;
+    min-width: 0;
+    margin: 0;
+    padding: 14px 16px 12px;
+    border: 1px solid rgba(233, 184, 76, 0.55);
+    border-radius: 16px;
+    background: #FFFDF9;
+    box-shadow: 0 8px 20px -16px rgba(74, 28, 107, 0.45);
+}
+
+.portal-footer-subscribe-title {
+    display: block;
+    margin: 0 0 8px;
+    color: #4A1C6B;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+}
+
+.portal-footer-subscribe-field {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 4px 4px 12px;
+    border: 1px solid rgba(74, 28, 107, 0.16);
+    border-radius: 999px;
+    background: #FDF6F2;
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.portal-footer-subscribe-field:focus-within {
+    border-color: #D92B7B;
+    box-shadow: 0 0 0 3px rgba(217, 43, 123, 0.16);
+}
+
+html body .portal-footer-subscribe-field input {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 34px;
+    padding: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    box-shadow: none;
+    color: #4A1C6B;
+    font: inherit;
+    font-size: 13px;
+}
+
+.portal-footer-subscribe-field input::placeholder {
+    color: rgba(74, 28, 107, 0.5);
+}
+
+.portal-footer-subscribe-field button {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #4A1C6B;
+    color: #FFFDF9;
+    cursor: pointer;
+    transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.portal-footer-subscribe-field button:hover,
+.portal-footer-subscribe-field button:focus-visible {
+    background: #D92B7B;
+    transform: translateX(2px);
+}
+
+.portal-footer-subscribe-field button:focus-visible,
+.portal-footer-social a:focus-visible {
+    outline: 2px solid #D92B7B;
+    outline-offset: 3px;
+}
+
+.portal-footer-subscribe-field svg {
+    width: 16px;
+    height: 16px;
+}
+
+.portal-footer-subscribe-note {
+    margin: 8px 2px 0;
+    color: #D92B7B;
+    font-size: 11.5px;
+    font-weight: 600;
+}
+
+.portal-footer-subscribe-note:empty {
+    display: none;
+}
+
+/* ---- Bottom bar: gold hairline + credit ---- */
+.portal-footer-bottom {
+    padding: 13px 42px 16px;
+    border-top: 1px solid #E9B84C;
+    background: rgba(255, 253, 249, 0.6);
+}
+
+.portal-footer-credit {
+    margin: 0;
+    color: #4A1C6B;
+    font-size: 11.5px;
+    font-weight: 600;
+    text-align: center;
+    opacity: 0.85;
+}
+
+@media (max-width: 1200px) {
+    .portal-footer-bar,
+    .portal-footer-main,
+    .portal-footer-bottom {
+        padding-left: 25px;
+        padding-right: 25px;
+    }
+}
+
+@media (max-width: 760px) {
+    .portal-footer-bar,
+    .portal-footer-main {
+        flex-direction: column;
+        justify-content: center;
+        padding-left: 16px;
+        padding-right: 16px;
+        text-align: center;
+    }
+
+    .portal-footer-brand {
+        flex-direction: column;
+        flex-basis: auto;
+    }
+
+    .portal-footer-subscribe {
+        flex-basis: auto;
+        width: 100%;
+        text-align: left;
+    }
+
+    .portal-footer-bottom {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+}
+
+/* ---- Dark Mode: deep plum / charcoal, light text, gold hairlines ---- */
+body[data-theme="dark"] .dashboard-footer.portal-site-footer {
+    background: linear-gradient(115deg, #2A1238 0%, #221130 50%, #1C1820 100%);
+    color: #FFFDF9;
+    border-top-color: #E9B84C;
+}
+
+body[data-theme="dark"] .portal-footer-bar {
+    border-bottom-color: rgba(233, 184, 76, 0.4);
+    background: rgba(255, 253, 249, 0.04);
+}
+
+body[data-theme="dark"] .portal-footer-bar-title,
+body[data-theme="dark"] .portal-footer-logo,
+body[data-theme="dark"] .portal-footer-subscribe-title {
+    color: #FFFDF9;
+}
+
+body[data-theme="dark"] .portal-footer-brand p,
+body[data-theme="dark"] .portal-footer-credit {
+    color: rgba(255, 253, 249, 0.82);
+}
+
+body[data-theme="dark"] .portal-footer-logo img {
+    filter: brightness(1.2) drop-shadow(0 0 1px rgba(255, 253, 249, 0.9)) drop-shadow(0 0 1px rgba(255, 253, 249, 0.6));
+}
+
+body[data-theme="dark"] .portal-footer-social a {
+    border-color: rgba(233, 184, 76, 0.5);
+    background: rgba(255, 253, 249, 0.06);
+    color: #FFFDF9;
+}
+
+body[data-theme="dark"] .portal-footer-social a:hover,
+body[data-theme="dark"] .portal-footer-social a:focus-visible {
+    border-color: #D92B7B;
+    background: #D92B7B;
+    color: #FFFDF9;
+}
+
+body[data-theme="dark"] .portal-footer-subscribe {
+    border-color: rgba(233, 184, 76, 0.45);
+    background: rgba(255, 253, 249, 0.05);
+    box-shadow: none;
+}
+
+body[data-theme="dark"] .portal-footer-subscribe-field {
+    border-color: rgba(233, 184, 76, 0.35);
+    background: rgba(18, 8, 26, 0.55);
+}
+
+body[data-theme="dark"] .portal-footer-subscribe-field:focus-within {
+    border-color: #D92B7B;
+}
+
+html body[data-theme="dark"] .portal-footer-subscribe-field input {
+    color: #FFFDF9;
+}
+
+body[data-theme="dark"] .portal-footer-subscribe-field input::placeholder {
+    color: rgba(255, 253, 249, 0.55);
+}
+
+body[data-theme="dark"] .portal-footer-subscribe-field button {
+    background: #E9B84C;
+    color: #2A1238;
+}
+
+body[data-theme="dark"] .portal-footer-subscribe-field button:hover,
+body[data-theme="dark"] .portal-footer-subscribe-field button:focus-visible {
+    background: #D92B7B;
+    color: #FFFDF9;
+}
+
+body[data-theme="dark"] .portal-footer-subscribe-note {
+    color: #F6A6CB;
+}
+
+body[data-theme="dark"] .portal-footer-bottom {
+    border-top-color: #E9B84C;
+    background: rgba(0, 0, 0, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .portal-footer-social a,
+    .portal-footer-social a:hover,
+    .portal-footer-social a:focus-visible,
+    .portal-footer-subscribe-field button,
+    .portal-footer-subscribe-field button:hover,
+    .portal-footer-subscribe-field button:focus-visible {
+        transform: none;
+        transition: none;
+    }
+}
