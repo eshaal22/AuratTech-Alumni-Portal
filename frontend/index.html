@@ -11,108 +11,72 @@
 
 <main class="page-wrapper">
 
-    <!-- LEFT CULTURAL PANEL -->
-    <section class="welcome-section">
+    <!-- LEFT CULTURAL PANEL (shared by Login and Create Account) -->
+    <section class="welcome-section auth-hero">
 
-        <div class="ajrak-top"></div>
+        <!-- 3D FLOATING JALI ORNAMENTS (decorative) -->
+        <span class="jali-ornament jali-diamond" aria-hidden="true"></span>
+        <span class="jali-ornament jali-arch" aria-hidden="true"></span>
+        <span class="jali-ornament jali-lattice" aria-hidden="true"></span>
 
-        <header class="brand">
-            <span class="aurattech-brand-lockup">
-                <span class="aurattech-brand-left">
-                    <img class="aurattech-brand-emblem" src="/assets/logos/aurattech-logo.png" alt="AuratTech emblem">
-                    <span class="aurattech-brand-wordmark">AuratTech</span>
+        <div class="auth-hero-inner">
+
+            <header class="auth-hero-brand">
+                <span class="aurattech-brand-lockup">
+                    <span class="aurattech-brand-left">
+                        <img class="aurattech-brand-emblem" src="/assets/logos/aurattech-logo.png" alt="AuratTech emblem">
+                        <span class="aurattech-brand-wordmark">AuratTech</span>
+                    </span>
+                    <span class="aurattech-brand-divider" aria-hidden="true"></span>
+                    <span class="aurattech-brand-network"><span>ALUMNI</span><span>NETWORK</span></span>
                 </span>
-                <span class="aurattech-brand-divider" aria-hidden="true"></span>
-                <span class="aurattech-brand-network"><span>ALUMNI</span><span>NETWORK</span></span>
-            </span>
-        </header>
+            </header>
 
-        <div class="welcome-content">
+            <h1 class="auth-hero-title">Empowered to <span>Lead.</span></h1>
+            <p class="auth-hero-subtitle">Pakistani women in Data, AI &amp; Tech.</p>
 
-            <div class="eyebrow">
-                <span>✦</span> A COMMUNITY OF WOMEN IN TECHNOLOGY
+            <!-- ILLUSTRATED PAKISTAN MAP + HERITAGE BADGE -->
+            <div class="auth-hero-map">
+                <figure class="auth-hero-map-frame">
+                    <img class="auth-hero-map-img" src="assets/images/pakistan-region.jpg" alt="Truck-art style illustrated map of Pakistan and its regions">
+
+                    <svg class="auth-hero-badge" viewBox="0 0 100 100" role="img" aria-label="Heritage badge: two Pakistani women in embroidered kurtas and dupattas">
+                        <defs>
+                            <clipPath id="heroBadgeClip"><circle cx="50" cy="50" r="40"/></clipPath>
+                        </defs>
+                        <circle cx="50" cy="50" r="48" fill="#4A1C6B"/>
+                        <circle cx="50" cy="50" r="48" fill="none" stroke="#E9B84C" stroke-width="2"/>
+                        <circle cx="50" cy="50" r="44" fill="none" stroke="#E9B84C" stroke-width="1.2" stroke-dasharray="2.2 2.6" stroke-linecap="round"/>
+                        <g clip-path="url(#heroBadgeClip)">
+                            <circle cx="50" cy="50" r="40" fill="#5E2382"/>
+                            <!-- phulkari flower -->
+                            <g transform="translate(50 20)" fill="#E9B84C">
+                                <ellipse rx="1.7" ry="4.2"/>
+                                <ellipse rx="1.7" ry="4.2" transform="rotate(45)"/>
+                                <ellipse rx="1.7" ry="4.2" transform="rotate(90)"/>
+                                <ellipse rx="1.7" ry="4.2" transform="rotate(135)"/>
+                                <circle r="1.6" fill="#D92B7B"/>
+                            </g>
+                            <!-- woman, left: pink kurta, gold dupatta -->
+                            <path d="M18 100 C20 78 27 67 37 65 C47 67 54 78 56 100 Z" fill="#D92B7B"/>
+                            <path d="M26 54 C25 38 49 38 48 54 L52 76 C46 70 42 67 37 67 C32 67 28 70 22 76 Z" fill="#E9B84C"/>
+                            <circle cx="37" cy="52" r="6.6" fill="#F2C9A5"/>
+                            <path d="M30.6 49 C32 42 42 42 43.4 49 C40 46 34 46 30.6 49 Z" fill="#2E0F45"/>
+                            <g fill="#FFFDF9"><circle cx="33" cy="74" r="1"/><circle cx="37" cy="76" r="1"/><circle cx="41" cy="74" r="1"/><circle cx="37" cy="82" r="1"/></g>
+                            <!-- woman, right: off-white kurta, pink dupatta -->
+                            <path d="M44 100 C46 76 54 64 64 62 C74 64 82 76 84 100 Z" fill="#FFFDF9"/>
+                            <path d="M53 50 C52 33 76 33 75 50 L80 74 C73 67 69 64 64 64 C59 64 55 67 48 74 Z" fill="#D92B7B"/>
+                            <circle cx="64" cy="48.5" r="6.8" fill="#E7B48C"/>
+                            <path d="M57.4 45.5 C59 38 69 38 70.6 45.5 C67 42.6 61 42.6 57.4 45.5 Z" fill="#2E0F45"/>
+                            <g fill="#E9B84C"><circle cx="60" cy="72" r="1.1"/><circle cx="64" cy="74" r="1.1"/><circle cx="68" cy="72" r="1.1"/><path d="M64 78 l2 2.5 -2 2.5 -2 -2.5 Z"/></g>
+                        </g>
+                    </svg>
+                </figure>
             </div>
 
-            <h1>
-                One Pakistan.<br>
-                One <span>Powerful</span><br>
-                Community.
-            </h1>
-
-            <p class="description">
-                Celebrating the women connecting culture,
-                technology and innovation. A place to reconnect,
-                collaborate and create opportunities together.
-            </p>
-
-            <div class="tags">
-                <span>AI &amp; Innovation</span>
-                <span>Data Analytics</span>
-                <span>Women in Tech</span>
-            </div>
+            <footer class="auth-hero-footer">© 2026 AuratTech | Designed &amp; Developed by Eshaal Atif</footer>
 
         </div>
-
-        <!-- CULTURAL DECORATION -->
-        <div class="culture-strip">
-            <span>✿</span>
-            <span>✦</span>
-            <span>❋</span>
-            <span>✿</span>
-            <span>✦</span>
-            <span>❋</span>
-            <span>✿</span>
-        </div>
-
-        <!-- MAP -->
-        <div class="map-section">
-
-            <div class="map-heading">
-                <span>✦</span>
-                OUR ROOTS. OUR REGIONS.
-                <span>✦</span>
-            </div>
-
-            <div class="map-frame">
-
-                <div class="map-inner-border"></div>
-
-                <img
-                    src="assets/images/pakistan-region.jpg"
-                    alt="Map of Pakistan and its regions"
-                    class="pakistan-map"
-                >
-
-                <span class="map-flower flower-one">✿</span>
-                <span class="map-flower flower-two">✿</span>
-
-            </div>
-
-            <p class="map-caption">
-                From Karachi to Skardu — One Community
-            </p>
-
-        </div>
-
-        <!-- REGIONAL IDENTITY -->
-        <div class="regional-line">
-            <span>SINDH</span>
-            <i></i>
-            <span>PUNJAB</span>
-            <i></i>
-            <span>BALOCHISTAN</span>
-            <i></i>
-            <span>KP</span>
-            <i></i>
-            <span>GB</span>
-        </div>
-
-        <footer class="welcome-footer">
-            <span>A community of Pakistani women building the future of technology.</span>
-            <span>© 2026 AuratTech | Designed &amp; Developed by Eshaal Atif</span>
-        </footer>
-
-        <div class="ajrak-bottom"></div>
 
     </section>
 
