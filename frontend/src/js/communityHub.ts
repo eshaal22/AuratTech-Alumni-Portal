@@ -19,7 +19,14 @@ void routeGuard;
 type HubTab = "discussions" | "qa" | "safety";
 type ThreadKind = "qa" | "discussion";
 
-type Reply = { id: string; author: string; text: string };
+type Reply = {
+    id: string;
+    author: string;
+    text: string;
+    createdAt: string;
+    /** Reply to a sample post: kept in this browser only, never sent to Supabase. */
+    local?: boolean;
+};
 
 type Thread = {
     id: string;
@@ -116,6 +123,29 @@ let currentUserName = "Alumni Member";
 let threads: Thread[] = [];
 let reviews: SafetyReview[] = [];
 let loadError = "";
+/** Thread ids whose inline reply box is open, so it stays open across re-renders. */
+const openReplies = new Set<string>();
+
+const SAMPLE_REPLY_KEY = "aurattech-sample-replies";
+
+function readSampleReplies(): Record<string, Reply[]> {
+    try {
+        const parsed = JSON.parse(sessionStorage.getItem(SAMPLE_REPLY_KEY) || "{}");
+        return parsed && typeof parsed === "object" ? parsed as Record<string, Reply[]> : {};
+    } catch {
+        return {};
+    }
+}
+
+function saveSampleReply(threadId: string, reply: Reply) {
+    const all = readSampleReplies();
+    all[threadId] = [...(all[threadId] || []), reply];
+    try {
+        sessionStorage.setItem(SAMPLE_REPLY_KEY, JSON.stringify(all));
+    } catch {
+        /* Storage full or blocked: the reply still shows until the page reloads. */
+    }
+}
 
 const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) as T | null;
 const threadPanel = byId("hubPanelThreads");
@@ -225,7 +255,12 @@ async function loadCommunity() {
         const threadId = metaText(reply, "thread_id");
         if (!threadId) return;
         const list = repliesByThread.get(threadId) || [];
-        list.push({ id: reply.id, author: metaText(reply, "author_name", "Alumni member"), text: reply.body });
+        list.push({
+            id: reply.id,
+            author: metaText(reply, "author_name", "Alumni member"),
+            text: reply.body,
+            createdAt: reply.created_at
+        });
         repliesByThread.set(threadId, list);
     });
 
@@ -269,8 +304,14 @@ async function loadCommunity() {
 
 /* ---------- Samples (labeled, browser-only) ---------- */
 
+const sampleThreadCache = new Map<ThreadKind, Thread[]>();
+
 function sampleThreadsFor(kind: ThreadKind): Thread[] {
-    return SAMPLE_THREADS
+    // Cached so replies added in this session stay attached to the same objects.
+    const cached = sampleThreadCache.get(kind);
+    if (cached) return cached;
+    const localReplies = readSampleReplies();
+    const built = SAMPLE_THREADS
         .filter(sample => (sample.category === "Peer Q&A" ? "qa" : "discussion") === kind)
         .map(sample => ({
             id: sample.id,
@@ -282,13 +323,24 @@ function sampleThreadsFor(kind: ThreadKind): Thread[] {
             role: sample.role,
             topic: sample.topic,
             solved: Boolean(sample.solved),
-            replies: sample.replies,
+            replies: [
+                ...sample.replies.map(reply => ({ ...reply, createdAt: sample.created_at })),
+                ...(localReplies[sample.id] || [])
+            ],
             likes: sample.likes,
             likedByMe: false,
             createdAt: sample.created_at,
             metadata: {},
             isSample: true
         }));
+    sampleThreadCache.set(kind, built);
+    return built;
+}
+
+function findThread(id: string): Thread | undefined {
+    return threads.find(thread => thread.id === id) ||
+        sampleThreadsFor("qa").find(thread => thread.id === id) ||
+        sampleThreadsFor("discussion").find(thread => thread.id === id);
 }
 
 function threadsFor(kind: ThreadKind): Thread[] {
@@ -321,21 +373,58 @@ function sampleTag(isSample: boolean): string {
     return isSample ? '<span class="sample-tag">Sample</span>' : "";
 }
 
-function repliesMarkup(thread: Thread, emptyText: string): string {
-    if (!thread.replies.length) return `<p class="hub-no-replies">${escapeHtml(emptyText)}</p>`;
-    return thread.replies.map(reply => `
-        <div class="reply-item"><strong>${escapeHtml(reply.author)}:</strong> ${escapeHtml(reply.text)}</div>
-    `).join("");
+function countLabel(count: number, singular: string, plural: string): string {
+    return `${count} ${count === 1 ? singular : plural}`;
+}
+
+function replyTime(value: string): string {
+    return formatDate(value, { dateStyle: "medium", timeStyle: "short" });
+}
+
+function repliesMarkup(thread: Thread, emptyText: string, label: string): string {
+    if (!thread.replies.length) {
+        return emptyText ? `<p class="hub-no-replies">${escapeHtml(emptyText)}</p>` : "";
+    }
+    return `
+        <ol class="hub-reply-list" aria-label="${escapeHtml(label)}">
+            ${thread.replies.map(reply => `
+                <li class="hub-reply${reply.local ? " is-local" : ""}">
+                    <span class="hub-reply-avatar" aria-hidden="true">${escapeHtml(initials(reply.author))}</span>
+                    <div class="hub-reply-content">
+                        <div class="hub-reply-meta">
+                            <strong>${escapeHtml(reply.author)}</strong>
+                            <time datetime="${escapeHtml(reply.createdAt)}">${escapeHtml(replyTime(reply.createdAt))}</time>
+                            ${reply.local ? '<span class="hub-reply-local">Only visible to you</span>' : ""}
+                        </div>
+                        <p>${escapeHtml(reply.text)}</p>
+                    </div>
+                </li>
+            `).join("")}
+        </ol>
+    `;
 }
 
 function replyForm(thread: Thread, placeholder: string, submitLabel: string): string {
-    if (thread.isSample) return '<p class="sample-thread-note">Sample post for demo purposes. Replies are turned off.</p>';
+    const id = escapeHtml(thread.id);
+    const inputId = `reply-input-${id}`;
     return `
-        <form class="reply-form hub-reply-form" data-reply-form="${escapeHtml(thread.id)}" hidden>
-            <input type="text" class="reply-input" maxlength="600" placeholder="${escapeHtml(placeholder)}" aria-label="${escapeHtml(placeholder)}" required>
-            <button type="submit" class="primary-action">${escapeHtml(submitLabel)}</button>
+        <form class="reply-form hub-reply-form" data-reply-form="${id}" ${openReplies.has(thread.id) ? "" : "hidden"}>
+            <label class="sr-only" for="${inputId}">${escapeHtml(placeholder)}</label>
+            <textarea id="${inputId}" class="reply-input" rows="2" maxlength="600" placeholder="${escapeHtml(placeholder)}" required></textarea>
+            <div class="hub-reply-form-row">
+                <span class="hub-reply-hint">${thread.isSample
+                    ? "Sample post: your reply stays in this browser only."
+                    : "Press Ctrl + Enter to post."}</span>
+                <button type="button" class="hub-btn subtle" data-cancel-reply="${id}">Cancel</button>
+                <button type="submit" class="hub-btn primary">${escapeHtml(submitLabel)}</button>
+            </div>
         </form>
     `;
+}
+
+function replyToggle(thread: Thread, label: string, primary: boolean): string {
+    const open = openReplies.has(thread.id);
+    return `<button type="button" class="hub-btn${primary ? " primary" : ""}" data-toggle-reply="${escapeHtml(thread.id)}" aria-expanded="${open}">${escapeHtml(label)}</button>`;
 }
 
 function qaCard(thread: Thread): string {
@@ -353,13 +442,11 @@ function qaCard(thread: Thread): string {
                 <p>${escapeHtml(thread.body)}</p>
                 <div class="hub-meta-row">
                     <span class="topic-tag">${escapeHtml(thread.topic)}</span>
-                    <span class="answer-pill">${answers} ${answers === 1 ? "answer" : "answers"}</span>
+                    <span class="answer-pill" data-count-pill>${countLabel(answers, "answer", "answers")}</span>
                 </div>
-                <div class="replies-box qa-answers">${repliesMarkup(thread, "No answers yet. Be the first to help!")}</div>
+                <div class="replies-box qa-answers">${repliesMarkup(thread, "No answers yet. Be the first to help!", "Answers")}</div>
                 <div class="hub-card-actions">
-                    ${thread.isSample
-                        ? ""
-                        : `<button type="button" class="hub-btn primary" data-toggle-reply="${id}" aria-expanded="false">Answer Question</button>`}
+                    ${replyToggle(thread, "Answer Question", true)}
                     ${isOwner
                         ? `<button type="button" class="hub-btn" data-toggle-solved="${id}">${thread.solved ? "Reopen Question" : "Mark as Solved"}</button>`
                         : ""}
@@ -387,12 +474,13 @@ function discussionCard(thread: Thread): string {
                 </div>
                 <h3>${escapeHtml(thread.title)}</h3>
                 <p>${escapeHtml(thread.body)}</p>
-                ${replies ? `<div class="replies-box conversation">${repliesMarkup(thread, "")}</div>` : ""}
+                <div class="hub-meta-row">
+                    <span class="answer-pill reply-pill" data-count-pill>${countLabel(replies, "reply", "replies")}</span>
+                </div>
+                ${replies ? `<div class="replies-box conversation">${repliesMarkup(thread, "", "Replies")}</div>` : ""}
                 <div class="hub-card-actions conversation-bar">
                     ${likeButton}
-                    ${thread.isSample
-                        ? `<span class="hub-btn static">💬 ${replies} ${replies === 1 ? "reply" : "replies"}</span>`
-                        : `<button type="button" class="hub-btn" data-toggle-reply="${id}" aria-expanded="false">💬 Reply · ${replies}</button>`}
+                    ${replyToggle(thread, "💬 Reply", false)}
                     ${thread.isSample ? "" : `<button type="button" class="hub-btn subtle" data-report="${id}">Report</button>`}
                 </div>
                 ${replyForm(thread, "Write a reply...", "Reply")}
@@ -763,11 +851,15 @@ async function handleCardClick(event: Event) {
 
     const toggle = target.closest<HTMLButtonElement>("[data-toggle-reply]");
     if (toggle) {
-        const form = document.querySelector<HTMLFormElement>(`[data-reply-form="${CSS.escape(toggle.dataset.toggleReply || "")}"]`);
-        if (!form) return;
-        form.hidden = !form.hidden;
-        toggle.setAttribute("aria-expanded", String(!form.hidden));
-        if (!form.hidden) form.querySelector<HTMLInputElement>("input")?.focus();
+        setReplyOpen(toggle.dataset.toggleReply || "", !openReplies.has(toggle.dataset.toggleReply || ""));
+        return;
+    }
+
+    const cancel = target.closest<HTMLButtonElement>("[data-cancel-reply]");
+    if (cancel) {
+        const threadId = cancel.dataset.cancelReply || "";
+        setReplyOpen(threadId, false);
+        threadPanel?.querySelector<HTMLButtonElement>(`[data-toggle-reply="${CSS.escape(threadId)}"]`)?.focus();
         return;
     }
 
@@ -831,31 +923,87 @@ async function handleCardClick(event: Event) {
 threadPanel?.addEventListener("click", handleCardClick);
 safetyPanel?.addEventListener("click", handleCardClick);
 
+function setReplyOpen(threadId: string, open: boolean) {
+    if (!threadId) return;
+    if (open) openReplies.add(threadId);
+    else openReplies.delete(threadId);
+    const form = threadPanel?.querySelector<HTMLFormElement>(`[data-reply-form="${CSS.escape(threadId)}"]`);
+    const toggle = threadPanel?.querySelector<HTMLButtonElement>(`[data-toggle-reply="${CSS.escape(threadId)}"]`);
+    if (form) form.hidden = !open;
+    toggle?.setAttribute("aria-expanded", String(open));
+    if (open) form?.querySelector<HTMLTextAreaElement>("textarea")?.focus();
+}
+
+function focusReplyBox(threadId: string) {
+    const card = threadPanel?.querySelector<HTMLElement>(`[data-thread-id="${CSS.escape(threadId)}"]`);
+    card?.querySelector<HTMLTextAreaElement>(".hub-reply-form textarea")?.focus({ preventScroll: true });
+    card?.querySelector(".hub-reply:last-child")?.classList.add("is-new");
+}
+
+// Ctrl/Cmd + Enter posts the reply; plain Enter keeps adding new lines.
+threadPanel?.addEventListener("keydown", event => {
+    const field = event.target;
+    if (!(field instanceof HTMLTextAreaElement) || event.key !== "Enter" || !(event.ctrlKey || event.metaKey)) return;
+    event.preventDefault();
+    field.form?.requestSubmit();
+});
+
 threadPanel?.addEventListener("submit", async event => {
     const form = event.target;
     if (!(form instanceof HTMLFormElement) || !form.dataset.replyForm) return;
     event.preventDefault();
     const threadId = form.dataset.replyForm;
-    const input = form.querySelector<HTMLInputElement>("input");
-    const text = input?.value.trim() || "";
-    if (!text || !currentUserId || isSampleId(threadId)) return;
+    const field = form.querySelector<HTMLTextAreaElement>("textarea");
+    const text = field?.value.trim() || "";
+    const thread = findThread(threadId);
+    if (!text || !thread) return;
+    const isAnswer = thread.kind === "qa";
+
+    if (thread.isSample || isSampleId(threadId)) {
+        const reply: Reply = {
+            id: `local-${Date.now()}`,
+            author: currentUserName,
+            text,
+            createdAt: new Date().toISOString(),
+            local: true
+        };
+        thread.replies.push(reply);
+        saveSampleReply(threadId, reply);
+        renderAll();
+        focusReplyBox(threadId);
+        flash("Reply added. Sample posts keep replies in this browser only.");
+        return;
+    }
+
+    if (!currentUserId) {
+        flash("Sign in again to reply.");
+        return;
+    }
     const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]');
     if (submit) submit.disabled = true;
-    const { error } = await supabase.from("portal_content").insert({
+    const { data, error } = await supabase.from("portal_content").insert({
         type: "discussion_reply",
         created_by: currentUserId,
-        title: activeTab === "qa" ? "Answer" : "Discussion reply",
+        title: isAnswer ? "Answer" : "Discussion reply",
         body: text,
         status: "published",
         metadata: { thread_id: threadId, author_name: currentUserName }
-    });
+    }).select("id, created_at").single();
     if (submit) submit.disabled = false;
     if (error) {
         flash(error.message);
         return;
     }
-    await loadCommunity();
-    flash(activeTab === "qa" ? "Thank you for answering!" : "Reply posted.");
+    // Show the new reply straight away instead of waiting for a full reload.
+    thread.replies.push({
+        id: data?.id || `new-${Date.now()}`,
+        author: currentUserName,
+        text,
+        createdAt: data?.created_at || new Date().toISOString()
+    });
+    renderAll();
+    focusReplyBox(threadId);
+    flash(isAnswer ? "Thank you for answering!" : "Reply posted.");
 });
 
 /* =========================================================

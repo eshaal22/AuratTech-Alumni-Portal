@@ -625,3 +625,429 @@ body {
         grid-template-columns: 1fr;
     }
 }
+
+/* =========================================================
+   CREATE ACCOUNT — STRICT LIGHT MODE, PREMIUM WHITE CARD
+   Styling only: ids, classes and names used by register.ts are unchanged.
+   ========================================================= */
+
+html {
+    color-scheme: light;
+}
+
+html body,
+html body[data-theme] {
+    background: #FFFDF9;
+    color: #1F1633;
+}
+
+.at-theme-toggle,
+.at-lite-toggle {
+    display: none !important;
+}
+
+html body .form-panel {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 90% 6%, rgba(217, 43, 123, 0.12), transparent 36%),
+        radial-gradient(circle at 8% 94%, rgba(74, 28, 107, 0.10), transparent 40%),
+        radial-gradient(circle at 72% 98%, rgba(233, 184, 76, 0.14), transparent 34%),
+        #FFFDF9;
+}
+
+html body .form-panel .form-container {
+    position: relative;
+    max-width: 700px;
+    padding: 32px 34px 24px;
+    border: 1px solid rgba(233, 184, 76, 0.35);
+    border-radius: 22px;
+    background: #FFFFFF;
+    color: #1F1633;
+    box-shadow:
+        0 1px 2px rgba(31, 22, 51, 0.04),
+        0 8px 20px -6px rgba(74, 28, 107, 0.10),
+        0 28px 56px -20px rgba(217, 43, 123, 0.20);
+}
+
+html body .form-panel .form-container::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 32px;
+    right: 32px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, #E9B84C 22%, #D92B7B 50%, #E9B84C 78%, transparent);
+}
+
+html body .form-container .back-link {
+    margin-bottom: 18px;
+    color: #4A1C6B;
+}
+
+html body .form-container .back-link:hover {
+    color: #B81F66;
+}
+
+.form-container :is(.back-link, a, .terms input):focus-visible {
+    outline: 2px solid #D92B7B;
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+
+.form-container .form-heading {
+    margin-bottom: 22px;
+}
+
+.form-container .form-heading .eyebrow {
+    color: #B81F66;
+}
+
+html body .form-container .form-heading h2 {
+    color: #1F1633;
+    font-size: 32px;
+    letter-spacing: -0.2px;
+}
+
+.form-container .form-heading p {
+    color: #5E5068;
+    font-size: 12.5px;
+    line-height: 1.7;
+}
+
+.form-container .form-grid {
+    row-gap: 14px;
+}
+
+.form-container .form-group {
+    gap: 7px;
+}
+
+html body .form-container .form-group label {
+    color: #1F1633;
+    letter-spacing: 0.2px;
+}
+
+html body .form-container .form-group input,
+html body .form-container .form-group select {
+    height: 44px;
+    padding: 0 14px;
+    border: 1px solid #DCCFDF;
+    border-radius: 10px;
+    background-color: #FFFFFF;
+    color: #1F1633;
+    font-size: 13px;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+html body .form-container .form-group input::placeholder {
+    color: #9A8DA0;
+}
+
+html body .form-container .form-group input:hover,
+html body .form-container .form-group select:hover {
+    border-color: #C4AFC9;
+}
+
+html body .form-container .form-group input:focus,
+html body .form-container .form-group select:focus {
+    border-color: #D92B7B;
+    box-shadow: 0 0 0 3px rgba(217, 43, 123, 0.16);
+}
+
+.form-container .terms span {
+    color: #4F4259;
+}
+
+html body .form-container .submit-btn {
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: linear-gradient(100deg, #D92B7B, #4A1C6B);
+    color: #FFFFFF;
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.25) inset,
+        0 8px 18px -8px rgba(217, 43, 123, 0.65);
+    transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+}
+
+html body .form-container .submit-btn:hover {
+    transform: translateY(-2px);
+    filter: saturate(1.08);
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.25) inset,
+        0 14px 26px -10px rgba(217, 43, 123, 0.7);
+}
+
+html body .form-container .submit-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 10px -6px rgba(217, 43, 123, 0.7);
+}
+
+.form-container .submit-btn:focus-visible {
+    outline: 3px solid rgba(217, 43, 123, 0.35);
+    outline-offset: 2px;
+}
+
+.form-container .submit-btn span {
+    margin-left: 8px;
+    font-size: 16px;
+}
+
+.form-container .message.show {
+    padding: 11px 13px;
+    border: 1px solid transparent;
+    border-left-width: 4px;
+    border-radius: 10px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.form-container .message.error {
+    border-color: #F3C2C2;
+    border-left-color: #C0262D;
+    background: #FEF2F2;
+    color: #8F1D1D;
+}
+
+.form-container .message.success {
+    border-color: #BDE5CB;
+    border-left-color: #1E8A4C;
+    background: #EEF9F2;
+    color: #0E5A2C;
+}
+
+.form-container .login-note,
+.form-container .footer-tagline {
+    color: #5E5068;
+}
+
+.form-container .login-note a {
+    color: #B81F66;
+}
+
+.form-container .footer-copyright {
+    color: #1F1633;
+}
+
+@media (max-width: 600px) {
+    html body .form-panel .form-container {
+        padding: 24px 18px 20px;
+        border-radius: 18px;
+    }
+
+    html body .form-container .form-heading h2 {
+        font-size: 28px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html body .form-container .submit-btn,
+    html body .form-container .submit-btn:hover,
+    html body .form-container .back-link:hover {
+        transform: none;
+        transition: none;
+    }
+}
+
+/* =========================================================
+   CREATE ACCOUNT — SINGLE SCREEN ON DESKTOP (>= 900px, no page scroll)
+   Spacing scales with viewport height; mobile keeps natural scroll.
+   ========================================================= */
+
+@media (min-width: 900px) {
+    html body .page-wrapper {
+        height: 100vh;
+        height: 100dvh;
+        min-height: 100vh;
+        max-height: 100vh;
+        overflow: hidden;
+    }
+
+    /* ---- Left brand panel ---- */
+    .page-wrapper .brand-panel {
+        height: 100%;
+        min-height: 0;
+        padding: clamp(24px, 3.6vh, 36px) 6% clamp(20px, 3vh, 30px);
+    }
+
+    .brand-panel .brand-content {
+        height: 100%;
+        min-height: 0;
+    }
+
+    .brand-panel .aurattech-brand-left {
+        padding: 7px 18px;
+        border-radius: 13px;
+    }
+
+    .brand-panel .aurattech-brand-emblem {
+        width: clamp(30px, 4.4vh, 40px);
+        height: clamp(30px, 4.4vh, 40px);
+    }
+
+    .brand-panel .aurattech-brand-wordmark {
+        font-size: 14px;
+    }
+
+    .brand-panel .brand-text {
+        margin-top: clamp(14px, 3vh, 32px);
+    }
+
+    .brand-panel .brand-text h1 {
+        margin-top: clamp(8px, 1.4vh, 14px);
+        font-size: clamp(28px, min(3.4vw, 5.6vh), 48px);
+        line-height: 1.12;
+    }
+
+    .brand-panel .description {
+        margin-top: clamp(8px, 1.4vh, 14px);
+        font-size: 12.5px;
+        line-height: 1.65;
+    }
+
+    .brand-panel .cultural-art {
+        margin: clamp(10px, 2vh, 20px) auto;
+        padding: 5px 15px;
+        font-size: 16px;
+    }
+
+    .brand-panel .map-area {
+        flex: 1 1 auto;
+        min-height: 90px;
+        padding: 10px;
+    }
+
+    .brand-panel .map-area img {
+        flex: 1 1 0;
+        min-height: 0;
+        max-height: none;
+        height: 100%;
+    }
+
+    .brand-panel .map-caption {
+        margin-top: 7px;
+    }
+
+    .brand-panel .tagline {
+        margin-top: clamp(8px, 1.4vh, 14px);
+    }
+
+    /* ---- Right panel: compact white card ---- */
+    .page-wrapper .form-panel {
+        height: 100%;
+        min-height: 0;
+        padding: clamp(14px, 2.4vh, 26px) 32px;
+    }
+
+    html body .form-panel .form-container {
+        max-height: 100%;
+        overflow-y: auto;
+        scrollbar-width: thin;
+        padding: clamp(16px, 2.6vh, 26px) 30px clamp(14px, 2.2vh, 20px);
+    }
+
+    html body .form-container .back-link {
+        margin-bottom: clamp(6px, 1.2vh, 12px);
+    }
+
+    .form-container .form-heading {
+        margin-bottom: clamp(10px, 1.8vh, 18px);
+    }
+
+    .form-container .form-heading .eyebrow {
+        font-size: 10px;
+    }
+
+    html body .form-container .form-heading h2 {
+        margin-top: 4px;
+        font-size: clamp(23px, 3.6vh, 30px);
+        line-height: 1.18;
+    }
+
+    .form-container .form-heading p {
+        margin-top: 4px;
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .form-container .form-grid {
+        column-gap: 14px;
+        row-gap: clamp(8px, 1.3vh, 12px);
+    }
+
+    .form-container .form-group {
+        gap: 5px;
+    }
+
+    .form-container .form-group label {
+        font-size: 11.5px;
+    }
+
+    html body .form-container .form-group input,
+    html body .form-container .form-group select {
+        height: 38px;
+        padding: 0 12px;
+        font-size: 12.5px;
+    }
+
+    .form-container .terms {
+        margin-top: clamp(10px, 1.6vh, 14px);
+    }
+
+    .form-container .message.show {
+        margin-top: 10px;
+        padding: 9px 12px;
+    }
+
+    html body .form-container .submit-btn {
+        height: 40px;
+        margin-top: clamp(10px, 1.6vh, 16px);
+    }
+
+    .form-container .login-note {
+        margin-top: clamp(10px, 1.6vh, 16px);
+        padding-top: clamp(8px, 1.4vh, 12px);
+    }
+
+    .form-container .portal-footer {
+        margin-top: clamp(6px, 1vh, 10px);
+        padding-top: 6px;
+    }
+
+    .form-container .footer-tagline {
+        display: none;
+    }
+
+    .form-container .footer-copyright {
+        margin-top: 0;
+        font-size: 10.5px;
+    }
+}
+
+/* Short laptop screens: drop purely decorative extras first. */
+@media (min-width: 900px) and (max-height: 720px) {
+    .brand-panel .cultural-art {
+        margin: 8px auto;
+        font-size: 14px;
+    }
+
+    .brand-panel .tagline,
+    .form-container .form-heading p {
+        display: none;
+    }
+}
+
+@media (min-width: 900px) and (max-height: 620px) {
+    .brand-panel .cultural-art,
+    .brand-panel .description,
+    .form-container .form-heading .eyebrow,
+    html body .form-container .back-link,
+    .form-container .portal-footer {
+        display: none;
+    }
+}

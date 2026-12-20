@@ -633,3 +633,511 @@ form > label {
         font-size: 31px;
     }
 }
+
+/* =========================================================
+   LOGIN — STRICT LIGHT MODE, PREMIUM WHITE CARD
+   Styling only: ids, classes and names used by login.ts are unchanged.
+   ========================================================= */
+
+/* Auth pages are always light, even if the portal theme is saved as dark. */
+html {
+    color-scheme: light;
+}
+
+html body,
+html body[data-theme] {
+    background: #FFFDF9;
+    color: #1F1633;
+}
+
+.at-theme-toggle,
+.at-lite-toggle {
+    display: none !important;
+}
+
+/* ---- Backdrop: off-white with soft pink / purple / gold glow ---- */
+
+html body .login-section {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 88% 10%, rgba(217, 43, 123, 0.12), transparent 36%),
+        radial-gradient(circle at 10% 92%, rgba(74, 28, 107, 0.10), transparent 40%),
+        radial-gradient(circle at 70% 96%, rgba(233, 184, 76, 0.14), transparent 34%),
+        #FFFDF9;
+}
+
+html body .login-section::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 50%;
+    left: 50%;
+    width: min(520px, 90%);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(217, 43, 123, 0.10), rgba(74, 28, 107, 0.06) 55%, transparent 72%);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+/* ---- Card ---- */
+
+html body .login-section .login-card {
+    position: relative;
+    max-width: 452px;
+    padding: 34px 34px 26px;
+    border: 1px solid rgba(233, 184, 76, 0.35);
+    border-radius: 22px;
+    background: #FFFFFF;
+    color: #1F1633;
+    box-shadow:
+        0 1px 2px rgba(31, 22, 51, 0.04),
+        0 8px 20px -6px rgba(74, 28, 107, 0.10),
+        0 28px 56px -20px rgba(217, 43, 123, 0.20);
+}
+
+html body .login-section .login-card::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 32px;
+    right: 32px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, #E9B84C 22%, #D92B7B 50%, #E9B84C 78%, transparent);
+}
+
+.login-card .card-top {
+    margin-bottom: 22px;
+}
+
+.login-card .card-icon {
+    border: 1px solid rgba(233, 184, 76, 0.45);
+    background: #FFF4F8;
+    color: #D92B7B;
+}
+
+.login-card .card-top > span {
+    color: #4A1C6B;
+}
+
+.login-card .small-heading {
+    color: #B81F66;
+}
+
+html body .login-card h2 {
+    color: #1F1633;
+    font-size: 34px;
+    letter-spacing: -0.2px;
+}
+
+html body .login-card h2 span {
+    color: #D92B7B;
+}
+
+.login-card .login-description {
+    margin-bottom: 20px;
+    color: #5E5068;
+    font-size: 12.5px;
+    line-height: 1.7;
+}
+
+/* ---- Role tabs ---- */
+
+html body .login-card .login-role-tabs {
+    margin: 0 0 6px;
+    border: 1px solid #EADFEA;
+    background: #FBF7FA;
+    box-shadow: none;
+}
+
+html body .login-card .login-role-tab {
+    min-height: 38px;
+    color: #4A1C6B;
+    font-family: inherit;
+    transition: background-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+
+html body .login-card .login-role-tab.active {
+    background: linear-gradient(135deg, #D92B7B, #4A1C6B);
+    color: #FFFFFF;
+}
+
+/* ---- Labels & inputs ---- */
+
+.login-card form > label {
+    margin: 16px 0 7px;
+    color: #1F1633;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+html body .login-card .input-box {
+    height: 44px;
+    padding: 0 14px;
+    border: 1px solid #DCCFDF;
+    border-radius: 10px;
+    background: #FFFFFF;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+html body .login-card .input-box:hover {
+    border-color: #C4AFC9;
+}
+
+html body .login-card .input-box:focus-within {
+    border-color: #D92B7B;
+    box-shadow: 0 0 0 3px rgba(217, 43, 123, 0.16);
+}
+
+.login-card .input-box > span {
+    color: #8A6E8F;
+}
+
+html body .login-card .input-box input {
+    height: 100%;
+    color: #1F1633;
+    font-size: 13px;
+}
+
+html body .login-card .input-box input::placeholder {
+    color: #9A8DA0;
+}
+
+.login-card .input-box button {
+    padding: 6px 4px;
+    border-radius: 6px;
+    color: #B81F66;
+}
+
+.login-card :is(.input-box button, .form-options a, .register-area a, .login-role-tab, .remember input):focus-visible {
+    outline: 2px solid #D92B7B;
+    outline-offset: 2px;
+}
+
+.login-card .form-options {
+    margin: 14px 0 18px;
+}
+
+.login-card .remember {
+    color: #4F4259;
+    cursor: pointer;
+}
+
+.login-card .form-options a,
+.login-card .register-area a {
+    color: #B81F66;
+}
+
+/* ---- Primary button ---- */
+
+html body .login-card .login-button {
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: linear-gradient(100deg, #D92B7B, #4A1C6B);
+    color: #FFFFFF;
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.25) inset,
+        0 8px 18px -8px rgba(217, 43, 123, 0.65);
+    transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+}
+
+html body .login-card .login-button:hover {
+    transform: translateY(-2px);
+    filter: saturate(1.08);
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.25) inset,
+        0 14px 26px -10px rgba(217, 43, 123, 0.7);
+}
+
+html body .login-card .login-button:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 10px -6px rgba(217, 43, 123, 0.7);
+}
+
+.login-card .login-button:focus-visible {
+    outline: 3px solid rgba(217, 43, 123, 0.35);
+    outline-offset: 2px;
+}
+
+.login-card .login-button span {
+    margin-left: 8px;
+    font-size: 16px;
+}
+
+/* ---- Messages ---- */
+
+.login-card .message.show {
+    padding: 11px 13px;
+    border: 1px solid transparent;
+    border-left-width: 4px;
+    border-radius: 10px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.login-card .message.error {
+    border-color: #F3C2C2;
+    border-left-color: #C0262D;
+    background: #FEF2F2;
+    color: #8F1D1D;
+}
+
+.login-card .message.success {
+    border-color: #BDE5CB;
+    border-left-color: #1E8A4C;
+    background: #EEF9F2;
+    color: #0E5A2C;
+}
+
+.login-card .admin-demo-hint {
+    color: #5E5068;
+}
+
+/* ---- Footer area ---- */
+
+.login-card .register-area {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top-color: rgba(233, 184, 76, 0.35);
+}
+
+.login-card .register-area p,
+.login-card .footer-tagline {
+    color: #5E5068;
+}
+
+.login-card .footer-copyright {
+    color: #1F1633;
+}
+
+.login-card .cultural-note {
+    margin-top: 24px;
+    color: #7A6C82;
+}
+
+@media (max-width: 500px) {
+    html body .login-section .login-card {
+        padding: 26px 20px 22px;
+        border-radius: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html body .login-card .login-button,
+    html body .login-card .login-button:hover {
+        transform: none;
+        transition: none;
+    }
+}
+
+/* =========================================================
+   LOGIN — SINGLE SCREEN ON DESKTOP (>= 900px, no page scroll)
+   Spacing scales with viewport height; mobile keeps natural scroll.
+   ========================================================= */
+
+@media (min-width: 900px) {
+    html body .page-wrapper {
+        height: 100vh;
+        height: 100dvh;
+        min-height: 100vh;
+        max-height: 100vh;
+        overflow: hidden;
+    }
+
+    /* ---- Left brand panel: flex column, map absorbs spare height ---- */
+    .page-wrapper .welcome-section {
+        height: 100%;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        padding: clamp(24px, 3.6vh, 36px) 6% clamp(20px, 3vh, 30px);
+    }
+
+    .welcome-section .aurattech-brand-left {
+        padding: 7px 18px;
+        border-radius: 13px;
+    }
+
+    .welcome-section .aurattech-brand-emblem {
+        width: clamp(30px, 4.4vh, 40px);
+        height: clamp(30px, 4.4vh, 40px);
+    }
+
+    .welcome-section .aurattech-brand-wordmark {
+        font-size: 14px;
+    }
+
+    .welcome-section .welcome-content {
+        margin-top: clamp(14px, 3vh, 32px);
+    }
+
+    .welcome-section .welcome-content h1 {
+        margin-top: clamp(8px, 1.4vh, 14px);
+        font-size: clamp(28px, min(3.4vw, 5.6vh), 48px);
+        line-height: 1.12;
+    }
+
+    .welcome-section .description {
+        margin-top: clamp(8px, 1.4vh, 14px);
+        font-size: 12.5px;
+        line-height: 1.65;
+    }
+
+    .welcome-section .tags {
+        margin-top: clamp(8px, 1.6vh, 16px);
+        gap: 7px;
+    }
+
+    .welcome-section .tags span {
+        padding: 6px 10px;
+    }
+
+    .welcome-section .culture-strip {
+        margin: clamp(10px, 2vh, 20px) 0;
+        padding: 5px 15px;
+        font-size: 16px;
+    }
+
+    .welcome-section .map-section {
+        flex: 1 1 auto;
+        min-height: 0;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .welcome-section .map-heading {
+        margin-bottom: 8px;
+    }
+
+    .welcome-section .map-frame {
+        flex: 1 1 auto;
+        min-height: 80px;
+        height: auto;
+        padding: 10px;
+    }
+
+    .welcome-section .map-caption {
+        margin-top: 7px;
+    }
+
+    .welcome-section .regional-line {
+        margin-top: clamp(6px, 1.2vh, 12px);
+    }
+
+    .welcome-section .welcome-footer {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        margin-top: clamp(6px, 1.2vh, 12px);
+    }
+
+    /* ---- Right panel: compact white card, vertically centred ---- */
+    .page-wrapper .login-section {
+        height: 100%;
+        min-height: 0;
+        padding: clamp(14px, 2.6vh, 28px) 32px;
+    }
+
+    html body .login-section .login-card {
+        max-height: 100%;
+        overflow-y: auto;
+        scrollbar-width: thin;
+        padding: clamp(18px, 3vh, 28px) 30px clamp(16px, 2.4vh, 22px);
+    }
+
+    .login-card .card-top {
+        margin-bottom: clamp(8px, 1.8vh, 18px);
+    }
+
+    .login-card .card-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 19px;
+    }
+
+    html body .login-card h2 {
+        margin-top: 6px;
+        font-size: clamp(24px, 3.8vh, 31px);
+        line-height: 1.18;
+    }
+
+    .login-card .login-description {
+        margin: 8px 0 clamp(10px, 1.8vh, 16px);
+        line-height: 1.6;
+    }
+
+    html body .login-card .login-role-tab {
+        min-height: 34px;
+        padding: 7px 8px;
+    }
+
+    .login-card form > label {
+        margin: clamp(9px, 1.5vh, 14px) 0 6px;
+    }
+
+    html body .login-card .input-box {
+        height: 40px;
+    }
+
+    .login-card .form-options {
+        margin: 10px 0 clamp(10px, 1.8vh, 16px);
+    }
+
+    html body .login-card .login-button {
+        height: 40px;
+    }
+
+    .login-card .message.show {
+        margin-top: 10px;
+        padding: 9px 12px;
+    }
+
+    .login-card .register-area {
+        margin-top: clamp(12px, 2vh, 18px);
+        padding-top: clamp(10px, 1.6vh, 14px);
+    }
+
+    .login-card .register-area a {
+        margin-top: 4px;
+    }
+
+    /* The left panel already shows this tagline and credit on desktop. */
+    .login-card .cultural-note,
+    .login-card .portal-footer {
+        display: none;
+    }
+}
+
+/* Short laptop screens: drop purely decorative extras first. */
+@media (min-width: 900px) and (max-height: 720px) {
+    .welcome-section .tags,
+    .welcome-section .map-heading,
+    .welcome-section .regional-line {
+        display: none;
+    }
+
+    .welcome-section .culture-strip {
+        margin: 8px 0;
+        font-size: 14px;
+    }
+
+    .login-card .card-top {
+        display: none;
+    }
+}
+
+@media (min-width: 900px) and (max-height: 620px) {
+    .welcome-section .culture-strip,
+    .welcome-section .description,
+    .login-card .login-description {
+        display: none;
+    }
+}
