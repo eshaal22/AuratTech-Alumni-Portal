@@ -3347,3 +3347,225 @@ html body .welcome-art .art-card small {
         will-change: auto;
     }
 }
+
+/* =========================================================
+   FRAMELESS LOGO LOCKUP — one lockup everywhere
+   Emblem + lowercase "aurat"(pink) "tech"(purple) wordmark, a thin
+   divider and stacked "ALUMNI / NETWORK". No box, card or filter.
+   Dark surfaces (purple panels, sidebar, dark theme): white text.
+   Light surfaces (Paper top bar, light footer, setup/approval): Purple.
+   ========================================================= */
+
+html body :is(.welcome-section, .brand-panel, .sidebar, .mobile-brand, .top-bar, .setup-container, .portal-site-footer, .brand, .logo-area) .aurattech-brand-lockup.aurattech-brand-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    transform: none;
+}
+
+html body :is(.welcome-section, .brand-panel, .sidebar, .mobile-brand, .top-bar, .setup-container, .portal-site-footer) .aurattech-brand-lockup .aurattech-brand-left.aurattech-brand-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    transform: none;
+}
+
+html body .aurattech-brand-lockup .aurattech-brand-emblem.aurattech-brand-emblem {
+    display: block;
+    width: 44px;
+    height: 42px;
+    object-fit: contain;
+    filter: none;
+    transform: none;
+}
+
+html body .aurattech-brand-lockup .aurattech-brand-wordmark.aurattech-brand-wordmark {
+    display: block;
+    margin: 0;
+    background: none;
+    color: inherit;
+    -webkit-text-fill-color: initial;
+    font-family: var(--at-font-heading, 'Space Grotesk', sans-serif);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    text-transform: none;
+    white-space: nowrap;
+}
+
+html body .aurattech-brand-lockup .aurattech-wm-aurat {
+    color: #E83488;
+    -webkit-text-fill-color: #E83488;
+}
+
+html body .aurattech-brand-lockup .aurattech-wm-tech {
+    color: #6C2A8A;
+    -webkit-text-fill-color: #6C2A8A;
+}
+
+html body .aurattech-brand-lockup .aurattech-brand-divider.aurattech-brand-divider {
+    display: block;
+    align-self: stretch;
+    flex: 0 0 1px;
+    width: 1px;
+    min-height: 46px;
+    background: rgba(88, 51, 138, 0.28);
+}
+
+html body .aurattech-brand-lockup .aurattech-brand-network.aurattech-brand-network {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: #58338A;
+    font-family: var(--at-font-body, 'DM Sans', sans-serif);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    line-height: 1.3;
+    text-shadow: none;
+}
+
+html body :is(.welcome-section, .brand-panel, .sidebar, .mobile-brand, .top-bar, .setup-container, .portal-site-footer) .aurattech-brand-lockup .aurattech-brand-network.aurattech-brand-network span:nth-child(n) {
+    color: inherit;
+    letter-spacing: inherit;
+}
+
+/* Dark surfaces: white "ALUMNI NETWORK", translucent white divider,
+   lighter purple "tech". */
+html body :is(.welcome-section, .brand-panel, .sidebar) .aurattech-brand-lockup .aurattech-brand-network.aurattech-brand-network,
+html body[data-theme="dark"] .aurattech-brand-lockup .aurattech-brand-network.aurattech-brand-network {
+    color: #FFFFFF;
+}
+
+html body :is(.welcome-section, .brand-panel, .sidebar) .aurattech-brand-lockup .aurattech-brand-divider.aurattech-brand-divider,
+html body[data-theme="dark"] .aurattech-brand-lockup .aurattech-brand-divider.aurattech-brand-divider {
+    background: rgba(255, 255, 255, 0.35);
+}
+
+html body :is(.welcome-section, .brand-panel, .sidebar) .aurattech-brand-lockup .aurattech-wm-tech,
+html body[data-theme="dark"] .aurattech-brand-lockup .aurattech-wm-tech {
+    color: #9B3BB5;
+    -webkit-text-fill-color: #9B3BB5;
+}
+
+/* Sizes per placement. */
+html body .sidebar .brand-logo {
+    justify-content: flex-start;
+    padding: 4px 0 22px 4px;
+}
+
+html body :is(.welcome-section, .brand-panel) .aurattech-brand-lockup .aurattech-brand-emblem.aurattech-brand-emblem {
+    width: 52px;
+    height: 50px;
+}
+
+html body :is(.welcome-section, .brand-panel) .aurattech-brand-lockup .aurattech-brand-wordmark.aurattech-brand-wordmark {
+    font-size: 17px;
+}
+
+html body :is(.mobile-brand, .portal-site-footer) .aurattech-brand-lockup .aurattech-brand-emblem.aurattech-brand-emblem {
+    width: 34px;
+    height: 32px;
+}
+
+html body :is(.mobile-brand, .portal-site-footer) .aurattech-brand-lockup .aurattech-brand-wordmark.aurattech-brand-wordmark {
+    font-size: 12.5px;
+}
+
+html body :is(.mobile-brand, .portal-site-footer) .aurattech-brand-lockup .aurattech-brand-divider.aurattech-brand-divider {
+    min-height: 36px;
+}
+
+html body :is(.mobile-brand, .portal-site-footer) .aurattech-brand-lockup .aurattech-brand-network.aurattech-brand-network {
+    font-size: 7.5px;
+    gap: 3px;
+}
+
+/* Footer: show the lockup (the old footer hid its logo image). */
+html body .portal-footer-logo.aurattech-brand-lockup .aurattech-brand-emblem {
+    display: block;
+}
+
+html body .sidebar .brand-logo:hover .aurattech-brand-lockup,
+html body .sidebar .brand-logo:focus-visible .aurattech-brand-lockup {
+    box-shadow: none;
+}
+
+html body .sidebar .brand-logo:focus-visible {
+    outline: 2px solid #F1C3EC;
+    outline-offset: 6px;
+    border-radius: 12px;
+}
+
+/* =========================================================
+   AUTH — left panel gradient + right panel badge
+   ========================================================= */
+
+html body .welcome-section,
+html body .brand-panel {
+    background:
+        radial-gradient(circle at 85% 12%, rgba(232, 52, 136, 0.22), transparent 30%),
+        linear-gradient(160deg, #58338A 0%, #58338A 42%, #E83488 100%);
+}
+
+/* Gold eyebrow and "Powerful" glow. */
+html body .welcome-section .eyebrow,
+html body .brand-panel .eyebrow {
+    color: #FFC21A;
+    letter-spacing: 0.16em;
+}
+
+html body .welcome-section h1 span,
+html body .brand-panel h1 span {
+    color: #FFC21A;
+    text-shadow: 0 0 18px rgba(255, 194, 26, 0.45);
+}
+
+/* "YOUR ALUMNI SPACE" as a pill badge with a small pink flower. */
+html body .login-section .login-card .card-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 14px 5px 5px;
+    border: 1px solid rgba(232, 52, 136, 0.18);
+    border-radius: 999px;
+    background: #FBEAF8;
+}
+
+html body .login-section .login-card .card-icon {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    color: #E83488;
+    font-size: 12px;
+}
+
+html body .login-section .login-card .card-top > span {
+    color: #58338A;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+}
+
+html body .login-section .login-card h2 span {
+    color: #E83488;
+}
+
+html body .login-section .input-box svg {
+    display: block;
+}
