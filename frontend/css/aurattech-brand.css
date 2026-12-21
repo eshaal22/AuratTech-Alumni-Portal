@@ -2059,3 +2059,687 @@ body[data-theme="dark"]:has(> .portal-site-footer) .breadcrumb strong {
         transition: none;
     }
 }
+
+/* =========================================================
+   ADMIN — "Draft Title and Body" AI draft button
+   Compact inline pill instead of the full-width default grey bar:
+   plum-to-magenta gradient, white text, warm gold rim and a small
+   sparkle before the label.
+   ========================================================= */
+
+#draftNewsPostButton {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    justify-self: start;
+    gap: 7px;
+    width: auto;
+    min-height: 34px;
+    margin: -2px 0 4px;
+    padding: 0 16px 0 13px;
+    border: 1px solid rgba(233, 184, 76, 0.35);
+    border-radius: 999px;
+    background: linear-gradient(110deg, #4A1C6B 0%, #D92B7B 100%);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 0 0 3px rgba(233, 184, 76, 0.08), 0 8px 18px -10px rgba(74, 28, 107, 0.6);
+    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+/* Small sparkle (decorative: empty alt text after the slash). */
+#draftNewsPostButton::before {
+    content: "\2726" / "";
+    color: #F6DFA6;
+    font-size: 12px;
+    line-height: 1;
+}
+
+#draftNewsPostButton:hover {
+    transform: translateY(-1px);
+    border-color: rgba(233, 184, 76, 0.6);
+    box-shadow: 0 0 0 3px rgba(233, 184, 76, 0.14), 0 12px 22px -10px rgba(217, 43, 123, 0.6);
+}
+
+#draftNewsPostButton:focus-visible {
+    outline: none;
+    border-color: #E9B84C;
+    box-shadow: 0 0 0 3px rgba(233, 184, 76, 0.45), 0 8px 18px -10px rgba(74, 28, 107, 0.6);
+}
+
+#draftNewsPostButton:active {
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #draftNewsPostButton,
+    #draftNewsPostButton:hover {
+        transform: none;
+        transition: none;
+    }
+}
+
+/* =========================================================
+   COMMUNITY TAB ICONS
+   The global ":empty { display: none }" rule also hides empty SVG
+   shapes, which left the tab badges blank; keep them visible and crisp.
+   ========================================================= */
+
+.hub-tab-icon svg {
+    display: block;
+    width: 14px;
+    height: 14px;
+}
+
+.hub-tab-icon svg :empty {
+    display: revert;
+}
+
+.hub-tabs .hub-tab.active .hub-tab-icon {
+    color: #FFFFFF;
+}
+
+/* =========================================================
+   ADMIN FOOTER — slim, minimal bar (no newsletter, socials or sponsors)
+   ========================================================= */
+
+.dashboard-footer.portal-site-footer.portal-admin-footer {
+    display: block;
+    padding: 0;
+}
+
+.portal-admin-footer-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 24px;
+    /* Right side clears the floating "Alumni AI Assistant" button. */
+    padding: 18px max(240px, var(--footer-gutter)) 18px var(--footer-gutter);
+}
+
+.portal-admin-footer-title {
+    margin: 0;
+    color: #4A1C6B;
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+.portal-admin-footer-title span {
+    color: #D92B7B;
+}
+
+.portal-admin-footer .portal-footer-credit {
+    margin: 0;
+    text-align: right;
+}
+
+body[data-theme="dark"] .portal-admin-footer-title {
+    color: #FFFDF9;
+}
+
+body[data-theme="dark"] .portal-admin-footer-title span {
+    color: #F6C9DE;
+}
+
+@media (max-width: 760px) {
+    .portal-admin-footer-bar {
+        flex-direction: column;
+        justify-content: center;
+        padding: 16px var(--footer-gutter) 80px;
+        text-align: center;
+    }
+
+    .portal-admin-footer .portal-footer-credit {
+        text-align: center;
+    }
+}
+
+/* =========================================================
+   SIGN OUT — one design in the Alumni Portal and the Admin Panel
+   ========================================================= */
+
+body:has(> .portal-site-footer) .sidebar .nav-link.sidebar-signout {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 44px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 9px 14px 9px 10px;
+    border: 1px solid rgba(233, 184, 76, 0.35);
+    border-radius: 12px;
+    background: rgba(255, 253, 249, 0.06);
+    box-shadow: none;
+    color: #FFFDF9;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    text-decoration: none;
+    transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+body:has(> .portal-site-footer) .sidebar .nav-link.sidebar-signout .nav-icon {
+    background: rgba(233, 184, 76, 0.14);
+    color: #E9B84C;
+}
+
+body:has(> .portal-site-footer) .sidebar .nav-link.sidebar-signout:hover,
+body:has(> .portal-site-footer) .sidebar .nav-link.sidebar-signout:focus-visible {
+    border-color: #E9B84C;
+    background: rgba(217, 43, 123, 0.22);
+    color: #FFFFFF;
+    transform: translateX(2px);
+}
+
+body:has(> .portal-site-footer) .sidebar .nav-link.sidebar-signout:focus-visible {
+    outline: 2px solid #E9B84C;
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body:has(> .portal-site-footer) .sidebar .nav-link.sidebar-signout,
+    body:has(> .portal-site-footer) .sidebar .nav-link.sidebar-signout:hover {
+        transform: none;
+        transition: none;
+    }
+}
+
+/* =========================================================
+   SIDEBAR BOTTOM CARD — identical in the Alumni Portal and Admin Panel
+   Rounded plum card: white "From Karachi to Hunza,", gold
+   "One Community.", and the shared Sign Out button with a soft
+   plum-tinted square badge and a cream/gold exit arrow.
+   ========================================================= */
+
+body:has(> .portal-site-footer) .sidebar .sidebar-bottom {
+    margin-top: auto;
+    border: 1px solid rgba(233, 184, 76, 0.32);
+    border-radius: 16px;
+    background:
+        linear-gradient(160deg, rgba(255, 253, 249, 0.09) 0%, rgba(255, 253, 249, 0.03) 100%),
+        rgba(59, 18, 82, 0.55);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 14px 30px -18px rgba(0, 0, 0, 0.55);
+}
+
+body:has(> .portal-site-footer) .sidebar .sidebar-bottom p {
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.55;
+}
+
+body:has(> .portal-site-footer) .sidebar .sidebar-bottom p strong {
+    color: #E9B84C;
+    font-weight: 800;
+}
+
+body:has(> .portal-site-footer) .sidebar .sidebar-bottom .sidebar-decoration {
+    color: #E9B84C;
+}
+
+body:has(> .portal-site-footer) .sidebar .sidebar-bottom > span {
+    color: rgba(243, 232, 250, 0.72);
+}
+
+/* Inside the card the Sign Out button keeps its own rounded box. */
+body:has(> .portal-site-footer) .sidebar .sidebar-bottom .nav-link.sidebar-signout {
+    margin-top: 14px;
+    border-top: 1px solid rgba(233, 184, 76, 0.35);
+    border-radius: 12px;
+}
+
+body:has(> .portal-site-footer) .sidebar .nav-link.sidebar-signout .nav-icon {
+    width: 26px;
+    height: 26px;
+    border: 1px solid rgba(233, 184, 76, 0.28);
+    border-radius: 8px;
+    background: rgba(59, 18, 82, 0.75);
+    color: #F6DFA6;
+    font-size: 13px;
+}
+
+body:has(> .portal-site-footer) .sidebar .nav-link.sidebar-signout:hover,
+body:has(> .portal-site-footer) .sidebar .nav-link.sidebar-signout:focus-visible {
+    border-radius: 12px;
+    box-shadow: 0 0 0 3px rgba(233, 184, 76, 0.14), 0 10px 22px -12px rgba(217, 43, 123, 0.75);
+}
+
+body:has(> .portal-site-footer) .sidebar .nav-link.sidebar-signout:hover .nav-icon {
+    border-color: rgba(233, 184, 76, 0.6);
+    color: #E9B84C;
+}
+
+/* =========================================================
+   SUBTLE PAKISTANI TOUCH — jaali margins & gold card lines
+   An 8-point-star jaali lattice at ~5% along the content's outer
+   margins (fading inward, behind the cards), and a thin gold
+   hairline across the top of every card.
+   ========================================================= */
+
+body:has(> .portal-site-footer) {
+    --portal-jaali: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke-width='1.2'%3E%3Cg stroke='%234A1C6B' stroke-opacity='0.06'%3E%3Crect x='16' y='16' width='40' height='40'/%3E%3Crect x='16' y='16' width='40' height='40' transform='rotate(45 36 36)'/%3E%3Cpath d='M0 0L16 16M72 0L56 16M0 72L16 56M72 72L56 56M36 0V8M36 64V72M0 36H8M64 36H72'/%3E%3C/g%3E%3Ccircle cx='36' cy='36' r='7' stroke='%23E9B84C' stroke-opacity='0.1'/%3E%3C/g%3E%3C/svg%3E");
+    --portal-card-line: linear-gradient(90deg, rgba(233, 184, 76, 0) 0%, rgba(233, 184, 76, 0.85) 25%, rgba(217, 43, 123, 0.55) 50%, rgba(233, 184, 76, 0.85) 75%, rgba(233, 184, 76, 0) 100%);
+}
+
+body[data-theme="dark"]:has(> .portal-site-footer) {
+    --portal-card-line: linear-gradient(90deg, rgba(233, 184, 76, 0) 0%, rgba(233, 184, 76, 0.55) 30%, rgba(233, 184, 76, 0.55) 70%, rgba(233, 184, 76, 0) 100%);
+}
+
+body:has(> .portal-site-footer) .main-content {
+    position: relative;
+    isolation: isolate;
+}
+
+body:has(> .portal-site-footer) .main-content::before,
+body:has(> .portal-site-footer) .main-content::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: -1;
+    width: 150px;
+    background: var(--portal-jaali) 0 0 / 72px 72px repeat;
+    pointer-events: none;
+}
+
+body:has(> .portal-site-footer) .main-content::before {
+    left: 0;
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0%, transparent 100%);
+}
+
+body:has(> .portal-site-footer) .main-content::after {
+    right: 0;
+    background-position: 100% 0;
+    -webkit-mask-image: linear-gradient(270deg, #000 0%, transparent 100%);
+    mask-image: linear-gradient(270deg, #000 0%, transparent 100%);
+}
+
+body[data-theme="dark"]:has(> .portal-site-footer) .main-content::before,
+body[data-theme="dark"]:has(> .portal-site-footer) .main-content::after {
+    opacity: 0.7;
+    filter: invert(1) hue-rotate(180deg);
+}
+
+/* Thin gold hairline across the top of each card. */
+body:has(> .portal-site-footer) :is(.feature-panel, .filter-card, .hub-intro, .opp-card, .opp-toolbar, .project-empty, .alumni-card, .project-card, .hub-card, .thread-card, .discussion-card, .qa-card, .safety-card, .safety-review-card) {
+    background-image: var(--portal-card-line);
+    background-repeat: no-repeat;
+    background-position: top center;
+    background-size: 100% 1.5px;
+}
+
+@media (max-width: 760px) {
+    body:has(> .portal-site-footer) .main-content::before,
+    body:has(> .portal-site-footer) .main-content::after {
+        width: 48px;
+    }
+}
+
+/* =========================================================
+   ADMIN — APPLICATIONS QUEUE ("Applications & Export" panel)
+   Visual only: the table, filters and Approve / Reject handlers are
+   untouched. Theme values live in the --aq-* variables.
+   ========================================================= */
+
+body .feature-panel[data-admin-panel="accounts"] {
+    --aq-surface: #FFFFFF;
+    --aq-tint: #FFFBF5;
+    --aq-head: #FBF4EE;
+    --aq-hover: #FFF7F1;
+    --aq-line: #EFE3DC;
+    --aq-field-line: #EADBD3;
+    --aq-ink: #3B1252;
+    --aq-text: #3D2947;
+    --aq-muted: #7D6E85;
+    --aq-focus-border: #4A1C6B;
+    --aq-outline: rgba(74, 28, 107, 0.22);
+    --aq-pending-bg: #FDF1D6;
+    --aq-pending-ink: #7A4E00;
+    --aq-pending-line: rgba(233, 184, 76, 0.55);
+    --aq-approved-bg: #E3F5EC;
+    --aq-approved-ink: #1E6B45;
+    --aq-approved-line: rgba(30, 107, 69, 0.25);
+    --aq-rejected-bg: #FCE6EA;
+    --aq-rejected-ink: #A11B3B;
+    --aq-rejected-line: rgba(161, 27, 59, 0.22);
+    padding: 28px 30px 30px;
+    border: 1px solid var(--aq-line);
+    background-color: var(--aq-surface);
+    /* Plum → magenta → gold accent bar along the top edge. */
+    background-image: linear-gradient(90deg, #4A1C6B 0%, #D92B7B 55%, #E9B84C 100%);
+    background-size: 100% 3px;
+    background-position: top center;
+    background-repeat: no-repeat;
+}
+
+body[data-theme="dark"] .feature-panel[data-admin-panel="accounts"] {
+    --aq-surface: #221130;
+    --aq-tint: #1B0D26;
+    --aq-head: #2A1539;
+    --aq-hover: #2C163C;
+    --aq-line: rgba(233, 184, 76, 0.16);
+    --aq-field-line: rgba(255, 255, 255, 0.14);
+    --aq-ink: #FFFDF9;
+    --aq-text: #EDE2F3;
+    --aq-muted: #C9B8D9;
+    --aq-focus-border: #E9B84C;
+    --aq-outline: rgba(233, 184, 76, 0.4);
+    --aq-pending-bg: rgba(233, 184, 76, 0.16);
+    --aq-pending-ink: #F6CC75;
+    --aq-pending-line: rgba(233, 184, 76, 0.4);
+    --aq-approved-bg: rgba(52, 168, 112, 0.16);
+    --aq-approved-ink: #8FE0B5;
+    --aq-approved-line: rgba(143, 224, 181, 0.3);
+    --aq-rejected-bg: rgba(225, 72, 104, 0.16);
+    --aq-rejected-ink: #F5A3B5;
+    --aq-rejected-line: rgba(245, 163, 181, 0.3);
+}
+
+/* ---- Header + Export ---- */
+body .feature-panel[data-admin-panel="accounts"] .panel-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+}
+
+body .feature-panel[data-admin-panel="accounts"] .panel-heading h2 {
+    color: var(--aq-ink);
+}
+
+body .feature-panel[data-admin-panel="accounts"] #applicantSummary {
+    margin: 6px 0 0;
+    color: var(--aq-muted);
+}
+
+body .feature-panel[data-admin-panel="accounts"] #exportAlumniCsv {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 0 18px;
+    border: 1px solid rgba(233, 184, 76, 0.55);
+    border-radius: 999px;
+    background: var(--aq-tint);
+    color: var(--aq-ink);
+    font-size: 12px;
+    font-weight: 800;
+    box-shadow: none;
+    transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+body .feature-panel[data-admin-panel="accounts"] #exportAlumniCsv::before {
+    content: "\2913" / "";
+    color: #D92B7B;
+    font-size: 13px;
+    line-height: 1;
+}
+
+body .feature-panel[data-admin-panel="accounts"] #exportAlumniCsv:hover,
+body .feature-panel[data-admin-panel="accounts"] #exportAlumniCsv:focus-visible {
+    border-color: #E9B84C;
+    box-shadow: 0 0 0 3px rgba(233, 184, 76, 0.18);
+    transform: translateY(-1px);
+}
+
+/* ---- Search + status filter bar ---- */
+body .feature-panel[data-admin-panel="accounts"] .admin-table-controls {
+    gap: 10px 14px;
+    margin: 18px 0 18px;
+    padding: 14px 18px;
+    border: 1px solid var(--aq-line);
+    border-radius: 16px;
+    background: var(--aq-tint);
+}
+
+body .feature-panel[data-admin-panel="accounts"] .admin-table-controls label {
+    color: var(--aq-ink);
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+body .feature-panel[data-admin-panel="accounts"] .admin-table-controls input,
+body .feature-panel[data-admin-panel="accounts"] .admin-table-controls select {
+    min-height: 40px;
+    padding: 0 16px;
+    border: 1px solid var(--aq-field-line);
+    border-radius: 999px;
+    background-color: var(--aq-surface);
+    color: var(--aq-text);
+    font-size: 12.5px;
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+body .feature-panel[data-admin-panel="accounts"] .admin-table-controls input:focus,
+body .feature-panel[data-admin-panel="accounts"] .admin-table-controls select:focus {
+    outline: none;
+    border-color: var(--aq-focus-border);
+    box-shadow: 0 0 0 3px rgba(233, 184, 76, 0.3);
+}
+
+/* ---- Applicant rows ---- */
+body .feature-panel[data-admin-panel="accounts"] .admin-table-wrap {
+    border: 1px solid var(--aq-line);
+    border-radius: 16px;
+    background: var(--aq-surface);
+    box-shadow: 0 14px 32px -22px rgba(59, 18, 82, 0.3);
+}
+
+body .feature-panel[data-admin-panel="accounts"] .admin-master-table {
+    background: var(--aq-surface);
+    color: var(--aq-text);
+    font-size: 12.5px;
+}
+
+body .feature-panel[data-admin-panel="accounts"] .admin-master-table th,
+body .feature-panel[data-admin-panel="accounts"] .admin-master-table td {
+    padding: 14px 16px;
+    border-right: 0;
+    border-bottom: 1px solid var(--aq-line);
+    vertical-align: middle;
+}
+
+body .feature-panel[data-admin-panel="accounts"] .admin-master-table th {
+    background: var(--aq-head);
+    color: var(--aq-ink);
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    white-space: normal;
+    text-transform: uppercase;
+}
+
+body .feature-panel[data-admin-panel="accounts"] .admin-master-table td {
+    background: var(--aq-surface);
+    color: var(--aq-text);
+    transition: background-color 160ms ease;
+}
+
+body .feature-panel[data-admin-panel="accounts"] .admin-master-table tbody tr:hover td {
+    background: var(--aq-hover);
+}
+
+body .feature-panel[data-admin-panel="accounts"] .admin-master-table tr:last-child td {
+    border-bottom: 0;
+}
+
+body .feature-panel[data-admin-panel="accounts"] .admin-table-empty {
+    padding: 32px !important;
+    color: var(--aq-muted);
+}
+
+/* ---- Status badges ---- */
+body .feature-panel[data-admin-panel="accounts"] .feature-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 11px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    line-height: 1.4;
+    text-transform: capitalize;
+    white-space: nowrap;
+}
+
+body .feature-panel[data-admin-panel="accounts"] .feature-status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+body .feature-panel[data-admin-panel="accounts"] .feature-status.pending {
+    border-color: var(--aq-pending-line);
+    background: var(--aq-pending-bg);
+    color: var(--aq-pending-ink);
+}
+
+body .feature-panel[data-admin-panel="accounts"] .feature-status.approved {
+    border-color: var(--aq-approved-line);
+    background: var(--aq-approved-bg);
+    color: var(--aq-approved-ink);
+}
+
+body .feature-panel[data-admin-panel="accounts"] .feature-status.rejected {
+    border-color: var(--aq-rejected-line);
+    background: var(--aq-rejected-bg);
+    color: var(--aq-rejected-ink);
+}
+
+/* ---- Row actions: Approve (primary), Reject + Open resume (outlined) ---- */
+body .feature-panel[data-admin-panel="accounts"] .feature-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+body .feature-panel[data-admin-panel="accounts"] .admin-master-table button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 32px;
+    padding: 0 14px;
+    border: 1px solid var(--aq-outline);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--aq-ink);
+    font: inherit;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: none;
+    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease, background-color 180ms ease;
+}
+
+body .feature-panel[data-admin-panel="accounts"] .admin-master-table button:hover,
+body .feature-panel[data-admin-panel="accounts"] .admin-master-table button:focus-visible {
+    border-color: #E9B84C;
+    background: rgba(233, 184, 76, 0.1);
+    transform: translateY(-1px);
+}
+
+body .feature-panel[data-admin-panel="accounts"] .feature-actions button.approve {
+    border: 0;
+    background: linear-gradient(110deg, #D92B7B 0%, #4A1C6B 100%);
+    color: #FFFFFF;
+    box-shadow: 0 8px 18px -10px rgba(217, 43, 123, 0.7);
+}
+
+body .feature-panel[data-admin-panel="accounts"] .feature-actions button.approve:hover,
+body .feature-panel[data-admin-panel="accounts"] .feature-actions button.approve:focus-visible {
+    background: linear-gradient(110deg, #D92B7B 0%, #4A1C6B 100%);
+    box-shadow: 0 0 0 3px rgba(233, 184, 76, 0.22), 0 12px 22px -10px rgba(217, 43, 123, 0.75);
+}
+
+body .feature-panel[data-admin-panel="accounts"] .feature-actions button.reject {
+    border-color: var(--aq-rejected-line);
+    color: var(--aq-rejected-ink);
+}
+
+body .feature-panel[data-admin-panel="accounts"] .feature-actions button.reject:hover,
+body .feature-panel[data-admin-panel="accounts"] .feature-actions button.reject:focus-visible {
+    border-color: var(--aq-rejected-ink);
+    background: var(--aq-rejected-bg);
+}
+
+body .feature-panel[data-admin-panel="accounts"] .admin-master-table button:focus-visible {
+    outline: 2px solid #D92B7B;
+    outline-offset: 2px;
+}
+
+body .feature-panel[data-admin-panel="accounts"] .admin-master-table button:disabled {
+    cursor: wait;
+    opacity: 0.6;
+    transform: none;
+}
+
+/* ---- Confirmation line ("Application approved." etc.) ---- */
+body:has(> .portal-site-footer) #adminMessage:not(:empty) {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px 14px 14px;
+    border: 1px solid rgba(233, 184, 76, 0.45);
+    border-radius: 16px;
+    background-color: #FFFDF9;
+    background-image: linear-gradient(90deg, #4A1C6B 0%, #D92B7B 55%, #E9B84C 100%);
+    background-size: 100% 3px;
+    background-position: top center;
+    background-repeat: no-repeat;
+    box-shadow: 0 14px 30px -20px rgba(59, 18, 82, 0.4);
+    color: #3B1252;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Sparkle badge (decorative). */
+body:has(> .portal-site-footer) #adminMessage:not(:empty)::before {
+    content: "\2726" / "";
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border: 1px solid rgba(233, 184, 76, 0.6);
+    border-radius: 50%;
+    background: linear-gradient(135deg, #D92B7B 0%, #4A1C6B 100%);
+    color: #F6DFA6;
+    font-size: 13px;
+}
+
+body[data-theme="dark"]:has(> .portal-site-footer) #adminMessage:not(:empty) {
+    border-color: rgba(233, 184, 76, 0.35);
+    background-color: #221130;
+    color: #FFFDF9;
+}
+
+@media (max-width: 760px) {
+    body .feature-panel[data-admin-panel="accounts"] {
+        padding: 22px 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body .feature-panel[data-admin-panel="accounts"] #exportAlumniCsv,
+    body .feature-panel[data-admin-panel="accounts"] .admin-master-table button,
+    body .feature-panel[data-admin-panel="accounts"] .admin-master-table td {
+        transform: none;
+        transition: none;
+    }
+}
