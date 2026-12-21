@@ -3234,46 +3234,63 @@ html body .welcome-art .art-card small {
 }
 
 /* =========================================================
-   AUTH LEFT PANEL — Desi tech illustration (sign in + register)
-   Paper frame, Light Neon Pink mat; fills the space the map used.
-   Hidden on mobile and when more contrast is requested.
+   AUTH LEFT PANEL — transparent PNG cutout (sign in + register)
+   No box, frame or background: the cutout sits straight on the
+   purple panel. Capped at 320px and pushed to the bottom of the
+   panel so the heading, region line and footer stay clear.
    ========================================================= */
 
 .auth-hero-art {
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: center;
     width: 100%;
-    max-width: 440px;
-    margin: clamp(10px, 2vh, 20px) auto 0;
+    margin: clamp(12px, 2.4vh, 24px) auto 0;
     padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    perspective: 1000px;
 }
 
 .auth-hero-art img {
     display: block;
-    box-sizing: border-box;
-    width: 100%;
+    width: auto;
     max-width: 100%;
     height: auto;
-    aspect-ratio: 1 / 1;
+    max-height: 320px;
     padding: 0;
     border: 0;
     border-radius: 0;
     background: none;
     box-shadow: none;
     object-fit: contain;
-    /* Frameless: fade the artwork's square edges into the purple panel. */
-    -webkit-mask-image:
-        linear-gradient(to right, transparent 2.5%, #000 14%, #000 86%, transparent 97.5%),
-        linear-gradient(to bottom, transparent 2.5%, #000 14%, #000 90%, transparent 99%);
-    -webkit-mask-composite: source-in;
-    mask-image:
-        linear-gradient(to right, transparent 2.5%, #000 14%, #000 86%, transparent 97.5%),
-        linear-gradient(to bottom, transparent 2.5%, #000 14%, #000 90%, transparent 99%);
-    mask-composite: intersect;
+    object-position: center bottom;
+    /* Soften only the cut-off hem at the bottom of the cutout. */
+    -webkit-mask-image: linear-gradient(to bottom, #000 86%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 86%, transparent 100%);
+    transform-origin: 50% 100%;
+    animation: auth-hero-float 9s ease-in-out infinite;
+    transition: rotate 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), scale 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+    will-change: transform;
 }
 
-/* Caption now sits on the purple panel, not the old light map card. */
+/* Subtle 3D motion on the cutout only: idle float + hover tilt. */
+@keyframes auth-hero-float {
+    0%, 100% {
+        transform: rotateY(-3deg) rotateX(1.5deg) translate3d(0, 0, 0);
+    }
+    50% {
+        transform: rotateY(3deg) rotateX(-1deg) translate3d(0, -8px, 0);
+    }
+}
+
+.auth-hero-art:hover img {
+    rotate: y -6deg;
+    scale: 1.02;
+}
+
+/* Register caption sits on the purple panel. */
 .brand-panel .auth-hero-art + .map-caption {
     color: var(--at-neon-pink, #F1C3EC);
 }
@@ -3282,21 +3299,32 @@ html body .welcome-art .art-card small {
     color: var(--at-honey, #FFC21A);
 }
 
-@media (min-width: 900px) {
-    :is(.welcome-section, .brand-panel) .auth-hero-art {
-        flex: 1 1 auto;
+@media (min-width: 992px) {
+    /* Sign in: cutout anchored to the bottom, above the region line. */
+    .welcome-section .culture-strip {
+        display: none;
+    }
+
+    .welcome-section .auth-hero-art {
+        flex: 0 1 auto;
         min-height: 0;
+        max-height: 320px;
+        margin-top: auto;
+        padding-top: clamp(12px, 2.4vh, 24px);
+    }
+
+    .brand-panel .auth-hero-art {
+        flex: 0 1 auto;
+        min-height: 0;
+        max-height: 320px;
     }
 
     :is(.welcome-section, .brand-panel) .auth-hero-art img {
-        width: auto;
-        height: 100%;
-        max-height: 440px;
-        min-height: 0;
+        max-height: min(320px, 100%);
     }
 }
 
-@media (max-width: 899px) {
+@media (max-width: 991.98px) {
     .auth-hero-art {
         display: none;
     }
@@ -3308,38 +3336,13 @@ html body .welcome-art .art-card small {
     }
 }
 
-/* AUTH ILLUSTRATION — subtle 3D float (idle) and tilt (hover).
-   Transform-only, so it stays on the GPU and never shifts layout. */
-@keyframes auth-hero-float {
-    0%, 100% {
-        transform: perspective(900px) rotateY(-3deg) rotateX(1.5deg) translate3d(0, 0, 0);
-    }
-    50% {
-        transform: perspective(900px) rotateY(3deg) rotateX(-1deg) translate3d(0, -8px, 0);
-    }
-}
-
-.auth-hero-art {
-    transform-style: preserve-3d;
-    animation: auth-hero-float 9s ease-in-out infinite;
-    will-change: transform;
-}
-
-.auth-hero-art img {
-    transform: perspective(900px) rotateY(0deg) rotateX(0deg) scale(1);
-    transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.auth-hero-art:hover img {
-    transform: perspective(900px) rotateY(-7deg) rotateX(4deg) scale(1.02);
-}
-
 @media (prefers-reduced-motion: reduce) {
-    .auth-hero-art,
     .auth-hero-art img,
     .auth-hero-art:hover img {
         animation: none;
         transform: none;
+        rotate: none;
+        scale: none;
         transition: none;
         will-change: auto;
     }
