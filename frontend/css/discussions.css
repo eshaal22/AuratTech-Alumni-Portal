@@ -1,14 +1,14 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
 
 :root {
-    --deep-purple: #321047;
-    --royal-purple: #572080;
-    --pink: #D81B60;
-    --gold: #E9B84C;
-    --cream: #FFF8F0;
+    --deep-purple: #58338A;
+    --royal-purple: #58338A;
+    --pink: #E83488;
+    --gold: #FFC21A;
+    --cream: #F7F7F0;
     --white: #FFFFFF;
-    --text: #382B3D;
-    --muted: #84748A;
+    --text: #292929;
+    --muted: #6B6B73;
     --border: #EADCEB;
 }
 
@@ -19,10 +19,10 @@
 }
 
 body {
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'DM Sans', 'Mozaic Geo', system-ui, -apple-system, 'Segoe UI', sans-serif;
     background:
-        radial-gradient(circle at 92% 12%, rgba(233, 184, 76, 0.14), transparent 34%),
-        radial-gradient(circle at 22% 88%, rgba(216, 27, 96, 0.08), transparent 38%),
+        radial-gradient(circle at 92% 12%, rgba(255, 194, 26, 0.14), transparent 34%),
+        radial-gradient(circle at 22% 88%, rgba(232, 52, 136, 0.08), transparent 38%),
         var(--cream);
     color: var(--text);
     padding-top: 14px;
@@ -41,11 +41,11 @@ a {
     left: 0;
     width: 100%;
     height: 14px;
-    background-color: #1B2E4B;
+    background-color: #0E1030;
     background-image:
-        radial-gradient(circle at 7px 7px, #FFF8F0 1.6px, #C81E52 2px 3.6px, transparent 4px),
-        repeating-linear-gradient(45deg, transparent 0 5px, rgba(233, 184, 76, 0.78) 5px 7px, transparent 7px 14px),
-        repeating-linear-gradient(-45deg, transparent 0 5px, rgba(200, 30, 82, 0.78) 5px 7px, transparent 7px 14px);
+        radial-gradient(circle at 7px 7px, #F7F7F0 1.6px, #C41F6E 2px 3.6px, transparent 4px),
+        repeating-linear-gradient(45deg, transparent 0 5px, rgba(255, 194, 26, 0.78) 5px 7px, transparent 7px 14px),
+        repeating-linear-gradient(-45deg, transparent 0 5px, rgba(196, 31, 110, 0.78) 5px 7px, transparent 7px 14px);
     background-size: 14px 14px, 14px 14px, 14px 14px;
     border-top: 1.5px solid var(--gold);
     border-bottom: 1.5px solid var(--gold);
@@ -72,8 +72,8 @@ a {
     min-width: 255px;
     min-height: calc(100vh - 28px);
     background:
-        radial-gradient(circle at 85% 15%, rgba(216, 27, 96, 0.24), transparent 38%),
-        linear-gradient(180deg, #2B0D3E 0%, #3E1152 65%, #321047 100%);
+        radial-gradient(circle at 85% 15%, rgba(232, 52, 136, 0.24), transparent 38%),
+        linear-gradient(180deg, #2E1B4D 0%, #4A2B76 65%, #58338A 100%);
     color: white;
     padding: 26px 17px 22px;
     display: flex;
@@ -82,7 +82,7 @@ a {
     top: 14px;
     height: calc(100vh - 28px);
     overflow-y: auto;
-    border-right: 2px solid rgba(233, 184, 76, 0.45);
+    border-right: 2px solid rgba(255, 194, 26, 0.45);
 }
 
 .brand-logo {
@@ -121,7 +121,7 @@ a {
 
 .logo-words small {
     font-size: 7.5px;
-    color: #49334F;
+    color: #292929;
     font-weight: 800;
     letter-spacing: 1px;
 }
@@ -135,7 +135,7 @@ a {
     font-size: 9px;
     letter-spacing: 1.5px;
     font-weight: 800;
-    color: #F6CC75;
+    color: #FFD45C;
     margin: 0 0 12px 11px;
 }
 
@@ -165,16 +165,16 @@ a {
 
 .nav-link.active {
     color: white;
-    background: linear-gradient(95deg, var(--pink), #B81450);
-    border: 1px solid rgba(233, 184, 76, 0.55);
-    box-shadow: 0 6px 15px rgba(216, 27, 96, .28);
+    background: linear-gradient(95deg, var(--pink), #C41F6E);
+    border: 1px solid rgba(255, 194, 26, 0.55);
+    box-shadow: 0 6px 15px rgba(232, 52, 136, .28);
 }
 
 .nav-icon {
     font-size: 18px;
     width: 20px;
     text-align: center;
-    color: #F6CC75;
+    color: #FFD45C;
 }
 
 .nav-link.active .nav-icon {
@@ -185,9 +185,9 @@ a {
     margin-left: auto;
     font-size: 9px;
     font-weight: 800;
-    background: rgba(233, 184, 76, 0.22);
-    color: #FFE5B1;
-    border: 1px solid rgba(233, 184, 76, 0.45);
+    background: rgba(255, 194, 26, 0.22);
+    color: #FFE7A3;
+    border: 1px solid rgba(255, 194, 26, 0.45);
     padding: 3px 7px;
     border-radius: 20px;
 }
@@ -200,7 +200,7 @@ a {
     margin-top: auto;
     padding: 18px 14px;
     background: rgba(255, 255, 255, .07);
-    border: 1px solid rgba(233, 184, 76, 0.4);
+    border: 1px solid rgba(255, 194, 26, 0.4);
     border-radius: 12px;
 }
 
@@ -223,7 +223,7 @@ a {
 }
 
 .sidebar-bottom p strong {
-    color: #F6CC75;
+    color: #FFD45C;
 }
 
 .sidebar-bottom > span {
@@ -243,7 +243,7 @@ a {
 
 .topbar {
     height: 74px;
-    background: rgba(255, 253, 249, 0.92);
+    background: rgba(247, 247, 240, 0.92);
     backdrop-filter: blur(8px);
     border-bottom: 1.5px solid var(--border);
     display: flex;
@@ -301,7 +301,7 @@ a {
     border-radius: 50%;
     display: grid;
     place-items: center;
-    background: #FCE8F0;
+    background: #FBEAF8;
     border: 1.5px solid var(--gold);
     color: var(--pink);
     font-size: 13px;
@@ -343,22 +343,22 @@ a {
 .discussions-banner {
     border-radius: 16px;
     background:
-        radial-gradient(circle at 82% 40%, rgba(216, 27, 96, .34), transparent 34%),
-        linear-gradient(115deg, #321047, #572080 65%, #7C1B6A);
+        radial-gradient(circle at 82% 40%, rgba(232, 52, 136, .34), transparent 34%),
+        linear-gradient(115deg, #58338A, #58338A 65%, #9950F6);
     border: 2px solid var(--gold);
     position: relative;
     overflow: hidden;
     color: white;
-    box-shadow: 0 14px 34px rgba(50, 16, 71, 0.16);
+    box-shadow: 0 14px 34px rgba(88, 51, 138, 0.16);
 }
 
 .banner-ajrak-strip {
     height: 9px;
     width: 100%;
-    background-color: #1B2E4B;
+    background-color: #0E1030;
     background-image:
-        radial-gradient(circle at 4.5px 4.5px, #FFF8F0 1.3px, #C81E52 1.7px 3px, transparent 3.4px),
-        repeating-linear-gradient(45deg, transparent 0 4.5px, rgba(233, 184, 76, 0.75) 4.5px 6px, transparent 6px 9px);
+        radial-gradient(circle at 4.5px 4.5px, #F7F7F0 1.3px, #C41F6E 1.7px 3px, transparent 3.4px),
+        repeating-linear-gradient(45deg, transparent 0 4.5px, rgba(255, 194, 26, 0.75) 4.5px 6px, transparent 6px 9px);
     background-size: 9px 9px, 9px 9px;
     border-bottom: 1.5px solid var(--gold);
 }
@@ -382,8 +382,8 @@ a {
     padding: 5px 12px;
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.11);
-    border: 1px solid rgba(233, 184, 76, 0.45);
-    color: #FFE5B1;
+    border: 1px solid rgba(255, 194, 26, 0.45);
+    color: #FFE7A3;
     font-size: 9.5px;
     font-weight: 800;
     letter-spacing: 1.4px;
@@ -394,18 +394,18 @@ a {
     height: 7px;
     border-radius: 50%;
     background: var(--gold);
-    box-shadow: 0 0 0 4px rgba(233, 184, 76, .22);
+    box-shadow: 0 0 0 4px rgba(255, 194, 26, .22);
 }
 
 .banner-content h1 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Space Grotesk', 'Neulis Sans', 'DM Sans', system-ui, sans-serif;
     font-size: clamp(28px, 3vw, 38px);
     margin: 14px 0 9px;
     line-height: 1.2;
 }
 
 .flower-accent {
-    color: #FF8BBE;
+    color: #F1C3EC;
     font-family: sans-serif;
     font-size: 24px;
 }
@@ -441,19 +441,19 @@ a {
 .primary-action {
     background: var(--pink);
     color: white;
-    border: 1px solid rgba(233, 184, 76, 0.6);
-    box-shadow: 0 6px 16px rgba(216, 27, 96, 0.35);
+    border: 1px solid rgba(255, 194, 26, 0.6);
+    box-shadow: 0 6px 16px rgba(232, 52, 136, 0.35);
 }
 
 .primary-action:hover {
-    background: #EF3479;
+    background: #E83488;
     transform: translateY(-2px);
 }
 
 .secondary-action {
     background: rgba(255, 255, 255, 0.08);
-    color: #FFE5B1;
-    border: 1px solid rgba(233, 184, 76, 0.55);
+    color: #FFE7A3;
+    border: 1px solid rgba(255, 194, 26, 0.55);
 }
 
 .secondary-action:hover {
@@ -467,7 +467,7 @@ a {
     padding: 18px 22px;
     border-radius: 14px;
     background: rgba(255, 255, 255, .14);
-    border: 1.5px solid rgba(233, 184, 76, .6);
+    border: 1.5px solid rgba(255, 194, 26, .6);
     backdrop-filter: blur(9px);
     text-align: center;
     flex-shrink: 0;
@@ -478,14 +478,14 @@ a {
     font-size: 8.5px;
     font-weight: 800;
     letter-spacing: 1.3px;
-    color: #FFE5B1;
+    color: #FFE7A3;
 }
 
 .banner-badge-box strong {
     display: block;
-    font-family: 'Playfair Display', serif;
+    font-family: 'Space Grotesk', 'Neulis Sans', 'DM Sans', system-ui, sans-serif;
     font-size: 32px;
-    color: #F6CC75;
+    color: #FFD45C;
     margin: 4px 0;
 }
 
@@ -509,7 +509,7 @@ a {
 .badge-flower.bottom-f {
     bottom: 6px;
     left: 9px;
-    color: #FF8BBE;
+    color: #F1C3EC;
 }
 
 .banner-motif-bar {
@@ -518,9 +518,9 @@ a {
     align-items: center;
     gap: 28px;
     padding: 6px 20px;
-    background: rgba(27, 46, 75, 0.35);
-    border-top: 1px dashed rgba(233, 184, 76, 0.45);
-    color: #F6CC75;
+    background: rgba(14, 16, 48, 0.35);
+    border-top: 1px dashed rgba(255, 194, 26, 0.45);
+    color: #FFD45C;
     font-size: 11px;
     letter-spacing: 4px;
 }
@@ -528,13 +528,13 @@ a {
 /* FILTER BAR */
 
 .filter-card {
-    background: #FFFDF9;
+    background: #F7F7F0;
     border: 1.5px solid var(--border);
     border-top: 3px solid var(--gold);
     border-radius: 13px;
     padding: 18px 22px;
     margin-top: 20px;
-    box-shadow: 0 5px 16px rgba(50, 16, 71, .04);
+    box-shadow: 0 5px 16px rgba(88, 51, 138, .04);
 }
 
 .filter-grid {
@@ -577,7 +577,7 @@ a {
 .filter-field select:focus,
 .filter-field textarea:focus {
     border-color: var(--pink);
-    box-shadow: 0 0 0 3px rgba(216, 27, 96, 0.1);
+    box-shadow: 0 0 0 3px rgba(232, 52, 136, 0.1);
 }
 
 .filter-meta-row {
@@ -597,7 +597,7 @@ a {
 .status-pill {
     padding: 4px 10px;
     border-radius: 999px;
-    background: #FFF6DB;
+    background: #FFF6D6;
     border: 1px solid var(--gold);
     color: #8A630E;
     font-size: 9.5px;
@@ -607,12 +607,12 @@ a {
 /* COMPOSER CARD */
 
 .composer-card {
-    background: #FFFDF9;
+    background: #F7F7F0;
     border: 1.5px solid var(--gold);
     border-radius: 14px;
     padding: 20px 24px;
     margin-top: 20px;
-    box-shadow: 0 8px 24px rgba(50, 16, 71, 0.07);
+    box-shadow: 0 8px 24px rgba(88, 51, 138, 0.07);
 }
 
 .composer-card[hidden] {
@@ -627,7 +627,7 @@ a {
 }
 
 .composer-top h2 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Space Grotesk', 'Neulis Sans', 'DM Sans', system-ui, sans-serif;
     font-size: 20px;
     color: var(--deep-purple);
 }
@@ -683,11 +683,11 @@ a {
 }
 
 .thread-card {
-    background: #FFFDF9;
+    background: #F7F7F0;
     border: 1.5px solid var(--border);
     border-radius: 14px;
     overflow: hidden;
-    box-shadow: 0 5px 18px rgba(50, 16, 71, 0.04);
+    box-shadow: 0 5px 18px rgba(88, 51, 138, 0.04);
 }
 
 .card-ajrak-accent {
@@ -718,7 +718,7 @@ a {
     width: 38px;
     height: 38px;
     border-radius: 50%;
-    background: #FCE8F0;
+    background: #FBEAF8;
     border: 1.5px solid var(--gold);
     color: var(--pink);
     font-weight: 800;
@@ -741,7 +741,7 @@ a {
 .category-tag {
     padding: 4px 10px;
     border-radius: 999px;
-    background: #FCEBF2;
+    background: #FBEAF8;
     color: var(--pink);
     font-size: 9px;
     font-weight: 800;
@@ -750,7 +750,7 @@ a {
 }
 
 .thread-body h3 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Space Grotesk', 'Neulis Sans', 'DM Sans', system-ui, sans-serif;
     font-size: 19px;
     color: var(--deep-purple);
     margin: 12px 0 6px;
@@ -794,7 +794,7 @@ a {
     margin-top: 14px;
     padding: 12px 14px;
     border-radius: 10px;
-    background: #FFF8F0;
+    background: #F7F7F0;
     border: 1px solid var(--border);
     display: flex;
     flex-direction: column;
@@ -832,7 +832,7 @@ a {
 /* EMPTY STATE */
 
 .empty-state {
-    background: #FFFDF9;
+    background: #F7F7F0;
     border: 1.5px dashed var(--gold);
     border-radius: 14px;
     padding: 42px 24px;
@@ -845,7 +845,7 @@ a {
     height: 52px;
     margin: 0 auto 12px;
     border-radius: 50%;
-    background: #FCEBF2;
+    background: #FBEAF8;
     border: 2px solid var(--gold);
     color: var(--pink);
     display: grid;
@@ -854,7 +854,7 @@ a {
 }
 
 .empty-state h2 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Space Grotesk', 'Neulis Sans', 'DM Sans', system-ui, sans-serif;
     color: var(--deep-purple);
     font-size: 22px;
     margin-bottom: 8px;
@@ -877,7 +877,7 @@ a {
     gap: 15px;
     padding: 22px 2px 12px;
     margin-top: 14px;
-    border-top: 1px solid rgba(233, 184, 76, 0.5);
+    border-top: 1px solid rgba(255, 194, 26, 0.5);
     color: #7D6D83;
     font-size: 10.5px;
     font-weight: 600;

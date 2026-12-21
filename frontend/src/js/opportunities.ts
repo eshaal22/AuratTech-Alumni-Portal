@@ -2,6 +2,7 @@ import { supabase } from "../lib/supabaseClient";
 import { routeGuard } from "../lib/routeGuard";
 import { escapeHtml, formatDate, hydratePortalHeader, PortalContent, safeHttpUrl } from "../lib/portalData";
 import { MatchProfile, scoreMatch } from "../utils/aiHelpers";
+import { OpportunityDetail, openOpportunityDetail } from "../components/opportunityDetail";
 
 void routeGuard;
 
@@ -428,6 +429,7 @@ async function loadOpportunities() {
     eventItems.forEach(appendEvent);
     setupOpportunityFilters();
     renderOpportunityMatchBadges();
+    markDetailCards();
 
     const latestEvent = eventItems.find(item => Date.now() - new Date(item.created_at).getTime() < 14 * 24 * 60 * 60 * 1000);
     if (eventAlert && latestEvent) {
@@ -524,6 +526,70 @@ cardsGrid?.addEventListener("click", async event => {
     }
     await loadOpportunities();
 });
+
+// ---- Full opportunity detail on card click (events keep their RSVP card) ----
+const DETAIL_CARD = ".opp-card:not(.event-opportunity-card)";
+
+function opportunityDetailFromCard(card: HTMLElement): OpportunityDetail {
+    const item = card.dataset.opportunityId
+        ? content.find(entry => entry.id === card.dataset.opportunityId && entry.type === "opportunity")
+        : undefined;
+    if (item) {
+        const tags = Array.isArray(item.metadata.tags)
+            ? item.metadata.tags.flatMap(value => String(value).split(/[,;|]/).map(tag => tag.trim()).filter(Boolean))
+            : typeof item.metadata.tags === "string"
+                ? item.metadata.tags.split(/[,;|]/).map(tag => tag.trim()).filter(Boolean)
+                : [];
+        return {
+            title: item.title,
+            type: getMetadataText(item, "category", "Job"),
+            workMode: getMetadataText(item, "work_mode"),
+            organization: getMetadataText(item, "organization"),
+            summary: item.body,
+            tags,
+            link: safeHttpUrl(item.metadata.link)
+        };
+    }
+    // Sample cards written in the page: read the details from the card itself.
+    const text = (selector: string) => card.querySelector(selector)?.textContent?.replace(/\s+/g, " ").trim() || "";
+    const externalLink = card.querySelector<HTMLAnchorElement>('a[target="_blank"]')?.href || "";
+    return {
+        title: text("h3"),
+        type: text(".opp-type-tag").replace(/\s*·\s*VERIFIED$/i, ""),
+        workMode: (card.dataset.workMode || "").split("|").filter(Boolean).join(", "),
+        organization: card.dataset.organization || text(".opp-meta"),
+        summary: text(".opp-summary"),
+        tags: Array.from(card.querySelectorAll(".opp-tags span:not([data-match-badge])"), tag => tag.textContent?.trim() || "").filter(Boolean),
+        link: safeHttpUrl(card.dataset.link || externalLink)
+    };
+}
+
+function markDetailCards() {
+    cardsGrid?.querySelectorAll<HTMLElement>(DETAIL_CARD).forEach(card => {
+        card.tabIndex = 0;
+        card.classList.add("opp-card-clickable");
+        card.setAttribute("aria-haspopup", "dialog");
+        card.setAttribute("aria-label", `${card.querySelector("h3")?.textContent?.trim() || "Opportunity"}: view full details`);
+    });
+}
+
+function openCardDetail(event: Event) {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    // Apply, Save, Report and other controls inside a card keep their own behaviour.
+    if (target.closest("a, button, input, select, textarea, label")) return;
+    const card = target.closest<HTMLElement>(DETAIL_CARD);
+    if (card) openOpportunityDetail(opportunityDetailFromCard(card), card);
+}
+
+cardsGrid?.addEventListener("click", openCardDetail);
+cardsGrid?.addEventListener("keydown", event => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    if (!(event.target instanceof HTMLElement) || !event.target.matches(DETAIL_CARD)) return;
+    event.preventDefault();
+    openCardDetail(event);
+});
+markDetailCards();
 
 if (window.location.hash === "#events") {
     activeCategory = "Events & Workshops";

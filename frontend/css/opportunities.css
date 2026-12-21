@@ -1,5 +1,5 @@
 .banner-inline-link {
-    color: #F6CC75;
+    color: #FFD45C;
     font-weight: 700;
     text-decoration: underline;
     text-underline-offset: 3px;
@@ -14,14 +14,14 @@
 .opp-toolbar {
     margin-top: 20px;
     padding: 14px 18px;
-    background: #FFFDF9;
+    background: #F7F7F0;
     border: 1.5px solid var(--border);
     border-radius: 13px;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-items: center;
     gap: 14px;
-    box-shadow: 0 4px 15px rgba(50, 16, 71, 0.03);
+    box-shadow: 0 4px 15px rgba(88, 51, 138, 0.03);
 }
 
 .opp-filter-tabs {
@@ -41,7 +41,7 @@
     border: 1.5px solid var(--border);
     background: #FFFFFF;
     color: var(--deep-purple);
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'DM Sans', 'Mozaic Geo', system-ui, -apple-system, 'Segoe UI', sans-serif;
     font-size: 11px;
     font-weight: 700;
     cursor: pointer;
@@ -55,10 +55,10 @@
 }
 
 .opp-filter-btn.active {
-    background: linear-gradient(95deg, var(--pink), #B81450);
-    border-color: rgba(233, 184, 76, 0.65);
+    background: linear-gradient(95deg, var(--pink), #C41F6E);
+    border-color: rgba(255, 194, 26, 0.65);
     color: #FFFFFF;
-    box-shadow: 0 5px 14px rgba(216, 27, 96, 0.25);
+    box-shadow: 0 5px 14px rgba(232, 52, 136, 0.25);
 }
 
 .opp-controls-right {
@@ -89,7 +89,7 @@
     border: 1.5px solid var(--border);
     background: #FFFFFF;
     color: var(--text);
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'DM Sans', 'Mozaic Geo', system-ui, -apple-system, 'Segoe UI', sans-serif;
     font-size: 11.5px;
     min-width: 230px;
     transition: border-color 0.2s ease;
@@ -98,11 +98,11 @@
 .opp-clear-filters {
     height: 42px;
     padding: 0 14px;
-    border: 1px solid rgba(74, 28, 107, 0.14);
+    border: 1px solid rgba(88, 51, 138, 0.14);
     border-radius: 999px;
-    background: #FFFDF9;
-    color: #4A1C6B;
-    font-family: 'DM Sans', sans-serif;
+    background: #F7F7F0;
+    color: #58338A;
+    font-family: 'DM Sans', 'Mozaic Geo', system-ui, -apple-system, 'Segoe UI', sans-serif;
     font-size: 11px;
     font-weight: 800;
     white-space: nowrap;
@@ -110,8 +110,8 @@
 }
 
 .opp-clear-filters:hover {
-    border-color: #D92B7B;
-    color: #D92B7B;
+    border-color: #E83488;
+    color: #E83488;
 }
 
 .opp-search-input:focus {
@@ -129,7 +129,7 @@
 }
 
 .opp-card {
-    background: #FFFDF9;
+    background: #F7F7F0;
     border: 1.5px solid var(--border);
     border-top: 3px solid var(--gold);
     border-radius: 14px;
@@ -138,7 +138,7 @@
     flex-direction: column;
     justify-content: space-between;
     gap: 14px;
-    box-shadow: 0 5px 16px rgba(50, 16, 71, 0.04);
+    box-shadow: 0 5px 16px rgba(88, 51, 138, 0.04);
     transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
@@ -148,8 +148,8 @@
 
 .opp-card:hover {
     transform: translateY(-3px);
-    border-color: rgba(233, 184, 76, 0.85);
-    box-shadow: 0 10px 24px rgba(50, 16, 71, 0.08);
+    border-color: rgba(255, 194, 26, 0.85);
+    box-shadow: 0 10px 24px rgba(88, 51, 138, 0.08);
 }
 
 .opp-card-top {
@@ -176,15 +176,15 @@
     letter-spacing: 1px;
     padding: 3px 8px;
     border-radius: 6px;
-    background: #FCEBF2;
+    background: #FBEAF8;
     color: var(--pink);
     margin-bottom: 4px;
 }
 
 .opp-type-tag.freelance-tag {
-    background: #FFF6DB;
+    background: #FFF6D6;
     color: #967019;
-    border: 1px solid rgba(233, 184, 76, 0.65);
+    border: 1px solid rgba(255, 194, 26, 0.65);
 }
 
 .event-live-badge {
@@ -192,8 +192,8 @@
     margin: 0 6px 5px 0;
     padding: 4px 7px;
     border-radius: 999px;
-    background: #FFF1F4;
-    color: #A13C58;
+    background: #FBEAF8;
+    color: #C41F6E;
     font-size: 8px;
     font-weight: 800;
     letter-spacing: .5px;
@@ -269,7 +269,7 @@
     grid-column: 1 / -1;
     text-align: center;
     padding: 38px 20px;
-    background: #FFFDF9;
+    background: #F7F7F0;
     border: 1.5px dashed var(--border);
     border-radius: 13px;
     color: var(--muted);
@@ -290,5 +290,262 @@
     .opp-search-input {
         flex: 1;
         min-width: 180px;
+    }
+}
+/* =========================================================
+   OPPORTUNITY DETAIL — clickable cards + full-detail modal
+   Cream / plum / gold, with dark-mode variables.
+   ========================================================= */
+
+.opp-card.opp-card-clickable {
+    cursor: pointer;
+}
+
+.opp-card.opp-card-clickable:focus-visible {
+    outline: 2px solid #E83488;
+    outline-offset: 3px;
+}
+
+.opp-detail {
+    --od-surface: #F7F7F0;
+    --od-panel: #FFFFFF;
+    --od-line: #E6E4DA;
+    --od-ink: #58338A;
+    --od-text: #292929;
+    --od-muted: #6B6B73;
+    --od-chip-bg: #F8EEF3;
+    --od-chip-ink: #58338A;
+    width: min(620px, calc(100vw - 32px));
+    max-height: calc(100vh - 48px);
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 22px;
+    background: transparent;
+    color: var(--od-text);
+    overflow: visible;
+}
+
+body[data-theme="dark"] .opp-detail {
+    --od-surface: #1E0F2B;
+    --od-panel: #0E1030;
+    --od-line: rgba(255, 194, 26, 0.22);
+    --od-ink: #F7F7F0;
+    --od-text: #EDE2F3;
+    --od-muted: #C9B8D9;
+    --od-chip-bg: rgba(255, 194, 26, 0.12);
+    --od-chip-ink: #FFE7A3;
+}
+
+.opp-detail::backdrop {
+    background: rgba(14, 16, 48, 0.55);
+    backdrop-filter: blur(3px);
+}
+
+.opp-detail-card {
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 30px 30px 26px;
+    border: 1px solid var(--od-line);
+    border-radius: 22px;
+    /* Plum → magenta → gold accent along the top edge. */
+    background:
+        linear-gradient(90deg, #58338A 0%, #E83488 55%, #FFC21A 100%) top center / 100% 4px no-repeat,
+        var(--od-surface);
+    box-shadow: 0 30px 70px -28px rgba(14, 16, 48, 0.6);
+}
+
+.opp-detail-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.opp-detail-type {
+    display: inline-block;
+    padding: 4px 11px;
+    border: 1px solid rgba(255, 194, 26, 0.5);
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(232, 52, 136, 0.1), rgba(88, 51, 138, 0.1));
+    color: #E83488;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+body[data-theme="dark"] .opp-detail-type {
+    color: #F1C3EC;
+}
+
+.opp-detail-title {
+    margin: 12px 0 4px;
+    color: var(--od-ink);
+    font-family: 'Space Grotesk', 'Neulis Sans', 'DM Sans', system-ui, sans-serif;
+    font-size: 24px;
+    line-height: 1.25;
+}
+
+.opp-detail-org {
+    margin: 0;
+    color: var(--od-muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.opp-detail-close {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--od-line);
+    border-radius: 50%;
+    background: var(--od-panel);
+    color: var(--od-ink);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.opp-detail-close:hover,
+.opp-detail-close:focus-visible {
+    border-color: #FFC21A;
+    background: rgba(255, 194, 26, 0.12);
+}
+
+.opp-detail-close:focus-visible,
+.opp-detail-apply:focus-visible {
+    outline: 2px solid #E83488;
+    outline-offset: 2px;
+}
+
+.opp-detail-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 20px 0 0;
+}
+
+.opp-detail-facts > div {
+    padding: 12px 14px;
+    border: 1px solid var(--od-line);
+    border-radius: 14px;
+    background: var(--od-panel);
+}
+
+.opp-detail-facts dt {
+    color: var(--od-muted);
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.opp-detail-facts dd {
+    margin: 4px 0 0;
+    color: var(--od-ink);
+    font-size: 13.5px;
+    font-weight: 700;
+}
+
+.opp-detail-section {
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid var(--od-line);
+}
+
+.opp-detail-section h3 {
+    margin: 0 0 8px;
+    color: var(--od-ink);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+/* Full summary: no clamp, keeps line breaks. */
+.opp-detail-summary {
+    margin: 0;
+    color: var(--od-text);
+    font-size: 14px;
+    line-height: 1.7;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.opp-detail-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.opp-detail-tags li {
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--od-chip-bg);
+    color: var(--od-chip-ink);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.opp-detail-actions {
+    margin-top: 24px;
+}
+
+.opp-detail-apply {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    border-radius: 14px;
+    background: linear-gradient(100deg, #E83488 0%, #58338A 100%);
+    box-shadow: 0 12px 24px -14px rgba(232, 52, 136, 0.8);
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.opp-detail-apply:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 0 3px rgba(255, 194, 26, 0.25), 0 14px 28px -14px rgba(232, 52, 136, 0.85);
+}
+
+.opp-detail-no-link {
+    margin: 0;
+    color: var(--od-muted);
+    font-size: 13px;
+    text-align: center;
+}
+
+.opp-detail [hidden] {
+    display: none !important;
+}
+
+@media (max-width: 560px) {
+    .opp-detail-card {
+        padding: 24px 20px 20px;
+    }
+
+    .opp-detail-facts {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .opp-detail-close,
+    .opp-detail-apply {
+        transition: none;
+    }
+
+    .opp-detail-apply:hover {
+        transform: none;
     }
 }

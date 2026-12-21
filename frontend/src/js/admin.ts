@@ -44,6 +44,35 @@ function renderNews(items: PortalContent[]) {
     }).join("");
 }
 
+function opportunityTags(item: PortalContent): string[] {
+    const tags = item.metadata.tags;
+    if (Array.isArray(tags)) return tags.map(tag => String(tag).trim()).filter(Boolean);
+    return typeof tags === "string" ? tags.split(",").map(tag => tag.trim()).filter(Boolean) : [];
+}
+
+function renderOpportunities() {
+    const list = document.getElementById("opportunityAdminList");
+    if (!list) return;
+    const opportunities = adminItems.filter(item => item.type === "opportunity");
+    if (!opportunities.length) {
+        list.innerHTML = '<div class="feature-item"><p>No opportunities posted yet.</p></div>';
+        return;
+    }
+    list.innerHTML = opportunities.map(item => {
+        const details = [
+            getMetadataText(item, "organization"),
+            getMetadataText(item, "category"),
+            getMetadataText(item, "work_mode")
+        ].filter(Boolean).join(" · ");
+        return `
+            <article class="feature-item">
+                <div><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(details)}</p></div>
+                <div class="feature-actions"><span class="feature-status ${item.status === "published" ? "approved" : ""}">${escapeHtml(item.status)}</span><button type="button" data-opportunity-edit="${escapeHtml(item.id)}">Edit</button></div>
+            </article>
+        `;
+    }).join("");
+}
+
 type CommunityType = "community_post" | "discussion_thread" | "discussion_reply" | "safety_review";
 type CommunityCategory = "discussion" | "qa" | "reply" | "safety" | "community_post";
 
@@ -330,7 +359,7 @@ async function loadAdminContent() {
     const { data, error } = await supabase
         .from("portal_content")
         .select("id, type, created_by, title, body, status, metadata, created_at")
-        .in("type", ["announcement", "project", ...COMMUNITY_TYPES])
+        .in("type", ["announcement", "opportunity", "project", ...COMMUNITY_TYPES])
         .order("created_at", { ascending: false });
     if (error) {
         showMessage(error.message);
@@ -341,6 +370,7 @@ async function loadAdminContent() {
         adminItems.filter(item => item.type === "project" || isCommunityType(item.type)).map(item => item.created_by)
     );
     renderNews(adminItems);
+    renderOpportunities();
     renderProjects();
     renderCommunity();
     renderActivity();
@@ -416,27 +446,112 @@ document.getElementById("opportunityForm")?.addEventListener("submit", async eve
         showMessage("Enter a valid HTTP or HTTPS application link.");
         return;
     }
+    const fields = {
+        category: inputValue("opportunityType"),
+        organization: inputValue("opportunityOrganization"),
+        work_mode: inputValue("opportunityMode"),
+        tags: inputValue("opportunityTags").split(",").map(value => value.trim()).filter(Boolean),
+        link
+    };
+    const submitButton = document.getElementById("opportunitySubmit") as HTMLButtonElement | null;
+    if (submitButton) submitButton.disabled = true;
+
+    if (editingOpportunityId) {
+        // Edit: update the existing row, keeping any other metadata keys it already has.
+        const existing = adminItems.find(item => item.id === editingOpportunityId);
+        const { error } = await supabase
+            .from("portal_content")
+            .update({
+                title: inputValue("opportunityTitle"),
+                body: inputValue("opportunitySummary"),
+                metadata: { ...(existing?.metadata || {}), ...fields, verified: true }
+            })
+            .eq("id", editingOpportunityId);
+        if (submitButton) submitButton.disabled = false;
+        if (error) {
+            showMessage(error.message);
+            return;
+        }
+        stopEditingOpportunity(form);
+        await loadAdminContent();
+        showMessage("Opportunity updated in the Opportunities Hub.");
+        return;
+    }
+
     const { error } = await supabase.from("portal_content").insert({
         type: "opportunity",
         created_by: userData.user.id,
         title: inputValue("opportunityTitle"),
         body: inputValue("opportunitySummary"),
         status: "published",
-        metadata: {
-            category: inputValue("opportunityType"),
-            organization: inputValue("opportunityOrganization"),
-            work_mode: inputValue("opportunityMode"),
-            tags: inputValue("opportunityTags").split(",").map(value => value.trim()).filter(Boolean),
-            link,
-            verified: true
-        }
+        metadata: { ...fields, verified: true }
     });
+    if (submitButton) submitButton.disabled = false;
     if (error) {
         showMessage(error.message);
         return;
     }
     form.reset();
+    await loadAdminContent();
     showMessage("Verified opportunity published to the Opportunities Hub.");
+});
+
+let editingOpportunityId = "";
+
+function setFieldValue(id: string, value: string) {
+    const element = document.getElementById(id);
+    if (element instanceof HTMLSelectElement) {
+        // Keep older values that are not in the Type list selectable.
+        if (value && ![...element.options].some(option => option.value === value)) element.add(new Option(value, value));
+        element.value = value || element.options[0]?.value || "";
+    } else if (element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement) {
+        element.value = value;
+    }
+}
+
+function startEditingOpportunity(item: PortalContent) {
+    const form = document.getElementById("opportunityForm") as HTMLFormElement | null;
+    if (!form) return;
+    editingOpportunityId = item.id;
+    setFieldValue("opportunityTitle", item.title);
+    setFieldValue("opportunityType", getMetadataText(item, "category"));
+    setFieldValue("opportunityMode", getMetadataText(item, "work_mode"));
+    setFieldValue("opportunityOrganization", getMetadataText(item, "organization"));
+    setFieldValue("opportunitySummary", item.body);
+    setFieldValue("opportunityTags", opportunityTags(item).join(", "));
+    setFieldValue("opportunityLink", getMetadataText(item, "link"));
+    form.classList.add("is-editing");
+    const submitButton = document.getElementById("opportunitySubmit");
+    if (submitButton) submitButton.textContent = "Save Changes";
+    const cancelButton = document.getElementById("opportunityCancelEdit");
+    if (cancelButton) cancelButton.hidden = false;
+    showMessage(`Editing “${item.title}”. Save to update it, or cancel.`);
+    form.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById("opportunityTitle")?.focus({ preventScroll: true });
+}
+
+function stopEditingOpportunity(form: HTMLFormElement) {
+    editingOpportunityId = "";
+    form.reset();
+    form.classList.remove("is-editing");
+    const submitButton = document.getElementById("opportunitySubmit");
+    if (submitButton) submitButton.textContent = "Publish Verified Opportunity";
+    const cancelButton = document.getElementById("opportunityCancelEdit");
+    if (cancelButton) cancelButton.hidden = true;
+}
+
+document.getElementById("opportunityAdminList")?.addEventListener("click", event => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const id = target.closest<HTMLButtonElement>("[data-opportunity-edit]")?.dataset.opportunityEdit;
+    const item = id ? adminItems.find(entry => entry.id === id && entry.type === "opportunity") : undefined;
+    if (item) startEditingOpportunity(item);
+});
+
+document.getElementById("opportunityCancelEdit")?.addEventListener("click", () => {
+    const form = document.getElementById("opportunityForm") as HTMLFormElement | null;
+    if (form) stopEditingOpportunity(form);
+    showMessage("");
 });
 
 document.getElementById("eventForm")?.addEventListener("submit", async event => {

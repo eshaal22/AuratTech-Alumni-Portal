@@ -82,8 +82,10 @@
                         <label>Summary<textarea id="opportunitySummary" rows="3" required maxlength="500"></textarea></label>
                         <label>Skills / tags<input id="opportunityTags" placeholder="Comma-separated"></label>
                         <label>Application link<input id="opportunityLink" type="url" placeholder="https://"></label>
-                        <button class="feature-button" type="submit">Publish Verified Opportunity</button>
+                        <div class="admin-opportunity-actions"><button class="feature-button" type="submit" id="opportunitySubmit">Publish Verified Opportunity</button><button class="feature-button secondary" type="button" id="opportunityCancelEdit" hidden>Cancel edit</button></div>
                     </form>
+                    <h3 class="admin-subheading">Posted opportunities</h3>
+                    <div id="opportunityAdminList" class="feature-list"></div>
                 </section>
                 <section class="feature-panel" data-admin-panel="announcements" hidden>
                     <span class="section-kicker">AURATTECH UPDATES</span><h2>Publish / Pin News</h2>

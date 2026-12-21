@@ -1,7 +1,8 @@
 import { supabase } from "../lib/supabaseClient";
 import { routeGuard } from "../lib/routeGuard";
-import { escapeHtml, formatDate, hydratePortalHeader, PortalContent } from "../lib/portalData";
+import { escapeHtml, formatDate, hydratePortalHeader, PortalContent, safeHttpUrl } from "../lib/portalData";
 import { mountAlumniCopilot } from "../components/alumniCopilot";
+import { openAnnouncementDetail } from "../components/announcementDetail";
 
 void routeGuard;
 
@@ -82,13 +83,42 @@ async function loadDashboardContent() {
     }
 
     renderList("dashboardPinnedNews", announcements, "No pinned announcements yet.", item =>
-        `<article class="feature-item"><div><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.body)}</p><span class="feature-meta">${escapeHtml(formatDate(item.created_at, { dateStyle: "medium" }))}</span></div></article>`
+        `<article class="feature-item announcement-card" data-announcement-id="${escapeHtml(item.id)}" tabindex="0" aria-haspopup="dialog" aria-label="${escapeHtml(item.title)}: read full announcement"><div><h3>${escapeHtml(item.title)}</h3><p class="announcement-card-preview">${escapeHtml(item.body)}</p><div class="announcement-card-foot"><span class="feature-meta">${escapeHtml(formatDate(item.created_at, { dateStyle: "medium" }))}</span><span class="announcement-read-more" aria-hidden="true">Read more →</span></div></div></article>`
     );
     renderList("dashboardLatestOpportunities", opportunities, "New verified opportunities will appear here.", item =>
         `<article class="feature-item"><div><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(getMetadataText(item, "category", "Opportunity"))} · ${escapeHtml(getMetadataText(item, "organization"))}</p><span class="feature-meta">${escapeHtml(getMetadataText(item, "work_mode", "Work mode not specified"))}</span><a class="feature-button secondary" href="opportunities.html">View opportunity</a></div></article>`
     );
     renderDashboardEvents();
 }
+
+// ---- Pinned announcement detail on click / Enter / Space ----
+function openAnnouncementFromEvent(event: Event) {
+    const target = event.target;
+    if (!(target instanceof Element) || target.closest("a, button")) return;
+    const card = target.closest<HTMLElement>(".announcement-card");
+    const item = card ? announcements.find(entry => entry.id === card.dataset.announcementId) : undefined;
+    if (!card || !item) return;
+    // Optional link / attachment, only when the record already carries one.
+    const attachment = safeHttpUrl(item.metadata.attachment_url);
+    const link = safeHttpUrl(item.metadata.link) || safeHttpUrl(item.metadata.url) || attachment;
+    openAnnouncementDetail({
+        category: getMetadataText(item, "category", "Announcement"),
+        title: item.title,
+        date: formatDate(item.created_at, { dateStyle: "long" }),
+        body: item.body,
+        link,
+        linkLabel: link && link === attachment ? "Open attachment" : "Open link"
+    }, card);
+}
+
+const pinnedNews = document.getElementById("dashboardPinnedNews");
+pinnedNews?.addEventListener("click", openAnnouncementFromEvent);
+pinnedNews?.addEventListener("keydown", event => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    if (!(event.target instanceof HTMLElement) || !event.target.matches(".announcement-card")) return;
+    event.preventDefault();
+    openAnnouncementFromEvent(event);
+});
 
 async function loadDashboard() {
     void hydratePortalHeader();

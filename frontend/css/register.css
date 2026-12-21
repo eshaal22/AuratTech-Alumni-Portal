@@ -3,15 +3,15 @@
    REGISTER PAGE — EXACT MATCH TO LOGIN.CSS
    ========================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
 
 :root {
-    --pink: #D81B60;
-    --purple: #5B21B6;
-    --deep: #321047;
-    --gold: #E9B84C;
-    --cream: #FFF9F5;
-    --text: #3D2947;
+    --pink: #E83488;
+    --purple: #58338A;
+    --deep: #58338A;
+    --gold: #FFC21A;
+    --cream: #F7F7F0;
+    --text: #292929;
     --muted: #82748A;
 }
 
@@ -22,7 +22,7 @@
 }
 
 body {
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'DM Sans', 'Mozaic Geo', system-ui, -apple-system, 'Segoe UI', sans-serif;
     background: var(--cream);
     color: var(--text);
     overflow-x: hidden;
@@ -50,8 +50,8 @@ body {
     padding: 36px 7%;
     color: white;
     background:
-        radial-gradient(circle at 85% 15%, rgba(216, 27, 96, 0.25), transparent 28%),
-        linear-gradient(145deg, #321047, #572080 65%, #851B70);
+        radial-gradient(circle at 85% 15%, rgba(232, 52, 136, 0.25), transparent 28%),
+        linear-gradient(145deg, #58338A, #58338A 65%, #9950F6);
 }
 
 /* Ajrak Top & Bottom Borders */
@@ -64,7 +64,7 @@ body {
     height: 15px;
     background-color: #F1D69A;
     background-image:
-        repeating-linear-gradient(45deg, transparent 0 8px, #D81B60 8px 11px, transparent 11px 19px),
+        repeating-linear-gradient(45deg, transparent 0 8px, #E83488 8px 11px, transparent 11px 19px),
         repeating-linear-gradient(-45deg, transparent 0 8px, #253F78 8px 11px, transparent 11px 19px);
     z-index: 3;
 }
@@ -128,7 +128,7 @@ body {
 }
 
 .logo-name {
-    color: #FF8BBE;
+    color: #F1C3EC;
     font-size: 19px;
     font-weight: 800;
     line-height: 1.1;
@@ -211,7 +211,7 @@ body {
 
 .brand-text h1 {
     margin-top: 16px;
-    font-family: 'Playfair Display', serif;
+    font-family: 'Space Grotesk', 'Neulis Sans', 'DM Sans', system-ui, sans-serif;
     font-size: clamp(35px, 4vw, 52px);
     line-height: 1.2;
     font-weight: 700;
@@ -219,7 +219,7 @@ body {
 }
 
 .brand-text h1 span {
-    color: #F6CC75;
+    color: #FFD45C;
 }
 
 .description {
@@ -244,12 +244,12 @@ body {
     padding: 9px 15px;
     border-top: 1px solid rgba(255, 255, 255, 0.25);
     border-bottom: 1px solid rgba(255, 255, 255, 0.25);
-    color: #F6CC75;
+    color: #FFD45C;
     font-size: 20px;
 }
 
 .cultural-art span:nth-child(even) {
-    color: #FF8BBE;
+    color: #F1C3EC;
 }
 
 .cultural-art span:nth-child(3n) {
@@ -270,7 +270,7 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background: #FFF9F5;
+    background: #F7F7F0;
     border: 4px solid var(--gold);
     border-radius: 8px;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
@@ -373,7 +373,7 @@ body {
 .form-heading h2 {
     margin-top: 10px;
     color: var(--deep);
-    font-family: 'Playfair Display', serif;
+    font-family: 'Space Grotesk', 'Neulis Sans', 'DM Sans', system-ui, sans-serif;
     font-size: 36px;
     line-height: 1.25;
 }
@@ -444,7 +444,7 @@ body {
 .form-group input:focus,
 .form-group select:focus {
     border-color: var(--pink);
-    box-shadow: 0 0 0 3px rgba(216, 27, 96, 0.08);
+    box-shadow: 0 0 0 3px rgba(232, 52, 136, 0.08);
 }
 
 .form-group select {
@@ -519,13 +519,13 @@ body {
     font-size: 13px;
     font-weight: 800;
     cursor: pointer;
-    box-shadow: 0 7px 17px rgba(91, 33, 182, 0.17);
+    box-shadow: 0 7px 17px rgba(88, 51, 138, 0.17);
     transition: 0.25s;
 }
 
 .submit-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 10px 22px rgba(91, 33, 182, 0.25);
+    box-shadow: 0 10px 22px rgba(88, 51, 138, 0.25);
 }
 
 .submit-btn span {
@@ -567,7 +567,7 @@ body {
 .portal-footer {
     margin-top: 18px;
     padding-top: 12px;
-    border-top: 1px solid rgba(233, 184, 76, 0.55);
+    border-top: 1px solid rgba(255, 194, 26, 0.55);
     text-align: center;
 }
 
@@ -637,8 +637,8 @@ html {
 
 html body,
 html body[data-theme] {
-    background: #FFFDF9;
-    color: #1F1633;
+    background: #F7F7F0;
+    color: #04051F;
 }
 
 .at-theme-toggle,
@@ -651,24 +651,24 @@ html body .form-panel {
     isolation: isolate;
     overflow: hidden;
     background:
-        radial-gradient(circle at 90% 6%, rgba(217, 43, 123, 0.12), transparent 36%),
-        radial-gradient(circle at 8% 94%, rgba(74, 28, 107, 0.10), transparent 40%),
-        radial-gradient(circle at 72% 98%, rgba(233, 184, 76, 0.14), transparent 34%),
-        #FFFDF9;
+        radial-gradient(circle at 90% 6%, rgba(232, 52, 136, 0.12), transparent 36%),
+        radial-gradient(circle at 8% 94%, rgba(88, 51, 138, 0.10), transparent 40%),
+        radial-gradient(circle at 72% 98%, rgba(255, 194, 26, 0.14), transparent 34%),
+        #F7F7F0;
 }
 
 html body .form-panel .form-container {
     position: relative;
     max-width: 700px;
     padding: 32px 34px 24px;
-    border: 1px solid rgba(233, 184, 76, 0.35);
+    border: 1px solid rgba(255, 194, 26, 0.35);
     border-radius: 22px;
     background: #FFFFFF;
-    color: #1F1633;
+    color: #04051F;
     box-shadow:
-        0 1px 2px rgba(31, 22, 51, 0.04),
-        0 8px 20px -6px rgba(74, 28, 107, 0.10),
-        0 28px 56px -20px rgba(217, 43, 123, 0.20);
+        0 1px 2px rgba(4, 5, 31, 0.04),
+        0 8px 20px -6px rgba(88, 51, 138, 0.10),
+        0 28px 56px -20px rgba(232, 52, 136, 0.20);
 }
 
 html body .form-panel .form-container::before {
@@ -679,20 +679,20 @@ html body .form-panel .form-container::before {
     right: 32px;
     height: 2px;
     border-radius: 2px;
-    background: linear-gradient(90deg, transparent, #E9B84C 22%, #D92B7B 50%, #E9B84C 78%, transparent);
+    background: linear-gradient(90deg, transparent, #FFC21A 22%, #E83488 50%, #FFC21A 78%, transparent);
 }
 
 html body .form-container .back-link {
     margin-bottom: 18px;
-    color: #4A1C6B;
+    color: #58338A;
 }
 
 html body .form-container .back-link:hover {
-    color: #B81F66;
+    color: #C41F6E;
 }
 
 .form-container :is(.back-link, a, .terms input):focus-visible {
-    outline: 2px solid #D92B7B;
+    outline: 2px solid #E83488;
     outline-offset: 3px;
     border-radius: 6px;
 }
@@ -702,17 +702,17 @@ html body .form-container .back-link:hover {
 }
 
 .form-container .form-heading .eyebrow {
-    color: #B81F66;
+    color: #C41F6E;
 }
 
 html body .form-container .form-heading h2 {
-    color: #1F1633;
+    color: #04051F;
     font-size: 32px;
     letter-spacing: -0.2px;
 }
 
 .form-container .form-heading p {
-    color: #5E5068;
+    color: #4A4A52;
     font-size: 12.5px;
     line-height: 1.7;
 }
@@ -726,7 +726,7 @@ html body .form-container .form-heading h2 {
 }
 
 html body .form-container .form-group label {
-    color: #1F1633;
+    color: #04051F;
     letter-spacing: 0.2px;
 }
 
@@ -737,7 +737,7 @@ html body .form-container .form-group select {
     border: 1px solid #DCCFDF;
     border-radius: 10px;
     background-color: #FFFFFF;
-    color: #1F1633;
+    color: #04051F;
     font-size: 13px;
     transition: border-color 160ms ease, box-shadow 160ms ease;
 }
@@ -753,8 +753,8 @@ html body .form-container .form-group select:hover {
 
 html body .form-container .form-group input:focus,
 html body .form-container .form-group select:focus {
-    border-color: #D92B7B;
-    box-shadow: 0 0 0 3px rgba(217, 43, 123, 0.16);
+    border-color: #E83488;
+    box-shadow: 0 0 0 3px rgba(232, 52, 136, 0.16);
 }
 
 .form-container .terms span {
@@ -767,11 +767,11 @@ html body .form-container .submit-btn {
     align-items: center;
     justify-content: center;
     border-radius: 10px;
-    background: linear-gradient(100deg, #D92B7B, #4A1C6B);
+    background: linear-gradient(100deg, #E83488, #58338A);
     color: #FFFFFF;
     box-shadow:
         0 1px 0 rgba(255, 255, 255, 0.25) inset,
-        0 8px 18px -8px rgba(217, 43, 123, 0.65);
+        0 8px 18px -8px rgba(232, 52, 136, 0.65);
     transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
 }
 
@@ -780,16 +780,16 @@ html body .form-container .submit-btn:hover {
     filter: saturate(1.08);
     box-shadow:
         0 1px 0 rgba(255, 255, 255, 0.25) inset,
-        0 14px 26px -10px rgba(217, 43, 123, 0.7);
+        0 14px 26px -10px rgba(232, 52, 136, 0.7);
 }
 
 html body .form-container .submit-btn:active {
     transform: translateY(0);
-    box-shadow: 0 4px 10px -6px rgba(217, 43, 123, 0.7);
+    box-shadow: 0 4px 10px -6px rgba(232, 52, 136, 0.7);
 }
 
 .form-container .submit-btn:focus-visible {
-    outline: 3px solid rgba(217, 43, 123, 0.35);
+    outline: 3px solid rgba(232, 52, 136, 0.35);
     outline-offset: 2px;
 }
 
@@ -823,15 +823,15 @@ html body .form-container .submit-btn:active {
 
 .form-container .login-note,
 .form-container .footer-tagline {
-    color: #5E5068;
+    color: #4A4A52;
 }
 
 .form-container .login-note a {
-    color: #B81F66;
+    color: #C41F6E;
 }
 
 .form-container .footer-copyright {
-    color: #1F1633;
+    color: #04051F;
 }
 
 @media (max-width: 600px) {
@@ -1075,21 +1075,21 @@ html body .form-panel .form-container {
         transform 480ms cubic-bezier(0.2, 0.7, 0.2, 1),
         box-shadow 480ms ease;
     box-shadow:
-        0 1px 2px rgba(31, 22, 51, 0.05),
-        0 10px 0 -6px rgba(233, 184, 76, 0.30),
-        0 18px 0 -12px rgba(217, 43, 123, 0.14),
-        0 22px 40px -16px rgba(74, 28, 107, 0.26),
-        0 46px 80px -34px rgba(217, 43, 123, 0.28);
+        0 1px 2px rgba(4, 5, 31, 0.05),
+        0 10px 0 -6px rgba(255, 194, 26, 0.30),
+        0 18px 0 -12px rgba(232, 52, 136, 0.14),
+        0 22px 40px -16px rgba(88, 51, 138, 0.26),
+        0 46px 80px -34px rgba(232, 52, 136, 0.28);
 }
 
 html body .form-panel .form-container:hover {
     transform: rotateX(1.5deg) rotateY(-1.5deg) translateY(-4px);
     box-shadow:
-        0 1px 2px rgba(31, 22, 51, 0.05),
-        0 12px 0 -6px rgba(233, 184, 76, 0.38),
-        0 22px 0 -12px rgba(217, 43, 123, 0.18),
-        0 28px 48px -16px rgba(74, 28, 107, 0.30),
-        0 56px 90px -34px rgba(217, 43, 123, 0.32);
+        0 1px 2px rgba(4, 5, 31, 0.05),
+        0 12px 0 -6px rgba(255, 194, 26, 0.38),
+        0 22px 0 -12px rgba(232, 52, 136, 0.18),
+        0 28px 48px -16px rgba(88, 51, 138, 0.30),
+        0 56px 90px -34px rgba(232, 52, 136, 0.32);
 }
 
 /* ---- AuratTech badge pops forward ---- */
@@ -1102,8 +1102,8 @@ html body .brand-panel .aurattech-brand-left {
     transform: translateZ(20px);
     box-shadow:
         0 1px 0 rgba(255, 255, 255, 0.9) inset,
-        0 5px 0 -1px rgba(233, 184, 76, 0.65),
-        0 14px 26px -8px rgba(18, 6, 28, 0.55);
+        0 5px 0 -1px rgba(255, 194, 26, 0.65),
+        0 14px 26px -8px rgba(4, 5, 31, 0.55);
 }
 
 /* ---- Floating Pakistani jali / arch ornaments ---- */
@@ -1128,12 +1128,12 @@ html body .brand-panel .jali-diamond {
     right: 7%;
     width: clamp(84px, 10vw, 146px);
     aspect-ratio: 1;
-    border: 1.5px solid rgba(233, 184, 76, 0.6);
+    border: 1.5px solid rgba(255, 194, 26, 0.6);
     border-radius: 10px;
     background:
-        radial-gradient(circle, rgba(233, 184, 76, 0.22) 0 14%, transparent 15%),
-        linear-gradient(135deg, rgba(255, 253, 249, 0.10), rgba(255, 253, 249, 0.02));
-    box-shadow: 0 18px 40px -18px rgba(233, 184, 76, 0.55);
+        radial-gradient(circle, rgba(255, 194, 26, 0.22) 0 14%, transparent 15%),
+        linear-gradient(135deg, rgba(247, 247, 240, 0.10), rgba(247, 247, 240, 0.02));
+    box-shadow: 0 18px 40px -18px rgba(255, 194, 26, 0.55);
     transform: translateZ(60px) rotate(45deg);
 }
 
@@ -1146,13 +1146,13 @@ html body .brand-panel .jali-diamond::after {
 
 html body .brand-panel .jali-diamond::before {
     inset: 14%;
-    border: 1px solid rgba(255, 141, 192, 0.55);
+    border: 1px solid rgba(241, 195, 236, 0.55);
 }
 
 html body .brand-panel .jali-diamond::after {
     inset: 30%;
-    border: 1px solid rgba(233, 184, 76, 0.55);
-    background: rgba(233, 184, 76, 0.12);
+    border: 1px solid rgba(255, 194, 26, 0.55);
+    background: rgba(255, 194, 26, 0.12);
 }
 
 /* Mughal arch window — middle layer */
@@ -1163,10 +1163,10 @@ html body .brand-panel .jali-arch {
     right: 3.5%;
     width: clamp(52px, 5.6vw, 80px);
     aspect-ratio: 3 / 4.4;
-    border: 1.5px solid rgba(255, 253, 249, 0.45);
+    border: 1.5px solid rgba(247, 247, 240, 0.45);
     border-radius: 999px 999px 6px 6px;
-    background: linear-gradient(180deg, rgba(255, 253, 249, 0.14), rgba(217, 43, 123, 0.12));
-    box-shadow: 0 16px 30px -16px rgba(217, 43, 123, 0.6);
+    background: linear-gradient(180deg, rgba(247, 247, 240, 0.14), rgba(232, 52, 136, 0.12));
+    box-shadow: 0 16px 30px -16px rgba(232, 52, 136, 0.6);
     transform: translateZ(25px) rotateY(-18deg);
 }
 
@@ -1174,11 +1174,11 @@ html body .brand-panel .jali-arch::before {
     content: "";
     position: absolute;
     inset: 16% 18% 10%;
-    border: 1px solid rgba(233, 184, 76, 0.6);
+    border: 1px solid rgba(255, 194, 26, 0.6);
     border-radius: 999px 999px 3px 3px;
     background:
-        repeating-linear-gradient(45deg, rgba(233, 184, 76, 0.28) 0 1px, transparent 1px 7px),
-        repeating-linear-gradient(-45deg, rgba(233, 184, 76, 0.28) 0 1px, transparent 1px 7px);
+        repeating-linear-gradient(45deg, rgba(255, 194, 26, 0.28) 0 1px, transparent 1px 7px),
+        repeating-linear-gradient(-45deg, rgba(255, 194, 26, 0.28) 0 1px, transparent 1px 7px);
 }
 
 /* Fine lattice diamond — farthest layer */
@@ -1189,11 +1189,11 @@ html body .brand-panel .jali-lattice {
     left: 3%;
     width: clamp(56px, 6.4vw, 92px);
     aspect-ratio: 1;
-    border: 1px solid rgba(233, 184, 76, 0.45);
+    border: 1px solid rgba(255, 194, 26, 0.45);
     border-radius: 6px;
     background:
-        repeating-linear-gradient(45deg, rgba(233, 184, 76, 0.42) 0 1.5px, transparent 1.5px 11px),
-        repeating-linear-gradient(-45deg, rgba(255, 141, 192, 0.36) 0 1.5px, transparent 1.5px 11px);
+        repeating-linear-gradient(45deg, rgba(255, 194, 26, 0.42) 0 1.5px, transparent 1.5px 11px),
+        repeating-linear-gradient(-45deg, rgba(241, 195, 236, 0.36) 0 1.5px, transparent 1.5px 11px);
     opacity: 0.8;
     transform: translateZ(-40px) rotate(45deg);
 }
@@ -1213,9 +1213,9 @@ html body .form-container .submit-btn {
     transform: translateY(0);
     box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.3),
-        inset 0 -2px 0 rgba(31, 22, 51, 0.18),
-        0 4px 0 #3A1556,
-        0 10px 18px -8px rgba(217, 43, 123, 0.6);
+        inset 0 -2px 0 rgba(4, 5, 31, 0.18),
+        0 4px 0 #4A2B76,
+        0 10px 18px -8px rgba(232, 52, 136, 0.6);
     transition: transform 140ms ease, box-shadow 140ms ease, filter 140ms ease;
 }
 
@@ -1224,34 +1224,34 @@ html body .form-container .submit-btn:hover {
     filter: saturate(1.08) brightness(1.03);
     box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.3),
-        inset 0 -2px 0 rgba(31, 22, 51, 0.18),
-        0 6px 0 #3A1556,
-        0 18px 28px -10px rgba(217, 43, 123, 0.62);
+        inset 0 -2px 0 rgba(4, 5, 31, 0.18),
+        0 6px 0 #4A2B76,
+        0 18px 28px -10px rgba(232, 52, 136, 0.62);
 }
 
 html body .form-container .submit-btn:active {
     transform: translateY(1px);
     filter: none;
     box-shadow:
-        inset 0 2px 4px rgba(31, 22, 51, 0.25),
-        0 1px 0 #3A1556,
-        0 4px 8px -4px rgba(217, 43, 123, 0.5);
+        inset 0 2px 4px rgba(4, 5, 31, 0.25),
+        0 1px 0 #4A2B76,
+        0 4px 8px -4px rgba(232, 52, 136, 0.5);
 }
 
 /* ---- Inputs: soft inset depth that lifts on focus ---- */
 html body .form-container .form-group :is(input, select) {
     box-shadow:
-        inset 0 2px 3px rgba(74, 28, 107, 0.07),
+        inset 0 2px 3px rgba(88, 51, 138, 0.07),
         inset 0 -1px 0 rgba(255, 255, 255, 0.8);
     transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
 }
 
 html body .form-container .form-group :is(input, select):focus {
     transform: translateY(-1px);
-    border-color: #D92B7B;
+    border-color: #E83488;
     box-shadow:
-        0 0 0 3px rgba(217, 43, 123, 0.18),
-        0 8px 18px -10px rgba(217, 43, 123, 0.55);
+        0 0 0 3px rgba(232, 52, 136, 0.18),
+        0 8px 18px -10px rgba(232, 52, 136, 0.55);
 }
 
 /* ---- Comfort & small screens ---- */
