@@ -1199,7 +1199,7 @@ body:has(> .portal-site-footer) {
 }
 
 body[data-theme="dark"]:has(> .portal-site-footer) {
-    --portal-canvas: #160B1E;
+    --portal-canvas: #160A21;
     --portal-card: #221130;
     --portal-hairline: rgba(233, 184, 76, 0.16);
     --portal-ink: #FFFDF9;
@@ -2144,60 +2144,35 @@ body[data-theme="dark"]:has(> .portal-site-footer) .breadcrumb strong {
 }
 
 /* =========================================================
-   ADMIN FOOTER — slim, minimal bar (no newsletter, socials or sponsors)
+   ADMIN FOOTER — the Alumni Portal footer minus the newsletter box
+   Logo + tagline left, Stay Connected socials right, the reserved
+   sponsor slot (hidden while empty), and the credit with clearance
+   for the floating AI button.
    ========================================================= */
 
-.dashboard-footer.portal-site-footer.portal-admin-footer {
+/* The admin footer keeps its logo (the alumni footer hides the repeat). */
+body:has(> .portal-site-footer) .portal-admin-footer .portal-footer-logo img {
     display: block;
-    padding: 0;
 }
 
-.portal-admin-footer-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 6px 24px;
-    /* Right side clears the floating "Alumni AI Assistant" button. */
-    padding: 18px max(240px, var(--footer-gutter)) 18px var(--footer-gutter);
-}
-
-.portal-admin-footer-title {
-    margin: 0;
-    color: #4A1C6B;
-    font-family: 'Playfair Display', serif;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 0.2px;
-}
-
-.portal-admin-footer-title span {
-    color: #D92B7B;
-}
-
-.portal-admin-footer .portal-footer-credit {
-    margin: 0;
-    text-align: right;
-}
-
-body[data-theme="dark"] .portal-admin-footer-title {
-    color: #FFFDF9;
-}
-
-body[data-theme="dark"] .portal-admin-footer-title span {
-    color: #F6C9DE;
-}
-
-@media (max-width: 760px) {
-    .portal-admin-footer-bar {
-        flex-direction: column;
-        justify-content: center;
-        padding: 16px var(--footer-gutter) 80px;
-        text-align: center;
+@media (min-width: 761px) {
+    .dashboard-footer.portal-site-footer.portal-admin-footer {
+        grid-template-areas:
+            "brand connect"
+            "supporters supporters"
+            "bottom bottom";
+        row-gap: 12px;
+        padding-top: 20px;
     }
 
-    .portal-admin-footer .portal-footer-credit {
-        text-align: center;
+    .dashboard-footer.portal-site-footer.portal-admin-footer:not(:has(.portal-footer-supporters li)) {
+        grid-template-areas:
+            "brand connect"
+            "bottom bottom";
+    }
+
+    .portal-admin-footer .portal-footer-bar {
+        align-self: center;
     }
 }
 
@@ -2318,55 +2293,24 @@ body:has(> .portal-site-footer) .sidebar .nav-link.sidebar-signout:hover .nav-ic
 }
 
 /* =========================================================
-   SUBTLE PAKISTANI TOUCH — jaali margins & gold card lines
-   An 8-point-star jaali lattice at ~5% along the content's outer
-   margins (fading inward, behind the cards), and a thin gold
-   hairline across the top of every card.
+   SUBTLE PAKISTANI TOUCH — gold card lines
+   Banner art (arch + corner flourishes), the sidebar-card map and a
+   thin gold hairline across the top of every card. The page body
+   itself stays a plain canvas.
    ========================================================= */
 
 body:has(> .portal-site-footer) {
-    --portal-jaali: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke-width='1.2'%3E%3Cg stroke='%234A1C6B' stroke-opacity='0.06'%3E%3Crect x='16' y='16' width='40' height='40'/%3E%3Crect x='16' y='16' width='40' height='40' transform='rotate(45 36 36)'/%3E%3Cpath d='M0 0L16 16M72 0L56 16M0 72L16 56M72 72L56 56M36 0V8M36 64V72M0 36H8M64 36H72'/%3E%3C/g%3E%3Ccircle cx='36' cy='36' r='7' stroke='%23E9B84C' stroke-opacity='0.1'/%3E%3C/g%3E%3C/svg%3E");
+    --portal-pk-map: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='106' viewBox='-2 -2 100 108'%3E %3Cpolygon points='86.5,0 95,11.5 88.3,25 84.7,34.6 84.7,39 85,47 77,54.6 68,70 59.5,73 54,81.5 63,97.7 48.5,103 39,94.6 35.6,90 22.7,91.5 4.9,91.5 6,80.8 14.7,76 12.3,67.7 1.2,58.5 10,59 33.7,55 36,46 49.7,42 53,31 58,28.5 56,23.8 63,20.8 65.6,10 66,4.6 75,2.3' fill='%23E9B84C' fill-opacity='0.14' stroke='%23E9B84C' stroke-width='3' stroke-linejoin='round'/%3E %3Ccircle cx='39' cy='92' r='3.5' fill='%23E9B84C'/%3E%3Ccircle cx='80' cy='8' r='3.5' fill='%23E9B84C'/%3E %3C/svg%3E");
+    --portal-banner-arch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='320' viewBox='0 0 420 320'%3E %3Cg fill='none' stroke='%23E9B84C' stroke-linecap='round'%3E %3Cpath d='M30 320 V170 C30 90 130 40 210 6 C290 40 390 90 390 170 V320' stroke-opacity='0.28' stroke-width='1.6'/%3E %3Cpath d='M62 320 V178 C62 110 146 66 210 38 C274 66 358 110 358 178 V320' stroke-opacity='0.16' stroke-width='1.2' stroke-dasharray='2 6'/%3E %3C/g%3E%3C/svg%3E");
+    --portal-corner-tl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E %3Cg fill='none' stroke='%23E9B84C' stroke-linecap='round' transform='rotate(0 28 28)'%3E %3Cpath d='M6 38 V6 H38' stroke-opacity='0.85' stroke-width='1.4'/%3E %3Cpath d='M12 30 C12 18 18 12 30 12' stroke-opacity='0.6' stroke-width='1.1'/%3E %3Cpath d='M6 6 L16 16' stroke-opacity='0.6' stroke-width='1.1'/%3E %3Ccircle cx='19' cy='19' r='2.2' fill='%23E9B84C' fill-opacity='0.8' stroke='none'/%3E %3C/g%3E%3C/svg%3E");
+    --portal-corner-tr: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E %3Cg fill='none' stroke='%23E9B84C' stroke-linecap='round' transform='rotate(90 28 28)'%3E %3Cpath d='M6 38 V6 H38' stroke-opacity='0.85' stroke-width='1.4'/%3E %3Cpath d='M12 30 C12 18 18 12 30 12' stroke-opacity='0.6' stroke-width='1.1'/%3E %3Cpath d='M6 6 L16 16' stroke-opacity='0.6' stroke-width='1.1'/%3E %3Ccircle cx='19' cy='19' r='2.2' fill='%23E9B84C' fill-opacity='0.8' stroke='none'/%3E %3C/g%3E%3C/svg%3E");
+    --portal-corner-br: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E %3Cg fill='none' stroke='%23E9B84C' stroke-linecap='round' transform='rotate(180 28 28)'%3E %3Cpath d='M6 38 V6 H38' stroke-opacity='0.85' stroke-width='1.4'/%3E %3Cpath d='M12 30 C12 18 18 12 30 12' stroke-opacity='0.6' stroke-width='1.1'/%3E %3Cpath d='M6 6 L16 16' stroke-opacity='0.6' stroke-width='1.1'/%3E %3Ccircle cx='19' cy='19' r='2.2' fill='%23E9B84C' fill-opacity='0.8' stroke='none'/%3E %3C/g%3E%3C/svg%3E");
+    --portal-corner-bl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E %3Cg fill='none' stroke='%23E9B84C' stroke-linecap='round' transform='rotate(270 28 28)'%3E %3Cpath d='M6 38 V6 H38' stroke-opacity='0.85' stroke-width='1.4'/%3E %3Cpath d='M12 30 C12 18 18 12 30 12' stroke-opacity='0.6' stroke-width='1.1'/%3E %3Cpath d='M6 6 L16 16' stroke-opacity='0.6' stroke-width='1.1'/%3E %3Ccircle cx='19' cy='19' r='2.2' fill='%23E9B84C' fill-opacity='0.8' stroke='none'/%3E %3C/g%3E%3C/svg%3E");
     --portal-card-line: linear-gradient(90deg, rgba(233, 184, 76, 0) 0%, rgba(233, 184, 76, 0.85) 25%, rgba(217, 43, 123, 0.55) 50%, rgba(233, 184, 76, 0.85) 75%, rgba(233, 184, 76, 0) 100%);
 }
 
 body[data-theme="dark"]:has(> .portal-site-footer) {
     --portal-card-line: linear-gradient(90deg, rgba(233, 184, 76, 0) 0%, rgba(233, 184, 76, 0.55) 30%, rgba(233, 184, 76, 0.55) 70%, rgba(233, 184, 76, 0) 100%);
-}
-
-body:has(> .portal-site-footer) .main-content {
-    position: relative;
-    isolation: isolate;
-}
-
-body:has(> .portal-site-footer) .main-content::before,
-body:has(> .portal-site-footer) .main-content::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    z-index: -1;
-    width: 150px;
-    background: var(--portal-jaali) 0 0 / 72px 72px repeat;
-    pointer-events: none;
-}
-
-body:has(> .portal-site-footer) .main-content::before {
-    left: 0;
-    -webkit-mask-image: linear-gradient(90deg, #000 0%, transparent 100%);
-    mask-image: linear-gradient(90deg, #000 0%, transparent 100%);
-}
-
-body:has(> .portal-site-footer) .main-content::after {
-    right: 0;
-    background-position: 100% 0;
-    -webkit-mask-image: linear-gradient(270deg, #000 0%, transparent 100%);
-    mask-image: linear-gradient(270deg, #000 0%, transparent 100%);
-}
-
-body[data-theme="dark"]:has(> .portal-site-footer) .main-content::before,
-body[data-theme="dark"]:has(> .portal-site-footer) .main-content::after {
-    opacity: 0.7;
-    filter: invert(1) hue-rotate(180deg);
 }
 
 /* Thin gold hairline across the top of each card. */
@@ -2375,13 +2319,6 @@ body:has(> .portal-site-footer) :is(.feature-panel, .filter-card, .hub-intro, .o
     background-repeat: no-repeat;
     background-position: top center;
     background-size: 100% 1.5px;
-}
-
-@media (max-width: 760px) {
-    body:has(> .portal-site-footer) .main-content::before,
-    body:has(> .portal-site-footer) .main-content::after {
-        width: 48px;
-    }
 }
 
 /* =========================================================
@@ -2742,4 +2679,61 @@ body[data-theme="dark"]:has(> .portal-site-footer) #adminMessage:not(:empty) {
         transform: none;
         transition: none;
     }
+}
+
+/* =========================================================
+   CULTURAL THEME — single sidebar logo, Pakistan-map card, hero banner
+   ========================================================= */
+
+/* One logo per screen: the sidebar lockup (and, on phones where the
+   sidebar is hidden, the top-bar lockup). The footer repeat is hidden. */
+body:has(> .portal-site-footer) .portal-footer-logo img {
+    display: none;
+}
+
+/* Sidebar card: deep plum with a tiny gold Pakistan map. */
+body:has(> .portal-site-footer) .sidebar .sidebar-bottom {
+    background:
+        var(--portal-pk-map) right 14px top 14px / 30px 32px no-repeat,
+        linear-gradient(160deg, #3B1252 0%, #2A0B3C 100%);
+}
+
+body:has(> .portal-site-footer) .sidebar .sidebar-bottom p {
+    padding-right: 34px;
+}
+
+/* Sign Out: plum badge, gold exit arrow, gold hairline. */
+body:has(> .portal-site-footer) .sidebar .nav-link.sidebar-signout .nav-icon {
+    color: #E9B84C;
+}
+
+/* Hero banners: plum → magenta, royal-arch curve, gold corner flourishes. */
+body:has(> .portal-site-footer) :is(.welcome-banner, .directory-banner, .discussions-banner, .safety-banner) {
+    background:
+        var(--portal-corner-tl) left 10px top 10px / 44px 44px no-repeat,
+        var(--portal-corner-tr) right 10px top 10px / 44px 44px no-repeat,
+        var(--portal-corner-br) right 10px bottom 10px / 44px 44px no-repeat,
+        var(--portal-corner-bl) left 10px bottom 10px / 44px 44px no-repeat,
+        var(--portal-banner-arch) right 8% bottom / auto 118% no-repeat,
+        radial-gradient(circle at 84% 30%, rgba(233, 184, 76, 0.16), transparent 38%),
+        linear-gradient(115deg, #3B1252 0%, #4A1C6B 45%, #8E1F6F 78%, #D92B7B 100%);
+}
+
+/* =========================================================
+   PORTAL BACKGROUND — plain clean canvas
+   Solid warm cream (light) / deep plum-charcoal (dark): no watermarks,
+   lattices or washes on the page body. Cultural detail lives only in
+   the hero banners and on the cards.
+   ========================================================= */
+
+body:has(> .portal-site-footer) {
+    --portal-canvas: #FFFDF9;
+    background: var(--portal-canvas);
+}
+
+body[data-theme="dark"]:has(> .portal-site-footer) {
+    --portal-canvas: #160A21;
+    --portal-card: #24122F;
+    --portal-hairline: rgba(233, 184, 76, 0.22);
+    background: var(--portal-canvas);
 }

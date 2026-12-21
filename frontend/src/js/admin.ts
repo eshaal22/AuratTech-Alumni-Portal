@@ -373,6 +373,12 @@ async function loadPendingReports() {
         error = legacyResult.error;
     }
     if (error) {
+        // A missing read permission on content_reports (Postgres 42501) is not
+        // actionable here: keep the raw error off the admin screen.
+        if (error.code === "42501" || /permission denied/i.test(error.message)) {
+            console.warn("Content reports unavailable:", error.message);
+            return;
+        }
         showMessage(error.message);
         return;
     }
