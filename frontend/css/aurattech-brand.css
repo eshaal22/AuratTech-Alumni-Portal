@@ -3256,12 +3256,21 @@ html body .welcome-art .art-card small {
     max-width: 100%;
     height: auto;
     aspect-ratio: 1 / 1;
-    padding: 8px;
-    border: 3px solid var(--at-neon-pink, #F1C3EC);
-    border-radius: 24px;
-    background: var(--at-paper, #F7F7F0);
-    box-shadow: 0 14px 30px rgba(4, 5, 31, 0.28);
-    object-fit: cover;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    object-fit: contain;
+    /* Frameless: fade the artwork's square edges into the purple panel. */
+    -webkit-mask-image:
+        linear-gradient(to right, transparent 2.5%, #000 14%, #000 86%, transparent 97.5%),
+        linear-gradient(to bottom, transparent 2.5%, #000 14%, #000 90%, transparent 99%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+        linear-gradient(to right, transparent 2.5%, #000 14%, #000 86%, transparent 97.5%),
+        linear-gradient(to bottom, transparent 2.5%, #000 14%, #000 90%, transparent 99%);
+    mask-composite: intersect;
 }
 
 /* Caption now sits on the purple panel, not the old light map card. */
@@ -3318,12 +3327,11 @@ html body .welcome-art .art-card small {
 
 .auth-hero-art img {
     transform: perspective(900px) rotateY(0deg) rotateX(0deg) scale(1);
-    transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.45s ease;
+    transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .auth-hero-art:hover img {
     transform: perspective(900px) rotateY(-7deg) rotateX(4deg) scale(1.02);
-    box-shadow: 18px 22px 38px rgba(4, 5, 31, 0.34);
 }
 
 @media (prefers-reduced-motion: reduce) {
