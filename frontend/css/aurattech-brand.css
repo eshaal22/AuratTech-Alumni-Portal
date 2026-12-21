@@ -3350,10 +3350,8 @@ html body .welcome-art .art-card small {
 
 /* =========================================================
    FRAMELESS LOGO LOCKUP — one lockup everywhere
-   Emblem + lowercase "aurat"(pink) "tech"(purple) wordmark, a thin
-   divider and stacked "ALUMNI / NETWORK". No box, card or filter.
-   Dark surfaces (purple panels, sidebar, dark theme): white text.
-   Light surfaces (Paper top bar, light footer, setup/approval): Purple.
+   Emblem over a lowercase "aurat"(pink) "tech"(purple) wordmark.
+   No box, card, filter, divider or "ALUMNI NETWORK" text.
    ========================================================= */
 
 html body :is(.welcome-section, .brand-panel, .sidebar, .mobile-brand, .top-bar, .setup-container, .portal-site-footer, .brand, .logo-area) .aurattech-brand-lockup.aurattech-brand-lockup {
@@ -3415,44 +3413,7 @@ html body .aurattech-brand-lockup .aurattech-wm-tech {
     -webkit-text-fill-color: #6C2A8A;
 }
 
-html body .aurattech-brand-lockup .aurattech-brand-divider.aurattech-brand-divider {
-    display: block;
-    align-self: stretch;
-    flex: 0 0 1px;
-    width: 1px;
-    min-height: 46px;
-    background: rgba(88, 51, 138, 0.28);
-}
-
-html body .aurattech-brand-lockup .aurattech-brand-network.aurattech-brand-network {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    color: #58338A;
-    font-family: var(--at-font-body, 'DM Sans', sans-serif);
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.22em;
-    line-height: 1.3;
-    text-shadow: none;
-}
-
-html body :is(.welcome-section, .brand-panel, .sidebar, .mobile-brand, .top-bar, .setup-container, .portal-site-footer) .aurattech-brand-lockup .aurattech-brand-network.aurattech-brand-network span:nth-child(n) {
-    color: inherit;
-    letter-spacing: inherit;
-}
-
-/* Dark surfaces: white "ALUMNI NETWORK", translucent white divider,
-   lighter purple "tech". */
-html body :is(.welcome-section, .brand-panel, .sidebar) .aurattech-brand-lockup .aurattech-brand-network.aurattech-brand-network,
-html body[data-theme="dark"] .aurattech-brand-lockup .aurattech-brand-network.aurattech-brand-network {
-    color: #FFFFFF;
-}
-
-html body :is(.welcome-section, .brand-panel, .sidebar) .aurattech-brand-lockup .aurattech-brand-divider.aurattech-brand-divider,
-html body[data-theme="dark"] .aurattech-brand-lockup .aurattech-brand-divider.aurattech-brand-divider {
-    background: rgba(255, 255, 255, 0.35);
-}
+/* Dark surfaces: lighter purple "tech". */
 
 html body :is(.welcome-section, .brand-panel, .sidebar) .aurattech-brand-lockup .aurattech-wm-tech,
 html body[data-theme="dark"] .aurattech-brand-lockup .aurattech-wm-tech {
@@ -3482,15 +3443,6 @@ html body :is(.mobile-brand, .portal-site-footer) .aurattech-brand-lockup .aurat
 
 html body :is(.mobile-brand, .portal-site-footer) .aurattech-brand-lockup .aurattech-brand-wordmark.aurattech-brand-wordmark {
     font-size: 12.5px;
-}
-
-html body :is(.mobile-brand, .portal-site-footer) .aurattech-brand-lockup .aurattech-brand-divider.aurattech-brand-divider {
-    min-height: 36px;
-}
-
-html body :is(.mobile-brand, .portal-site-footer) .aurattech-brand-lockup .aurattech-brand-network.aurattech-brand-network {
-    font-size: 7.5px;
-    gap: 3px;
 }
 
 /* Footer: show the lockup (the old footer hid its logo image). */
@@ -3568,4 +3520,278 @@ html body .login-section .login-card h2 span {
 
 html body .login-section .input-box svg {
     display: block;
+}
+
+/* =========================================================
+   POLISH — breathing room, gradient top accents, lattice watermark
+   Visual only. The logo lockup rules above are left as they are.
+   ========================================================= */
+
+body:has(> .portal-site-footer) {
+    --polish-lattice: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%2358338A' stroke-opacity='0.05' stroke-width='1'%3E%3Cpath d='M48 4 92 48 48 92 4 48Z'/%3E%3Cpath d='M48 24 72 48 48 72 24 48Z'/%3E%3Cpath d='M0 0 96 96M96 0 0 96'/%3E%3C/g%3E%3Ccircle cx='48' cy='48' r='2' fill='%23FFC21A' fill-opacity='0.12'/%3E%3C/svg%3E");
+    --polish-card-lattice: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cdefs%3E%3ClinearGradient id='f' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23E83488' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23E83488' stop-opacity='0.14'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' stroke='url(%23f)' stroke-width='1.2'%3E%3Cpath d='M110 10 210 110 110 210 10 110Z'/%3E%3Cpath d='M110 50 170 110 110 170 50 110Z'/%3E%3Cpath d='M60 60 160 160M160 60 60 160M110 10V210M10 110H210'/%3E%3C/g%3E%3C/svg%3E");
+    --polish-top-accent: linear-gradient(90deg, #FFC21A 0%, #E83488 100%);
+    --polish-line: rgba(88, 51, 138, 0.12);
+    --polish-shadow: 0 1px 2px rgba(4, 5, 31, 0.04), 0 18px 40px -24px rgba(88, 51, 138, 0.32);
+    --polish-shadow-hover: 0 2px 4px rgba(4, 5, 31, 0.05), 0 26px 52px -24px rgba(88, 51, 138, 0.4);
+}
+
+body[data-theme="dark"]:has(> .portal-site-footer) {
+    --polish-line: rgba(255, 194, 26, 0.16);
+    --polish-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.6);
+    --polish-shadow-hover: 0 26px 52px -24px rgba(0, 0, 0, 0.7);
+}
+
+/* Paper canvas with a faint lattice watermark (light theme). */
+html body:not([data-theme="dark"]):has(> .portal-site-footer) {
+    background-color: #F7F7F0;
+    background-image: var(--polish-lattice);
+    background-size: 96px 96px;
+    background-attachment: fixed;
+}
+
+/* More room between and inside panels, filter bars and lists. */
+html body:has(> .portal-site-footer) :is(.opp-grid, .threads-list, .updates-feed-grid, .hub-safety-grid) {
+    gap: 28px;
+}
+
+html body:has(> .portal-site-footer) :is(.filter-card, .opp-toolbar, .hub-intro) {
+    padding: 26px 30px;
+    margin-bottom: 28px;
+}
+
+html body:has(> .portal-site-footer) .filter-grid {
+    gap: 18px 20px;
+}
+
+html body:has(> .portal-site-footer) .feature-panel {
+    padding: 30px 32px;
+}
+
+html body:has(> .portal-site-footer) .sidebar-nav {
+    gap: 6px;
+}
+
+/* Cards: hairline border, gold-to-magenta top accent, soft shadow. */
+html body:has(> .portal-site-footer) :is(.opp-card, .thread-card) {
+    padding: 28px 30px;
+    border: 1px solid var(--polish-line);
+    border-radius: 22px;
+    background-image: var(--polish-top-accent), var(--polish-card-lattice);
+    background-repeat: no-repeat, no-repeat;
+    background-position: top center, right -40px center;
+    background-size: 100% 3px, 220px 220px;
+    box-shadow: var(--polish-shadow);
+    transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s ease;
+}
+
+html body:has(> .portal-site-footer) :is(.opp-card, .thread-card):hover {
+    transform: translate3d(0, -4px, 0);
+    box-shadow: var(--polish-shadow-hover);
+}
+
+/* Opportunity card anatomy: eyebrow, title, metadata, chips, CTA. */
+html body:has(> .portal-site-footer) .opp-card .opp-card-top {
+    gap: 16px;
+}
+
+html body:has(> .portal-site-footer) .opp-card .opp-type-tag {
+    display: inline-block;
+    margin-bottom: 10px;
+    letter-spacing: 0.14em;
+}
+
+html body:has(> .portal-site-footer) .opp-card h3 {
+    margin: 0 0 8px;
+    font-family: var(--at-font-heading);
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+html body:has(> .portal-site-footer) .opp-card .opp-meta {
+    margin: 0;
+}
+
+html body:has(> .portal-site-footer) .opp-card .opp-summary {
+    margin: 16px 0 0;
+    line-height: 1.65;
+}
+
+html body:has(> .portal-site-footer) .opp-card .opp-card-bottom {
+    gap: 12px;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--polish-line);
+}
+
+html body:has(> .portal-site-footer) .opp-card .opp-tags {
+    gap: 8px;
+}
+
+html body:has(> .portal-site-footer) .opp-card .opp-tags span {
+    padding: 5px 12px;
+    border-radius: 999px;
+}
+
+/* Discussion cards. */
+html body:has(> .portal-site-footer) .thread-card .thread-header {
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+html body:has(> .portal-site-footer) .thread-card .thread-body {
+    line-height: 1.65;
+}
+
+html body:has(> .portal-site-footer) .thread-card .thread-footer {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--polish-line);
+}
+
+/* =========================================================
+   AUTH — breathing room and an elevated Sign In card
+   ========================================================= */
+
+@media (min-width: 992px) {
+    html body .page-wrapper .welcome-section {
+        padding: clamp(36px, 5.5vh, 60px) 7% clamp(30px, 4.5vh, 48px);
+    }
+
+    html body .welcome-section .welcome-content {
+        margin-top: clamp(28px, 5vh, 56px);
+    }
+
+    html body .welcome-section .welcome-content h1 {
+        margin: clamp(12px, 2vh, 20px) 0 clamp(16px, 2.8vh, 28px);
+        line-height: 1.14;
+    }
+
+    html body .welcome-section .description {
+        max-width: min(500px, calc(100% - 96px));
+        margin-top: 0;
+        line-height: 1.75;
+    }
+
+    html body .welcome-section .auth-hero-art {
+        padding-top: clamp(20px, 3.6vh, 40px);
+    }
+
+    html body .welcome-section .regional-line {
+        margin-top: clamp(16px, 2.8vh, 28px);
+    }
+}
+
+html body .login-section .login-card {
+    box-shadow: 0 2px 6px rgba(4, 5, 31, 0.04), 0 34px 70px -30px rgba(88, 51, 138, 0.38);
+    transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.4s ease;
+}
+
+html body .login-section .login-card:hover {
+    transform: translate3d(0, -3px, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html body:has(> .portal-site-footer) :is(.opp-card, .thread-card),
+    html body .login-section .login-card {
+        transition: none;
+    }
+
+    html body:has(> .portal-site-footer) :is(.opp-card, .thread-card):hover,
+    html body .login-section .login-card:hover {
+        transform: none;
+    }
+}
+
+/* =========================================================
+   HOME — feed panels: room, hairlines and rhythm
+   Pinned Announcements, Latest Opportunities, Upcoming Events.
+   ========================================================= */
+
+html body:has(> .portal-site-footer) .updates-feed-grid {
+    margin-top: 32px;
+}
+
+html body:has(> .portal-site-footer) .updates-feed-grid > .feature-panel {
+    display: flex;
+    flex-direction: column;
+    padding: 28px 26px;
+    border: 1px solid var(--polish-line);
+    border-radius: 24px;
+    box-shadow: var(--polish-shadow);
+}
+
+html body:has(> .portal-site-footer) .updates-feed-grid .panel-heading {
+    gap: 14px 16px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--polish-line);
+}
+
+html body:has(> .portal-site-footer) .updates-feed-grid .panel-heading h2 {
+    margin: 6px 0 0;
+    line-height: 1.2;
+}
+
+html body:has(> .portal-site-footer) .updates-feed-grid .feature-list {
+    gap: 14px;
+    margin-top: 22px;
+}
+
+html body:has(> .portal-site-footer) .updates-feed-grid .feature-item {
+    flex-wrap: wrap;
+    gap: 14px 16px;
+    padding: 18px 20px;
+    border: 1px solid var(--polish-line);
+    border-radius: 18px;
+    box-shadow: 0 1px 2px rgba(4, 5, 31, 0.03), 0 10px 24px -18px rgba(88, 51, 138, 0.3);
+    transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.3s ease;
+}
+
+html body:has(> .portal-site-footer) .updates-feed-grid .feature-item > :first-child {
+    flex: 1 1 170px;
+    min-width: 0;
+}
+
+html body:has(> .portal-site-footer) .updates-feed-grid .feature-item:hover {
+    transform: translate3d(0, -3px, 0);
+    box-shadow: var(--polish-shadow-hover);
+}
+
+html body:has(> .portal-site-footer) .updates-feed-grid .feature-item :is(h3, h4, strong):first-child {
+    margin: 0 0 6px;
+    line-height: 1.35;
+}
+
+html body:has(> .portal-site-footer) .updates-feed-grid .feature-item p {
+    margin: 0 0 4px;
+    line-height: 1.6;
+}
+
+/* Alumni AI Assistant pill: clear of the bottom-right edge. */
+html body .at-ai-root {
+    right: 28px;
+    bottom: 28px;
+}
+
+@media (max-width: 640px) {
+    html body .at-ai-root {
+        right: 18px;
+        bottom: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html body:has(> .portal-site-footer) .updates-feed-grid .feature-item {
+        transition: none;
+    }
+
+    html body:has(> .portal-site-footer) .updates-feed-grid .feature-item:hover {
+        transform: none;
+    }
+}
+
+/* Footer: no divider line between the logo and the tagline. */
+html body .portal-site-footer .portal-footer-brand > :not(.portal-footer-logo)::before {
+    content: none;
+    display: none;
 }

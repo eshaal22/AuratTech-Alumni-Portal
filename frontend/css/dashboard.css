@@ -43,7 +43,7 @@ a {
     height: 14px;
     background-color: #0E1030;
     background-image:
-        radial-gradient(circle at 7px 7px, #F7F7F0 1.6px, #C41F6E 2px 3.6px, transparent 4px),
+        radial-gradient(circle at 7px 7px, #F7F7F0 1.6px, #E83488 2px 3.6px, transparent 4px),
         repeating-linear-gradient(45deg, transparent 0 5px, rgba(255, 194, 26, 0.78) 5px 7px, transparent 7px 14px),
         repeating-linear-gradient(-45deg, transparent 0 5px, rgba(196, 31, 110, 0.78) 5px 7px, transparent 7px 14px);
     background-size: 14px 14px, 14px 14px, 14px 14px;
@@ -140,7 +140,7 @@ a {
     font-size: 9px;
     letter-spacing: 1.5px;
     font-weight: 800;
-    color: #FFD45C;
+    color: #FFC21A;
     margin: 0 0 12px 11px;
 }
 
@@ -172,7 +172,7 @@ a {
 
 .nav-link.active {
     color: white;
-    background: linear-gradient(95deg, var(--pink), #C41F6E);
+    background: linear-gradient(95deg, var(--pink), #E83488);
     border: 1px solid rgba(255, 194, 26, 0.42);
     box-shadow: 0 7px 18px rgba(232, 52, 136, 0.18);
 }
@@ -181,7 +181,7 @@ a {
     font-size: 18px;
     width: 20px;
     text-align: center;
-    color: #FFD45C;
+    color: #FFC21A;
 }
 
 .nav-link.active .nav-icon {
@@ -193,7 +193,7 @@ a {
     font-size: 9px;
     font-weight: 800;
     background: rgba(255, 194, 26, 0.22);
-    color: #FFE7A3;
+    color: #FFC21A;
     border: 1px solid rgba(255, 194, 26, 0.45);
     padding: 3px 7px;
     border-radius: 20px;
@@ -239,7 +239,7 @@ a {
 }
 
 .sidebar-bottom p strong {
-    color: #FFD45C;
+    color: #FFC21A;
 }
 
 .sidebar-bottom > span {
@@ -373,7 +373,7 @@ a {
     width: 100%;
     background-color: #0E1030;
     background-image:
-        radial-gradient(circle at 4.5px 4.5px, #F7F7F0 1.3px, #C41F6E 1.7px 3px, transparent 3.4px),
+        radial-gradient(circle at 4.5px 4.5px, #F7F7F0 1.3px, #E83488 1.7px 3px, transparent 3.4px),
         repeating-linear-gradient(45deg, transparent 0 4.5px, rgba(255, 194, 26, 0.75) 4.5px 6px, transparent 6px 9px);
     background-size: 9px 9px, 9px 9px;
     border-bottom: 1.5px solid var(--gold);
@@ -401,7 +401,7 @@ a {
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.11);
     border: 1px solid rgba(255, 194, 26, 0.45);
-    color: #FFE7A3;
+    color: #FFC21A;
     font-size: 9.5px;
     font-weight: 800;
     letter-spacing: 1.4px;
@@ -423,7 +423,7 @@ a {
 }
 
 .welcome-content h1 span:first-child {
-    color: #FFD45C;
+    color: #FFC21A;
 }
 
 .wave {
@@ -474,7 +474,7 @@ a {
 }
 
 .secondary-action {
-    color: #FFE7A3;
+    color: #FFC21A;
     border: 1px solid rgba(255, 194, 26, 0.55);
     background: rgba(255, 255, 255, 0.08);
 }
@@ -493,7 +493,7 @@ a {
     padding: 6px 20px;
     background: rgba(14, 16, 48, 0.35);
     border-top: 1px dashed rgba(255, 194, 26, 0.45);
-    color: #FFD45C;
+    color: #FFC21A;
     font-size: 11px;
     letter-spacing: 4px;
 }
@@ -556,11 +556,11 @@ a {
 }
 
 .art-card .pink-word {
-    color: #FFD45C;
+    color: #FFC21A;
 }
 
 .art-card small {
-    color: #FFE7A3;
+    color: #FFC21A;
     font-size: 7px;
     letter-spacing: .7px;
     margin-top: 6px;
