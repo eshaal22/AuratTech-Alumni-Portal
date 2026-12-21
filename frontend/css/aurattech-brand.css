@@ -1175,6 +1175,114 @@ body:has(> .portal-site-footer) .topbar {
 }
 
 /* =========================================================
+   PORTAL SURFACES — visual-only polish for every logged-in page
+   One calm palette shared by all nine pages: cream canvas, white cards
+   with a warm hairline and a soft diffused shadow, the deep plum
+   sidebar, magenta primary accents and gold micro-accents. Patterned
+   Ajrak bands inside the banners are hidden, heavy gold borders become
+   hairlines, and sections get even, roomier spacing.
+   ========================================================= */
+
+body:has(> .portal-site-footer) {
+    --portal-canvas: #FFFDF9;
+    --portal-card: #FFFFFF;
+    --portal-hairline: #EFE3DC;
+    --portal-plum: #3B1252;
+    --portal-ink: #4A1C6B;
+    --portal-magenta: #D92B7B;
+    --portal-magenta-deep: #B91D73;
+    --portal-gold: #E9B84C;
+    --portal-radius: 18px;
+    --portal-shadow: 0 1px 2px rgba(59, 18, 82, 0.04), 0 12px 32px -18px rgba(59, 18, 82, 0.18);
+    --portal-shadow-hover: 0 2px 4px rgba(59, 18, 82, 0.05), 0 18px 40px -18px rgba(59, 18, 82, 0.26);
+    --portal-section-gap: 26px;
+}
+
+body[data-theme="dark"]:has(> .portal-site-footer) {
+    --portal-canvas: #160B1E;
+    --portal-card: #221130;
+    --portal-hairline: rgba(233, 184, 76, 0.16);
+    --portal-ink: #FFFDF9;
+    --portal-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 14px 34px -20px rgba(0, 0, 0, 0.7);
+    --portal-shadow-hover: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 20px 42px -20px rgba(0, 0, 0, 0.8);
+}
+
+/* No patterned bands or motif rows inside banners, cards or modals. */
+body:has(> .portal-site-footer) :is(.banner-ajrak-strip, .banner-motif-bar, .banner-motif-line, .modal-ajrak-bar, .approval-welcome-ajrak) {
+    display: none;
+}
+
+/* Deep imperial plum sidebar with a whisper-thin edge instead of a gold rule. */
+body:not([data-theme="dark"]):has(> .portal-site-footer) .sidebar {
+    background: linear-gradient(180deg, #3B1252 0%, #34104A 55%, #2C0C3F 100%);
+}
+
+body:has(> .portal-site-footer) .sidebar {
+    border-right: 1px solid rgba(233, 184, 76, 0.18);
+}
+
+/* Even, roomier rhythm between page sections. */
+body:has(> .portal-site-footer) .content-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: var(--portal-section-gap);
+    padding: 32px 42px 44px;
+}
+
+body:has(> .portal-site-footer) .content-wrapper > * {
+    min-width: 0;
+    margin-block: 0;
+}
+
+/* Banners: keep their plum gradient, swap the heavy gold frame for a hairline. */
+body:has(> .portal-site-footer) :is(.welcome-banner, .directory-banner, .discussions-banner, .safety-banner) {
+    border: 1px solid rgba(233, 184, 76, 0.38);
+    border-radius: 20px;
+}
+
+/* Cards and panels: white surface, warm hairline, soft diffused shadow. */
+body:has(> .portal-site-footer) :is(.feature-panel, .filter-card, .hub-intro, .opp-card, .opp-toolbar, .project-empty, .alumni-card, .project-card, .hub-card, .thread-card, .discussion-card, .qa-card, .safety-card, .safety-review-card) {
+    border: 1px solid var(--portal-hairline);
+    border-radius: var(--portal-radius);
+    background-color: var(--portal-card);
+    box-shadow: var(--portal-shadow);
+}
+
+body:has(> .portal-site-footer) :is(.feature-panel, .filter-card, .hub-intro, .opp-toolbar) {
+    padding: 22px 26px;
+}
+
+body:has(> .portal-site-footer) :is(.opp-card, .alumni-card, .project-card, .hub-card, .thread-card, .discussion-card, .qa-card, .safety-card, .safety-review-card):hover {
+    border-color: rgba(233, 184, 76, 0.55);
+    box-shadow: var(--portal-shadow-hover);
+}
+
+/* Card grids breathe a little more. */
+body:has(> .portal-site-footer) :is(.alumni-grid, .opp-grid, .updates-feed-grid, .admin-columns) {
+    gap: 22px;
+}
+
+@media (max-width: 1200px) {
+    body:has(> .portal-site-footer) .content-wrapper {
+        padding: 26px 25px 36px;
+    }
+}
+
+@media (max-width: 760px) {
+    body:has(> .portal-site-footer) {
+        --portal-section-gap: 20px;
+    }
+
+    body:has(> .portal-site-footer) .content-wrapper {
+        padding: 20px 16px 28px;
+    }
+
+    body:has(> .portal-site-footer) :is(.feature-panel, .filter-card, .hub-intro, .opp-toolbar) {
+        padding: 18px;
+    }
+}
+
+/* =========================================================
    PORTAL FOOTER — shared by every logged-in page
    Full-width band below the whole app shell (sidebar + content row),
    one continuous surface with the content (no top line, box or gap),
@@ -1469,6 +1577,94 @@ html body .portal-footer-subscribe-field input {
     display: none;
 }
 
+/* ---- Supported by: quiet plum/gold-tinted marks, no boxes ----
+   Hidden while the list has no supporters. */
+.portal-footer-supporters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    padding: 4px var(--footer-gutter) 12px;
+}
+
+.portal-footer-supporters:not(:has(li)) {
+    display: none;
+}
+
+.portal-footer-supporters-title {
+    color: var(--footer-soft);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.portal-footer-supporters-list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.portal-footer-supporter {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 26px;
+    padding: 0 12px;
+    border: 1px solid rgba(233, 184, 76, 0.32);
+    border-radius: 999px;
+    background: transparent;
+    color: rgba(74, 28, 107, 0.7);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    text-decoration: none;
+    transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease;
+}
+
+.portal-footer-supporter img {
+    display: block;
+    height: 16px;
+    width: auto;
+    filter: grayscale(1);
+    opacity: 0.7;
+    transition: filter 180ms ease, opacity 180ms ease;
+}
+
+a.portal-footer-supporter:hover,
+a.portal-footer-supporter:focus-visible {
+    border-color: rgba(233, 184, 76, 0.7);
+    background: rgba(255, 253, 249, 0.8);
+    color: #4A1C6B;
+}
+
+a.portal-footer-supporter:hover img,
+a.portal-footer-supporter:focus-visible img {
+    filter: none;
+    opacity: 1;
+}
+
+a.portal-footer-supporter:focus-visible {
+    outline: 2px solid #D92B7B;
+    outline-offset: 3px;
+}
+
+body[data-theme="dark"] .portal-footer-supporter {
+    border-color: rgba(233, 184, 76, 0.28);
+    color: rgba(233, 222, 247, 0.8);
+}
+
+body[data-theme="dark"] a.portal-footer-supporter:hover,
+body[data-theme="dark"] a.portal-footer-supporter:focus-visible {
+    border-color: #E9B84C;
+    background: rgba(233, 184, 76, 0.12);
+    color: #FFFDF9;
+}
+
 /* ---- Credit: gold-to-plum hairline + centred fine plum type ---- */
 .portal-footer-bottom {
     position: relative;
@@ -1504,6 +1700,7 @@ html body .portal-footer-subscribe-field input {
         grid-template-areas:
             "brand connect"
             "brand subscribe"
+            "supporters supporters"
             "bottom bottom";
         column-gap: 40px;
         row-gap: 10px;
@@ -1523,6 +1720,18 @@ html body .portal-footer-subscribe-field input {
     .portal-footer-brand {
         grid-area: brand;
         align-self: center;
+    }
+
+    .portal-footer-supporters {
+        grid-area: supporters;
+        padding: 2px 0 0;
+    }
+
+    .dashboard-footer.portal-site-footer:not(:has(.portal-footer-supporters li)) {
+        grid-template-areas:
+            "brand connect"
+            "brand subscribe"
+            "bottom bottom";
     }
 
     .portal-footer-subscribe {
@@ -1578,6 +1787,10 @@ html body .portal-footer-subscribe-field input {
 
     .portal-footer-brand p::before {
         display: none;
+    }
+
+    .portal-footer-supporters {
+        justify-content: center;
     }
 
     .portal-footer-subscribe {
@@ -1665,6 +1878,8 @@ body[data-theme="dark"] .portal-footer-subscribe-note {
     .portal-footer-subscribe-field,
     .portal-footer-subscribe-field button,
     .portal-footer-subscribe-field button:hover,
+    .portal-footer-supporter,
+    .portal-footer-supporter img,
     .portal-footer-subscribe-field button:focus-visible {
         transform: none;
         transition: none;

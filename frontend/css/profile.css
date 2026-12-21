@@ -1099,3 +1099,509 @@ body[data-theme="dark"] .message:empty {
         transform: none;
     }
 }
+/* =========================================
+   PROFILE POLISH — calm, borderless flow (Light + Dark)
+   Cream canvas, soft white cards with warm hairlines and diffused
+   shadows, no patterned frames, roomy 2-column fields, cream-tinted
+   inputs with a plum/gold focus ring and a magenta-to-plum primary
+   button. Theme values live in the --pf-* variables below.
+   ========================================= */
+
+body {
+    --pf-canvas: #FFFDF9;
+    --pf-card: #FFFFFF;
+    --pf-hairline: #EFE3DC;
+    --pf-field: #FFFBF5;
+    --pf-field-border: #EADBD3;
+    --pf-ink: #3B1252;
+    --pf-muted: #7D6E85;
+    --pf-link-hover-bg: rgba(233, 184, 76, 0.12);
+    --pf-focus-border: #4A1C6B;
+    --pf-focus-ring: 0 0 0 3px rgba(233, 184, 76, 0.32);
+    --pf-shadow: 0 1px 2px rgba(59, 18, 82, 0.04), 0 14px 36px -20px rgba(59, 18, 82, 0.2);
+    --pf-primary: linear-gradient(110deg, #D92B7B 0%, #4A1C6B 100%);
+}
+
+body[data-theme="dark"] {
+    --pf-canvas: #160B1E;
+    --pf-card: #221130;
+    --pf-hairline: rgba(233, 184, 76, 0.16);
+    --pf-field: #1B0D26;
+    --pf-field-border: rgba(255, 255, 255, 0.14);
+    --pf-ink: #FFFDF9;
+    --pf-muted: #C9B8D9;
+    --pf-link-hover-bg: rgba(233, 184, 76, 0.14);
+    --pf-focus-border: #E9B84C;
+    --pf-focus-ring: 0 0 0 3px rgba(233, 184, 76, 0.24);
+    --pf-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 16px 38px -22px rgba(0, 0, 0, 0.75);
+}
+
+body:not([data-theme="dark"]) {
+    background: var(--pf-canvas);
+}
+
+/* No patterned frame strips or motif bands. */
+.ajrak-border,
+.desi-banner .banner-ajrak-strip,
+.desi-banner .truck-strip {
+    display: none;
+}
+
+body .setup-page {
+    padding: 36px 24px 64px;
+}
+
+body .setup-container {
+    max-width: 880px;
+}
+
+/* ---- Back to Home ---- */
+body .setup-container .top-bar {
+    margin-bottom: 22px;
+}
+
+body .setup-container .back-link {
+    gap: 8px;
+    padding: 8px 14px 8px 10px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    color: var(--pf-ink);
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+body .setup-container .back-link:hover,
+body .setup-container .back-link:focus-visible {
+    border-color: rgba(233, 184, 76, 0.6);
+    background: var(--pf-link-hover-bg);
+    color: var(--pf-ink);
+    transform: translateX(-2px);
+}
+
+body .setup-container .back-link:focus-visible {
+    outline: 2px solid #D92B7B;
+    outline-offset: 2px;
+}
+
+/* ---- Surfaces: hairlines instead of frames ---- */
+body .setup-container .desi-banner {
+    border: 1px solid rgba(233, 184, 76, 0.38);
+    border-radius: 20px;
+}
+
+body .setup-container .setup-form {
+    gap: 24px;
+}
+
+body .setup-container .progress-card,
+body .setup-container .form-card {
+    border: 1px solid var(--pf-hairline);
+    border-radius: 20px;
+    background: var(--pf-card);
+    box-shadow: var(--pf-shadow);
+}
+
+body .setup-container .form-card {
+    padding: 32px 36px;
+}
+
+body .setup-container .card-header {
+    margin-bottom: 24px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--pf-hairline);
+}
+
+body .setup-container .photo-row {
+    margin-bottom: 24px;
+    padding: 18px 20px;
+    border: 1px solid var(--pf-hairline);
+    border-radius: 16px;
+    background: var(--pf-field);
+    box-shadow: none;
+}
+
+/* ---- Fields: roomy 2-column rows ---- */
+body .setup-container .grid-2 {
+    gap: 20px 24px;
+}
+
+body .setup-container .full-mt {
+    margin-top: 20px;
+}
+
+body .setup-container .field {
+    gap: 8px;
+}
+
+body .setup-container .field label {
+    color: var(--pf-ink);
+    font-size: 12.5px;
+}
+
+body .setup-container .field input,
+body .setup-container .field select,
+body .setup-container .field textarea {
+    border: 1px solid var(--pf-field-border);
+    border-radius: 12px;
+    background: var(--pf-field);
+    color: var(--pf-ink);
+    -webkit-text-fill-color: var(--pf-ink);
+    font-size: 13px;
+    transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+body .setup-container .field input:not([type="file"]),
+body .setup-container .field select {
+    height: 48px;
+    padding: 0 16px;
+}
+
+body .setup-container .field textarea {
+    min-height: 112px;
+    padding: 14px 16px;
+    line-height: 1.6;
+}
+
+body .setup-container .field input[type="file"] {
+    height: auto;
+    padding: 10px 12px;
+    font-size: 12px;
+}
+
+body .setup-container .field input[type="file"]::file-selector-button {
+    margin-right: 12px;
+    padding: 7px 14px;
+    border: 1px solid rgba(233, 184, 76, 0.6);
+    border-radius: 999px;
+    background: var(--pf-card);
+    color: var(--pf-ink);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+body .setup-container .field input:hover,
+body .setup-container .field select:hover,
+body .setup-container .field textarea:hover {
+    border-color: rgba(233, 184, 76, 0.6);
+}
+
+body .setup-container .field input:focus,
+body .setup-container .field select:focus,
+body .setup-container .field textarea:focus {
+    border-color: var(--pf-focus-border);
+    background: var(--pf-card);
+    box-shadow: var(--pf-focus-ring);
+}
+
+/* ---- Actions ---- */
+body .setup-container .onboarding-actions {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--pf-hairline);
+}
+
+body .setup-container .save-btn:not(.secondary) {
+    border: 0;
+    border-radius: 12px;
+    background: var(--pf-primary);
+    color: #FFFFFF;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    box-shadow: 0 10px 22px -10px rgba(217, 43, 123, 0.65);
+    transition: transform 200ms ease, box-shadow 200ms ease, filter 200ms ease;
+}
+
+body .setup-container .save-btn:not(.secondary):hover,
+body .setup-container .save-btn:not(.secondary):focus-visible {
+    transform: translateY(-2px);
+    filter: saturate(1.08);
+    box-shadow: 0 16px 30px -12px rgba(217, 43, 123, 0.7);
+}
+
+body .setup-container .onboarding-actions .save-btn.secondary {
+    border: 1px solid var(--pf-hairline);
+    border-radius: 12px;
+    background: transparent;
+    color: var(--pf-ink);
+    box-shadow: none;
+}
+
+body .setup-container .onboarding-actions .save-btn.secondary:hover {
+    border-color: rgba(233, 184, 76, 0.6);
+    background: var(--pf-link-hover-bg);
+    transform: none;
+    box-shadow: none;
+}
+
+body .setup-container .save-btn:focus-visible {
+    outline: 2px solid #D92B7B;
+    outline-offset: 3px;
+}
+
+body .setup-container .portal-footer {
+    margin-top: 32px;
+    padding-top: 0;
+    border-top: 0;
+}
+
+@media (max-width: 640px) {
+    body .setup-page {
+        padding: 24px 16px 48px;
+    }
+
+    /* Back to Home stays first, at the top-left. */
+    body .setup-container .top-bar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    body .setup-container .form-card {
+        padding: 24px 18px;
+    }
+
+    body .setup-container .grid-2 {
+        gap: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body .setup-container .back-link,
+    body .setup-container .field input,
+    body .setup-container .field select,
+    body .setup-container .field textarea,
+    body .setup-container .save-btn,
+    body .setup-container .back-link:hover,
+    body .setup-container .save-btn:not(.secondary):hover {
+        transition: none;
+        transform: none;
+    }
+}
+
+/* =========================================
+   PROFILE HEADER & ACCENTS — logo contrast, no side doodles
+   ========================================= */
+
+/* AuratTech lockup sits directly on the canvas: no white box, the
+   transparent logo mark, and a deep-plum "ALUMNI NETWORK". */
+body .setup-container .aurattech-brand-left {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+}
+
+body .setup-container .aurattech-brand-network,
+body .setup-container .aurattech-brand-network span {
+    color: #3B1252;
+}
+
+body .setup-container .aurattech-brand-divider {
+    background: linear-gradient(180deg, rgba(233, 184, 76, 0.9) 0%, rgba(59, 18, 82, 0.45) 100%);
+}
+
+body[data-theme="dark"] .setup-container .aurattech-brand-network,
+body[data-theme="dark"] .setup-container .aurattech-brand-network span {
+    color: #F3E8FA;
+}
+
+body[data-theme="dark"] .setup-container .aurattech-brand-divider {
+    background: linear-gradient(180deg, rgba(233, 184, 76, 0.9) 0%, rgba(243, 232, 250, 0.4) 100%);
+}
+
+body[data-theme="dark"] .setup-container .aurattech-brand-emblem {
+    filter: brightness(1.25) saturate(1.1) drop-shadow(0 0 1px rgba(255, 253, 249, 0.9));
+}
+
+/* Side truck-art doodles removed for a calm, modern page. */
+.desi-side {
+    display: none;
+}
+
+/* Profile photo placeholder in the portal's plum/magenta palette. */
+body .setup-container .photo-circle {
+    border: 1.5px solid rgba(233, 184, 76, 0.75);
+    background: radial-gradient(circle at 35% 30%, rgba(217, 43, 123, 0.14) 0%, rgba(74, 28, 107, 0.08) 100%);
+    color: #D92B7B;
+    box-shadow: 0 6px 16px -10px rgba(74, 28, 107, 0.45);
+}
+
+body .setup-container #photoPlus {
+    color: #D92B7B;
+}
+
+body .setup-container .photo-meta h3 {
+    color: #4A1C6B;
+}
+
+body .setup-container .upload-btn {
+    border: 1px solid rgba(217, 43, 123, 0.3);
+    background: rgba(217, 43, 123, 0.08);
+    color: #D92B7B;
+}
+
+body .setup-container .upload-btn:hover {
+    border-color: #D92B7B;
+    background: #D92B7B;
+    color: #FFFFFF;
+}
+
+body[data-theme="dark"] .setup-container .photo-circle {
+    background: radial-gradient(circle at 35% 30%, rgba(217, 43, 123, 0.22) 0%, rgba(74, 28, 107, 0.35) 100%);
+    color: #F6C9DE;
+}
+
+body[data-theme="dark"] .setup-container #photoPlus {
+    color: #F6C9DE;
+}
+
+body[data-theme="dark"] .setup-container .photo-meta h3 {
+    color: #FFFDF9;
+}
+
+body[data-theme="dark"] .setup-container .upload-btn {
+    border-color: #D92B7B;
+    background: #D92B7B;
+    color: #FFFDF9;
+}
+
+/* =========================================
+   PROFILE RICHNESS — layered canvas, jaali edges, accents
+   Faint blush-lavender glow behind the hero, Pakistani jaali lattice
+   at 4–7% along the side margins (faded toward the form), plum →
+   magenta → gold accent bars on the cards, gold-tinted hairlines and a
+   thin gold-and-plum divider under the hero.
+   ========================================= */
+
+body {
+    /* 8-point star jaali tile: plum lines + gold rosette, very low alpha. */
+    --pf-jaali: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke-width='1.2'%3E%3Cg stroke='%234A1C6B' stroke-opacity='0.07'%3E%3Crect x='16' y='16' width='40' height='40'/%3E%3Crect x='16' y='16' width='40' height='40' transform='rotate(45 36 36)'/%3E%3Cpath d='M0 0L16 16M72 0L56 16M0 72L16 56M72 72L56 56M36 0V8M36 64V72M0 36H8M64 36H72'/%3E%3C/g%3E%3Ccircle cx='36' cy='36' r='7' stroke='%23E9B84C' stroke-opacity='0.12'/%3E%3Ccircle cx='0' cy='0' r='5' stroke='%23E9B84C' stroke-opacity='0.1'/%3E%3Ccircle cx='72' cy='0' r='5' stroke='%23E9B84C' stroke-opacity='0.1'/%3E%3Ccircle cx='0' cy='72' r='5' stroke='%23E9B84C' stroke-opacity='0.1'/%3E%3Ccircle cx='72' cy='72' r='5' stroke='%23E9B84C' stroke-opacity='0.1'/%3E%3C/g%3E%3C/svg%3E");
+    --pf-jaali-opacity: 0.85;
+    --pf-glow: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(246, 214, 230, 0.55) 0%, rgba(235, 224, 250, 0.35) 45%, rgba(255, 253, 249, 0) 75%);
+    --pf-accent-bar: linear-gradient(90deg, #4A1C6B 0%, #D92B7B 55%, #E9B84C 100%);
+    --pf-card-rim: rgba(233, 184, 76, 0.3);
+    --pf-card-shadow: 0 1px 2px rgba(74, 28, 107, 0.05), 0 18px 40px -22px rgba(74, 28, 107, 0.28);
+}
+
+body[data-theme="dark"] {
+    --pf-jaali-opacity: 0.6;
+    --pf-glow: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(217, 43, 123, 0.16) 0%, rgba(74, 28, 107, 0.2) 45%, rgba(22, 11, 30, 0) 75%);
+    --pf-card-rim: rgba(233, 184, 76, 0.22);
+    --pf-card-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 18px 40px -22px rgba(0, 0, 0, 0.8);
+}
+
+/* Blush-lavender glow behind the hero banner. */
+body .setup-page {
+    background: var(--pf-glow) top center / 100% 720px no-repeat;
+}
+
+/* Jaali lattice bands in the side margins, fading toward the form.
+   Fixed so they stay put while the form scrolls; never over the form. */
+body .setup-page::before,
+body .setup-page::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    z-index: -1;
+    width: clamp(0px, calc((100vw - 880px) / 2 - 32px), 300px);
+    background: var(--pf-jaali) 0 0 / 72px 72px repeat;
+    opacity: var(--pf-jaali-opacity);
+    pointer-events: none;
+}
+
+body .setup-page::before {
+    left: 0;
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 45%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0%, #000 45%, transparent 100%);
+}
+
+body .setup-page::after {
+    right: 0;
+    background-position: 100% 0;
+    -webkit-mask-image: linear-gradient(270deg, #000 0%, #000 45%, transparent 100%);
+    mask-image: linear-gradient(270deg, #000 0%, #000 45%, transparent 100%);
+}
+
+/* ---- Cards: gold-tinted hairline, plum shadow, crisp accent bar ---- */
+body .setup-container .progress-card,
+body .setup-container .form-card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--pf-card-rim);
+    box-shadow: var(--pf-card-shadow);
+}
+
+body .setup-container .form-card::before,
+body .setup-container .progress-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: auto;
+    height: 3px;
+    background: var(--pf-accent-bar);
+}
+
+body .setup-container .progress-card {
+    padding-top: 19px;
+}
+
+/* ---- Gold & plum heritage divider under the hero ---- */
+.pf-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 0 auto 18px;
+    width: min(420px, 70%);
+}
+
+.pf-divider::before,
+.pf-divider::after {
+    content: "";
+    flex: 1 1 auto;
+    height: 1px;
+}
+
+.pf-divider::before {
+    background: linear-gradient(90deg, rgba(233, 184, 76, 0) 0%, #E9B84C 60%, #4A1C6B 100%);
+}
+
+.pf-divider::after {
+    background: linear-gradient(90deg, #4A1C6B 0%, #E9B84C 40%, rgba(233, 184, 76, 0) 100%);
+}
+
+.pf-divider-gem {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border: 1px solid #E9B84C;
+    background: #D92B7B;
+    transform: rotate(45deg);
+    box-shadow: 0 0 0 3px rgba(233, 184, 76, 0.16);
+}
+
+body[data-theme="dark"] .pf-divider::before {
+    background: linear-gradient(90deg, rgba(233, 184, 76, 0) 0%, #E9B84C 60%, rgba(243, 232, 250, 0.6) 100%);
+}
+
+body[data-theme="dark"] .pf-divider::after {
+    background: linear-gradient(90deg, rgba(243, 232, 250, 0.6) 0%, #E9B84C 40%, rgba(233, 184, 76, 0) 100%);
+}
+
+/* The hero's own bottom gap is taken over by the divider. */
+body .setup-container .desi-banner {
+    margin-bottom: 18px;
+}
+
+@media (max-width: 640px) {
+    .pf-divider {
+        width: 80%;
+        margin-bottom: 18px;
+    }
+}
