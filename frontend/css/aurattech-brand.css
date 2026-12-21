@@ -1885,3 +1885,177 @@ body[data-theme="dark"] .portal-footer-subscribe-note {
         transition: none;
     }
 }
+
+/* =========================================================
+   PORTAL SIDEBAR LOCKUP, NAVIGATION & PAGE TITLE
+   Alumni and Admin pages alike: one AuratTech lockup at the top of
+   the deep-plum sidebar (transparent butterfly mark, bold magenta
+   wordmark, gold-to-plum divider, light-gold "ALUMNI NETWORK" or
+   "ADMIN PANEL"), one consistent navigation style, and a plain
+   deep-plum page title in the top bar.
+   ========================================================= */
+
+body:has(> .portal-site-footer) .sidebar .brand-logo {
+    display: flex;
+    justify-content: center;
+    margin: 0 0 22px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid rgba(233, 184, 76, 0.16);
+    text-decoration: none;
+}
+
+body:has(> .portal-site-footer) .sidebar .aurattech-brand-lockup {
+    gap: 14px;
+}
+
+body:has(> .portal-site-footer) .sidebar .aurattech-brand-left {
+    padding: 0;
+    border-radius: 0;
+    background: none;
+}
+
+/* Lift the purple half of the mark off the deep-plum sidebar. */
+body:has(> .portal-site-footer) .sidebar .aurattech-brand-emblem {
+    width: 50px;
+    height: 48px;
+    filter: brightness(1.3) saturate(1.15) drop-shadow(0 0 1px rgba(255, 253, 249, 0.85)) drop-shadow(0 4px 10px rgba(217, 43, 123, 0.25));
+}
+
+body:has(> .portal-site-footer) .sidebar .aurattech-brand-wordmark {
+    margin-top: 6px;
+    background: linear-gradient(90deg, #F04D97 0%, #FF8BBE 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+}
+
+body:has(> .portal-site-footer) .sidebar .aurattech-brand-divider {
+    display: block;
+    min-height: 58px;
+    background: linear-gradient(180deg, #E9B84C 0%, rgba(233, 184, 76, 0.55) 45%, rgba(155, 92, 190, 0.6) 100%);
+}
+
+body:has(> .portal-site-footer) .sidebar .aurattech-brand-network {
+    gap: 5px;
+    color: #F6DFA6;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.24em;
+}
+
+body:has(> .portal-site-footer) .sidebar .aurattech-brand-network span:first-child {
+    color: #FFFDF9;
+}
+
+/* Mobile top-bar lockup (shown only where the sidebar is hidden). */
+body:has(> .portal-site-footer) .mobile-brand .aurattech-brand-left {
+    padding: 0;
+    border-radius: 0;
+    background: none;
+}
+
+body:has(> .portal-site-footer) .mobile-brand .aurattech-brand-divider {
+    display: block;
+    background: linear-gradient(180deg, #E9B84C 0%, rgba(59, 18, 82, 0.45) 100%);
+}
+
+body:has(> .portal-site-footer) .mobile-brand .aurattech-brand-network {
+    color: #3B1252;
+}
+
+body[data-theme="dark"]:has(> .portal-site-footer) .mobile-brand .aurattech-brand-network {
+    color: #F3E8FA;
+}
+
+/* ---- Navigation: one style on every page ---- */
+body:has(> .portal-site-footer) .sidebar .sidebar-label {
+    margin: 0 0 12px 14px;
+    color: #E9B84C;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+}
+
+body:has(> .portal-site-footer) .sidebar .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 46px;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: transparent;
+    box-shadow: none;
+    color: rgba(255, 253, 249, 0.82);
+    font-size: 12.5px;
+    line-height: 1.3;
+    font-weight: 600;
+    text-align: left;
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+body:has(> .portal-site-footer) .sidebar .nav-link:hover,
+body:has(> .portal-site-footer) .sidebar .nav-link:focus-visible {
+    border-color: rgba(233, 184, 76, 0.22);
+    background: rgba(255, 253, 249, 0.07);
+    color: #FFFDF9;
+}
+
+body:has(> .portal-site-footer) .sidebar .nav-link.active {
+    border-color: rgba(233, 184, 76, 0.35);
+    background: linear-gradient(100deg, #D92B7B 0%, #B91D73 100%);
+    color: #FFFFFF;
+    font-weight: 700;
+    box-shadow: 0 10px 22px -12px rgba(217, 43, 123, 0.8);
+}
+
+body:has(> .portal-site-footer) .sidebar .nav-link:focus-visible {
+    outline: 2px solid #E9B84C;
+    outline-offset: 2px;
+}
+
+/* Consistent icon cell: same size, gold glyph, white when active. */
+body:has(> .portal-site-footer) .sidebar .nav-icon {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+    background: rgba(233, 184, 76, 0.1);
+    color: #E9B84C;
+    font-size: 13px;
+    line-height: 1;
+}
+
+body:has(> .portal-site-footer) .sidebar .nav-link.active .nav-icon {
+    background: rgba(255, 253, 249, 0.18);
+    color: #FFFFFF;
+}
+
+/* ---- Top bar: plain deep-plum page title, no prefix ---- */
+body:has(> .portal-site-footer) .breadcrumb {
+    gap: 0;
+}
+
+body:has(> .portal-site-footer) .breadcrumb strong {
+    color: #3B1252;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.1px;
+}
+
+body[data-theme="dark"]:has(> .portal-site-footer) .breadcrumb strong {
+    color: #FFFDF9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body:has(> .portal-site-footer) .sidebar .nav-link {
+        transition: none;
+    }
+}
