@@ -4107,7 +4107,7 @@ html body:has(> .portal-site-footer) .welcome-banner {
     color: #04051F;
     background:
         var(--hero-scrim),
-        url("/assets/images/hero-banner.jpg") right 0 top 22% / cover no-repeat,
+        url("/assets/images/hero-banner.png") right 0 top 22% / cover no-repeat,
         #F7F7F0;
 }
 
@@ -4116,7 +4116,7 @@ html body[data-theme="dark"]:has(> .portal-site-footer) .welcome-banner {
     color: #FFFFFF;
     background:
         var(--hero-scrim),
-        url("/assets/images/hero-banner.jpg") right 0 top 22% / cover no-repeat,
+        url("/assets/images/hero-banner.png") right 0 top 22% / cover no-repeat,
         #04051F;
 }
 
