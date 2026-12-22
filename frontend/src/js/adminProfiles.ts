@@ -23,6 +23,12 @@ const tableBody = document.getElementById("alumniMasterTableBody");
 const message = document.getElementById("adminMessage");
 let latestRecords: AdminProfile[] = [];
 
+const BIO_PREVIEW_LENGTH = 140;
+
+function isRejected(profile: { approval_status?: string | null }) {
+    return String(profile.approval_status ?? "").trim().toLowerCase() === "rejected";
+}
+
 function escapeHtml(value: unknown) {
     return String(value ?? "")
         .replace(/&/g, "&amp;")
@@ -30,6 +36,13 @@ function escapeHtml(value: unknown) {
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
+}
+
+function bioMarkup(bio: string | null) {
+    const text = (bio || "").trim();
+    if (!text) return "—";
+    if (text.length <= BIO_PREVIEW_LENGTH) return escapeHtml(text);
+    return `<span class="admin-bio-text">${escapeHtml(text)}</span><button type="button" class="admin-bio-more" data-bio-toggle aria-expanded="false">Read More</button>`;
 }
 
 async function renderApplicants() {
@@ -48,6 +61,7 @@ async function renderApplicants() {
 
     const privateById = new Map(((privateResult.data || []) as PrivateProfile[]).map(profile => [profile.id, profile]));
     const records = ((profileResult.data || []) as Omit<AdminProfile, "email" | "participant_id" | "resume_path">[])
+        .filter(profile => !isRejected(profile))
         .map(profile => {
             const privateProfile = privateById.get(profile.id);
             return {
@@ -66,13 +80,13 @@ async function renderApplicants() {
             profile.cluster, profile.city, profile.education, profile.skills?.join(", "),
             profile.work_mode, profile.bio, profile.linkedin_url, profile.github_url, profile.approval_status
         ].join(" ").toLowerCase();
-        return (status === "all" || profile.approval_status === status) && searchText.includes(query);
+        return (status === "all" || profile.approval_status?.toLowerCase() === status) && searchText.includes(query);
     });
 
-    const counts = (value: string) => records.filter(profile => profile.approval_status === value).length;
+    const counts = (value: string) => records.filter(profile => profile.approval_status?.toLowerCase() === value).length;
     const summary = document.getElementById("applicantSummary");
     if (summary) {
-        summary.textContent = `${counts("pending")} pending · ${counts("approved")} approved · ${counts("rejected")} rejected · Showing ${filtered.length} of ${records.length} alumni records`;
+        summary.textContent = `${counts("pending")} pending · ${counts("approved")} approved · Showing ${filtered.length} of ${records.length} alumni records`;
     }
     if (!filtered.length) {
         tableBody.innerHTML = `<tr><td class="admin-table-empty" colspan="15">${records.length ? "No records match these filters." : "No alumni registrations have been submitted yet."}</td></tr>`;
@@ -88,7 +102,7 @@ async function renderApplicants() {
             <td>${escapeHtml(profile.education)}</td>
             <td>${escapeHtml(profile.skills?.join(", "))}</td>
             <td>${escapeHtml(profile.work_mode)}</td>
-            <td class="admin-table-bio">${escapeHtml(profile.bio)}</td>
+            <td class="admin-table-bio">${bioMarkup(profile.bio)}</td>
             <td>${profile.resume_path ? `<button type="button" data-resume-path="${escapeHtml(profile.resume_path)}">Open resume</button>` : "—"}</td>
             <td>${escapeHtml(profile.linkedin_url)}</td>
             <td>${escapeHtml(profile.github_url)}</td>
@@ -129,6 +143,14 @@ document.getElementById("alumniStatusFilter")?.addEventListener("change", () => 
 tableBody?.addEventListener("click", async event => {
     const target = event.target;
     if (!(target instanceof Element)) return;
+    const bioToggle = target.closest<HTMLButtonElement>("[data-bio-toggle]");
+    if (bioToggle) {
+        const expanded = bioToggle.getAttribute("aria-expanded") !== "true";
+        bioToggle.setAttribute("aria-expanded", String(expanded));
+        bioToggle.textContent = expanded ? "Show Less" : "Read More";
+        bioToggle.closest(".admin-table-bio")?.classList.toggle("is-expanded", expanded);
+        return;
+    }
     const actionButton = target.closest<HTMLButtonElement>("[data-profile-action]");
     if (actionButton) {
         actionButton.disabled = true;

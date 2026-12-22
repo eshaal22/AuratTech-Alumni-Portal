@@ -3999,3 +3999,94 @@ html body[data-theme="dark"]:has(> .portal-site-footer) :is(.opp-card, .thread-c
 html body[data-theme="dark"]:has(> .portal-site-footer) :is(.opp-card .opp-meta, .opp-card .opp-summary, .thread-body, .opp-results-count) {
     color: #D9D2E6;
 }
+
+/* =========================================================
+   ALUMNI MASTER RECORDS — visible grid lines, room, bio Read More
+   ========================================================= */
+
+body .feature-panel[data-admin-panel="accounts"] {
+    --aq-grid: rgba(88, 51, 138, 0.16);
+}
+
+body[data-theme="dark"] .feature-panel[data-admin-panel="accounts"] {
+    --aq-grid: rgba(232, 52, 136, 0.22);
+}
+
+html body .feature-panel[data-admin-panel="accounts"] .admin-master-table {
+    table-layout: auto;
+    width: max-content;
+    min-width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+html body .feature-panel[data-admin-panel="accounts"] .admin-master-table td {
+    min-width: 110px;
+    max-width: 240px;
+    overflow-wrap: anywhere;
+}
+
+html body .feature-panel[data-admin-panel="accounts"] .admin-master-table :is(th, td) {
+    padding: 16px 20px;
+    border-right: 1px solid var(--aq-grid);
+    border-bottom: 1px solid var(--aq-grid);
+    vertical-align: top;
+}
+
+html body .feature-panel[data-admin-panel="accounts"] .admin-master-table :is(th, td):last-child {
+    border-right: 0;
+}
+
+html body .feature-panel[data-admin-panel="accounts"] .admin-master-table th {
+    border-bottom-color: rgba(88, 51, 138, 0.28);
+    white-space: nowrap;
+}
+
+body[data-theme="dark"] .feature-panel[data-admin-panel="accounts"] .admin-master-table th {
+    border-bottom-color: rgba(255, 194, 26, 0.3);
+}
+
+html body .feature-panel[data-admin-panel="accounts"] .admin-master-table .admin-table-bio {
+    min-width: 240px;
+    max-width: 300px;
+    line-height: 1.6;
+}
+
+html body .feature-panel[data-admin-panel="accounts"] .admin-bio-text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+}
+
+html body .feature-panel[data-admin-panel="accounts"] .admin-table-bio.is-expanded .admin-bio-text {
+    display: block;
+    -webkit-line-clamp: unset;
+    line-clamp: none;
+    overflow: visible;
+}
+
+html body .feature-panel[data-admin-panel="accounts"] .admin-master-table .admin-bio-more {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 0;
+    min-height: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    color: #58338A;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+html body .feature-panel[data-admin-panel="accounts"] .admin-master-table .admin-bio-more::before { content: "["; }
+html body .feature-panel[data-admin-panel="accounts"] .admin-master-table .admin-bio-more::after { content: "]"; }
+
+body[data-theme="dark"] .feature-panel[data-admin-panel="accounts"] .admin-master-table .admin-bio-more {
+    color: #F1C3EC;
+}
