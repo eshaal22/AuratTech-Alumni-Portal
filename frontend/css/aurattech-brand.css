@@ -3350,8 +3350,10 @@ html body .welcome-art .art-card small {
 
 /* =========================================================
    FRAMELESS LOGO LOCKUP — one lockup everywhere
-   Emblem over a lowercase "aurat"(pink) "tech"(purple) wordmark.
-   No box, card, filter, divider or "ALUMNI NETWORK" text.
+   Emblem + lowercase "aurat"(pink) "tech"(purple) wordmark, a thin
+   divider and stacked "ALUMNI / NETWORK". No box, card or filter.
+   Dark surfaces (purple panels, sidebar, dark theme): white text.
+   Light surfaces (Paper top bar, light footer, setup/approval): Purple.
    ========================================================= */
 
 html body :is(.welcome-section, .brand-panel, .sidebar, .mobile-brand, .top-bar, .setup-container, .portal-site-footer, .brand, .logo-area) .aurattech-brand-lockup.aurattech-brand-lockup {
@@ -3413,7 +3415,44 @@ html body .aurattech-brand-lockup .aurattech-wm-tech {
     -webkit-text-fill-color: #6C2A8A;
 }
 
-/* Dark surfaces: lighter purple "tech". */
+html body .aurattech-brand-lockup .aurattech-brand-divider.aurattech-brand-divider {
+    display: block;
+    align-self: stretch;
+    flex: 0 0 1px;
+    width: 1px;
+    min-height: 46px;
+    background: rgba(88, 51, 138, 0.28);
+}
+
+html body .aurattech-brand-lockup .aurattech-brand-network.aurattech-brand-network {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: #58338A;
+    font-family: var(--at-font-body, 'DM Sans', sans-serif);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    line-height: 1.3;
+    text-shadow: none;
+}
+
+html body :is(.welcome-section, .brand-panel, .sidebar, .mobile-brand, .top-bar, .setup-container, .portal-site-footer) .aurattech-brand-lockup .aurattech-brand-network.aurattech-brand-network span:nth-child(n) {
+    color: inherit;
+    letter-spacing: inherit;
+}
+
+/* Dark surfaces: white "ALUMNI NETWORK", translucent white divider,
+   lighter purple "tech". */
+html body :is(.welcome-section, .brand-panel, .sidebar) .aurattech-brand-lockup .aurattech-brand-network.aurattech-brand-network,
+html body[data-theme="dark"] .aurattech-brand-lockup .aurattech-brand-network.aurattech-brand-network {
+    color: #FFFFFF;
+}
+
+html body :is(.welcome-section, .brand-panel, .sidebar) .aurattech-brand-lockup .aurattech-brand-divider.aurattech-brand-divider,
+html body[data-theme="dark"] .aurattech-brand-lockup .aurattech-brand-divider.aurattech-brand-divider {
+    background: rgba(255, 255, 255, 0.35);
+}
 
 html body :is(.welcome-section, .brand-panel, .sidebar) .aurattech-brand-lockup .aurattech-wm-tech,
 html body[data-theme="dark"] .aurattech-brand-lockup .aurattech-wm-tech {
@@ -3443,6 +3482,15 @@ html body :is(.mobile-brand, .portal-site-footer) .aurattech-brand-lockup .aurat
 
 html body :is(.mobile-brand, .portal-site-footer) .aurattech-brand-lockup .aurattech-brand-wordmark.aurattech-brand-wordmark {
     font-size: 12.5px;
+}
+
+html body :is(.mobile-brand, .portal-site-footer) .aurattech-brand-lockup .aurattech-brand-divider.aurattech-brand-divider {
+    min-height: 36px;
+}
+
+html body :is(.mobile-brand, .portal-site-footer) .aurattech-brand-lockup .aurattech-brand-network.aurattech-brand-network {
+    font-size: 7.5px;
+    gap: 3px;
 }
 
 /* Footer: show the lockup (the old footer hid its logo image). */
@@ -3794,4 +3842,160 @@ html body .at-ai-root {
 html body .portal-site-footer .portal-footer-brand > :not(.portal-footer-logo)::before {
     content: none;
     display: none;
+}
+
+/* =========================================================
+   FILTER BAR — opportunities toolbar room and controls
+   ========================================================= */
+
+html body:has(> .portal-site-footer) .opp-toolbar {
+    gap: 20px;
+    border-radius: 22px;
+    border: 1px solid var(--polish-line);
+    box-shadow: var(--polish-shadow);
+}
+
+html body:has(> .portal-site-footer) .opp-filter-tabs {
+    gap: 10px;
+    row-gap: 12px;
+}
+
+html body:has(> .portal-site-footer) .opp-filter-btn {
+    min-height: 38px;
+    padding: 8px 16px;
+}
+
+html body:has(> .portal-site-footer) .opp-results-count {
+    flex: none;
+    padding-left: 8px;
+    font-size: 12px;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+html body:has(> .portal-site-footer) .opp-controls-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 14px;
+}
+
+html body:has(> .portal-site-footer) :is(.opp-skill-row, .opp-skill-input-row, .opp-selected-skills, .opp-skill-suggestions) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 12px;
+}
+
+html body:has(> .portal-site-footer) :is(.opp-skill-add, .opp-clear-filters) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 18px;
+    border-radius: 999px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+html body:has(> .portal-site-footer) .opp-clear-filters {
+    border: 1.5px solid #58338A;
+    background: transparent;
+    color: #58338A;
+    cursor: pointer;
+}
+
+html body[data-theme="dark"]:has(> .portal-site-footer) .opp-clear-filters {
+    border-color: #F1C3EC;
+    color: #F1C3EC;
+}
+
+/* Opportunity card: space before metadata, chips and the CTA. */
+html body:has(> .portal-site-footer) .opp-card .opp-meta {
+    margin-top: 2px;
+    line-height: 1.5;
+}
+
+html body:has(> .portal-site-footer) .opp-card :is(.opp-type-tag, .event-live-badge) {
+    margin-right: 6px;
+}
+
+html body:has(> .portal-site-footer) .opp-card .opp-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 18px;
+}
+
+/* =========================================================
+   FORUM & MEETUP CARDS — vertical rhythm
+   ========================================================= */
+
+html body:has(> .portal-site-footer) .hub-card .thread-header {
+    margin-bottom: 16px;
+}
+
+html body:has(> .portal-site-footer) .hub-card .thread-body {
+    margin: 0 0 16px;
+    line-height: 1.7;
+}
+
+html body:has(> .portal-site-footer) .hub-card :is(.thread-tags, .hub-meta-row) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    margin: 0 0 16px;
+}
+
+html body:has(> .portal-site-footer) :is(.hub-reply-list, .replies-box) {
+    display: grid;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+html body:has(> .portal-site-footer) .reply-item {
+    padding: 14px 16px;
+    border: 1px solid var(--polish-line);
+    border-radius: 16px;
+    background: #F7F7F0;
+    line-height: 1.6;
+}
+
+html body[data-theme="dark"]:has(> .portal-site-footer) .reply-item {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+html body:has(> .portal-site-footer) .hub-reply {
+    gap: 12px;
+}
+
+html body:has(> .portal-site-footer) .hub-reply-content {
+    line-height: 1.6;
+}
+
+html body:has(> .portal-site-footer) :is(.hub-card-actions, .thread-footer) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--polish-line);
+}
+
+html body:has(> .portal-site-footer) .hub-reply-form-row {
+    gap: 10px;
+    margin-top: 14px;
+}
+
+/* Dark mode: deep surfaces with crisp text. */
+html body[data-theme="dark"]:has(> .portal-site-footer) :is(.opp-card, .thread-card, .opp-toolbar, .filter-card) {
+    background-color: #0E1030;
+    color: #F7F7F0;
+}
+
+html body[data-theme="dark"]:has(> .portal-site-footer) :is(.opp-card .opp-meta, .opp-card .opp-summary, .thread-body, .opp-results-count) {
+    color: #D9D2E6;
 }
