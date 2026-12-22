@@ -20,6 +20,7 @@ import {
     pinnedBadge,
     verifiedAdminIds
 } from "../lib/adminReplies";
+import { showToast, skeletonCards } from "../utils/feedback";
 
 void routeGuard;
 
@@ -180,8 +181,9 @@ function setText(id: string, text: string) {
     if (element) element.textContent = text;
 }
 
-function flash(text: string) {
+function flash(text: string, tone: "success" | "error" = "success") {
     setText("hubMessage", text);
+    showToast(text, tone);
     if (text) window.setTimeout(() => setText("hubMessage", ""), 5000);
 }
 
@@ -234,7 +236,14 @@ async function loadUser() {
         "Alumni Member";
 }
 
+let firstLoad = true;
+
 async function loadCommunity() {
+    if (firstLoad) {
+        firstLoad = false;
+        if (threadPanel) threadPanel.innerHTML = skeletonCards(3, "is-thread");
+        if (safetyPanel) safetyPanel.innerHTML = skeletonCards(3, "is-review");
+    }
     const columns = "id, type, created_by, title, body, status, metadata, created_at";
     const [threadResult, replyResult, safetyResult] = await Promise.all([
         supabase.from("portal_content").select(columns)
@@ -591,6 +600,7 @@ function renderAll() {
 }
 
 function renderActive() {
+    renderFilterPills();
     const query = (searchInput?.value || "").trim().toLowerCase();
     const filter = filterSelect?.value || "all";
     const sort = sortSelect?.value || "newest";
@@ -644,6 +654,25 @@ function renderActive() {
         ? loadError
         : `Showing ${shown} of ${total} ${noun}${samples ? ` (including ${samples} sample${samples === 1 ? "" : "s"})` : ""}`);
 }
+
+/** Quick filter pills that mirror the topic / rating dropdown. */
+function renderFilterPills() {
+    const container = document.getElementById("hubFilterPills");
+    if (!container || !filterSelect) return;
+    const current = filterSelect.value || "all";
+    container.innerHTML = Array.from(filterSelect.options).map(option => `
+        <button type="button" class="filter-pill${option.value === current ? " is-active" : ""}" data-filter-pill="${escapeHtml(option.value)}" aria-pressed="${option.value === current}">${escapeHtml(option.textContent || option.value)}</button>
+    `).join("");
+}
+
+document.getElementById("hubFilterPills")?.addEventListener("click", event => {
+    const target = event.target;
+    if (!(target instanceof Element) || !filterSelect) return;
+    const pill = target.closest<HTMLButtonElement>("[data-filter-pill]");
+    if (!pill) return;
+    filterSelect.value = pill.dataset.filterPill || "all";
+    renderActive();
+});
 
 function fillSelect(select: HTMLSelectElement | null, options: [string, string][]) {
     if (!select) return;
@@ -925,7 +954,7 @@ async function handleCardClick(event: Event) {
             : await supabase.from("portal_reactions").insert({ content_id: thread.id, user_id: currentUserId });
         if (error) {
             like.disabled = false;
-            flash(error.message);
+            flash(error.message, "error");
             return;
         }
         await loadCommunity();
@@ -946,7 +975,7 @@ async function handleCardClick(event: Event) {
             solvedToggle.disabled = false;
             flash(error.code === "42501"
                 ? "Questions can't be marked as solved yet. An admin needs to apply the latest database rules (supabase/setup.sql)."
-                : error.message);
+                : error.message, "error");
             return;
         }
         await loadCommunity();
@@ -967,7 +996,7 @@ async function handleCardClick(event: Event) {
             flash("Thank you. An admin will review this post.");
         } catch (error) {
             report.disabled = false;
-            flash(error instanceof Error ? error.message : "Could not submit the report.");
+            flash(error instanceof Error ? error.message : "Could not submit the report.", "error");
         }
     }
 }
@@ -1028,7 +1057,7 @@ threadPanel?.addEventListener("submit", async event => {
     }
 
     if (!currentUserId) {
-        flash("Sign in again to reply.");
+        flash("Sign in again to reply.", "error");
         return;
     }
     const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]');
@@ -1043,7 +1072,7 @@ threadPanel?.addEventListener("submit", async event => {
     }).select("id, created_at").single();
     if (submit) submit.disabled = false;
     if (error) {
-        flash(error.message);
+        flash(error.message, "error");
         return;
     }
     // Show the new reply straight away instead of waiting for a full reload.

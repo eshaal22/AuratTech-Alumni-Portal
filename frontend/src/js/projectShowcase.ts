@@ -3,6 +3,7 @@ import { escapeHtml, hydratePortalHeader, safeHttpUrl } from "../lib/portalData"
 import { routeGuard } from "../lib/routeGuard";
 import { isSampleId, SAMPLE_PROJECTS, shouldShowSamples } from "../lib/sampleContent";
 import { createSkillTagInput, toSkillList } from "../components/skillTagInput";
+import { showToast, skeletonCards } from "../utils/feedback";
 
 void routeGuard;
 
@@ -34,6 +35,44 @@ let approvedProjects: ProjectRow[] = [];
 let myProjects: ProjectRow[] = [];
 let activeTab: ProjectTab = "approved";
 let approvedError = "";
+/** Cluster (1–5) of each project author, from their approved profile. */
+let authorClusters = new Map<string, string>();
+let activeCluster = "";
+const CLUSTERS = ["1", "2", "3", "4", "5"];
+/** Hosts accepted for the code repository link. */
+const REPO_HOSTS = ["github.com", "gitlab.com", "bitbucket.org", "huggingface.co"];
+
+/** A repository link must be HTTPS on a known code host and point at a repo, not just the site. */
+function validRepoLink(value: string): string {
+    const safe = safeHttpUrl(value);
+    if (!safe) return "";
+    try {
+        const url = new URL(safe);
+        const host = url.hostname.replace(/^www\./, "").toLowerCase();
+        const hasPath = url.pathname.split("/").filter(Boolean).length >= 1;
+        return url.protocol === "https:" && REPO_HOSTS.includes(host) && hasPath ? safe : "";
+    } catch {
+        return "";
+    }
+}
+
+function renderClusterPills() {
+    const container = byId("projectClusterPills");
+    if (!container) return;
+    const options: [string, string][] = [["", "All clusters"], ...CLUSTERS.map(c => [c, `Cluster ${c}`] as [string, string])];
+    container.innerHTML = options.map(([value, label]) => `
+        <button type="button" class="filter-pill${value === activeCluster ? " is-active" : ""}" data-cluster-pill="${value}" aria-pressed="${value === activeCluster}">${label}</button>
+    `).join("");
+}
+
+byId("projectClusterPills")?.addEventListener("click", event => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const pill = target.closest<HTMLButtonElement>("[data-cluster-pill]");
+    if (!pill) return;
+    activeCluster = pill.dataset.clusterPill || "";
+    renderActiveTab();
+});
 let myError = "";
 
 function byId<T extends HTMLElement>(id: string): T | null {
@@ -85,7 +124,7 @@ async function loadUser() {
 function projectCard(project: ProjectRow): string {
     const author = metadataText(project, "author_name") || "AuratTech Alumna";
     const liveLink = safeHttpUrl(metadataText(project, "live_link"));
-    const githubLink = safeHttpUrl(metadataText(project, "github_link"));
+    const githubLink = validRepoLink(metadataText(project, "github_link"));
     const cover = safeHttpUrl(metadataText(project, "cover_image_url"));
     const tags = techTags(project);
     const status = STATUS_LABELS[project.status] ? project.status : "pending";
@@ -138,6 +177,7 @@ function projectCard(project: ProjectRow): string {
 
 function matchesFilters(project: ProjectRow, search: string, skill: string): boolean {
     const tags = techTags(project);
+    if (activeCluster && authorClusters.get(project.created_by) !== activeCluster) return false;
     if (skill && !tags.some(tag => tag.toLowerCase() === skill)) return false;
     if (!search) return true;
     const haystack = [
@@ -183,12 +223,12 @@ function renderList(
     const search = (byId<HTMLInputElement>("projectSearch")?.value || "").trim().toLowerCase();
     const skill = byId<HTMLSelectElement>("projectSkillFilter")?.value || "";
     const filtered = projects.filter(project => matchesFilters(project, search, skill));
-    const filtering = Boolean(search || skill);
+    const filtering = Boolean(search || skill || activeCluster);
 
     if (!projects.length) {
         container.innerHTML = `<p class="project-empty">${escapeHtml(emptyText)}</p>`;
     } else if (!filtered.length) {
-        container.innerHTML = '<p class="project-empty">No projects match your search or skill filter.</p>';
+        container.innerHTML = '<p class="project-empty">No projects match these filters yet. Try another cluster or skill.</p>';
     } else {
         container.innerHTML = filtered.map(projectCard).join("");
     }
@@ -198,6 +238,7 @@ function renderList(
 }
 
 function renderActiveTab() {
+    renderClusterPills();
     if (activeTab === "approved") {
         renderList("projectList", "approvedResultsNote", galleryProjects(), approvedError, "No approved projects are in the showcase yet.");
     } else {
@@ -212,6 +253,8 @@ function renderActiveTab() {
 }
 
 async function loadProjects() {
+    const gallery = byId("projectList");
+    if (gallery && !approvedProjects.length) gallery.innerHTML = skeletonCards(3, "is-project");
     const approvedResult = await supabase
         .from("portal_content")
         .select(PROJECT_COLUMNS)
@@ -220,6 +263,13 @@ async function loadProjects() {
         .order("created_at", { ascending: false });
     approvedError = approvedResult.error?.message || "";
     approvedProjects = (approvedResult.data || []) as ProjectRow[];
+    const authorIds = [...new Set(approvedProjects.map(project => project.created_by))].filter(Boolean);
+    if (authorIds.length) {
+        const { data: clusterRows } = await supabase.from("profiles").select("id, cluster").in("id", authorIds);
+        authorClusters = new Map(((clusterRows || []) as { id: string; cluster: string | null }[])
+            .map(row => [row.id, String(row.cluster || "").match(/[1-5]/)?.[0] || ""] as [string, string])
+            .filter(([, cluster]) => Boolean(cluster)));
+    }
 
     if (currentUserId) {
         const ownResult = await supabase
@@ -400,8 +450,12 @@ form?.addEventListener("submit", async event => {
         setFormMessage("Add a title, description, at least one skill, and at least one project link.");
         return;
     }
-    if ([liveLink, githubLink, cover].some(link => link && !safeHttpUrl(link))) {
-        setFormMessage("Use valid HTTP or HTTPS URLs.");
+    if ([liveLink, cover].some(link => link && !safeHttpUrl(link))) {
+        setFormMessage("Use a full web address that starts with https:// for the demo link and cover image.");
+        return;
+    }
+    if (githubLink && !validRepoLink(githubLink)) {
+        setFormMessage("Use your repository's https:// link on GitHub, GitLab, Bitbucket or Hugging Face, for example https://github.com/you/project.");
         return;
     }
     if (!currentUserId) {
@@ -448,8 +502,10 @@ form?.addEventListener("submit", async event => {
         await loadProjects();
         if (keepApproved) {
             flashPageMessage("Project updated successfully!");
+            showToast("Project updated.");
         } else {
             flashPageMessage("Changes saved! Your project is pending Admin approval.");
+            showToast("Changes saved. An admin will review them soon.");
             selectTab("mine");
         }
         return;
@@ -472,6 +528,7 @@ form?.addEventListener("submit", async event => {
     await loadProjects();
     selectTab("mine");
     flashPageMessage("Project submitted! It is pending Admin approval.");
+    showToast("Project submitted. An admin will review it soon.");
 });
 
 void (async () => {

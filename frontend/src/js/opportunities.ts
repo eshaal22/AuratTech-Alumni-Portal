@@ -2,6 +2,7 @@ import { supabase } from "../lib/supabaseClient";
 import { routeGuard } from "../lib/routeGuard";
 import { escapeHtml, formatDate, hydratePortalHeader, PortalContent, safeHttpUrl } from "../lib/portalData";
 import { MatchProfile, scoreMatch } from "../utils/aiHelpers";
+import { showToast } from "../utils/feedback";
 import { OpportunityDetail, openOpportunityDetail } from "../components/opportunityDetail";
 
 void routeGuard;
@@ -58,10 +59,27 @@ function appendOpportunity(item: PortalContent) {
     card.dataset.skills = skills.join("|");
     card.dataset.link = link;
     card.innerHTML = `
-        <div><div class="opp-card-top"><div class="opp-icon symbol-pink">${escapeHtml(category.slice(0, 2).toUpperCase())}</div><div><span class="opp-type-tag">${escapeHtml(category.toUpperCase())} · VERIFIED</span><h3>${escapeHtml(item.title)}</h3><p class="opp-meta">${escapeHtml(getMetadataText(item, "organization"))} · ${escapeHtml(getMetadataText(item, "work_mode", "Work mode not specified"))}</p></div></div><p class="opp-summary">${escapeHtml(item.body)}</p></div>
+        <div><div class="opp-card-top"><div class="opp-icon symbol-pink">${escapeHtml(category.slice(0, 2).toUpperCase())}</div><div><span class="opp-type-tag">${escapeHtml(category.toUpperCase())} · VERIFIED</span><h3>${escapeHtml(item.title)}</h3><p class="opp-meta">${escapeHtml(getMetadataText(item, "organization"))} · ${escapeHtml(getMetadataText(item, "work_mode", "Work mode not specified"))}</p></div></div><p class="opp-summary">${escapeHtml(item.body)}</p>${opportunityStatusTags(item)}</div>
         <div class="opp-card-bottom"><div class="opp-tags">${tags.map(tag => `<span>${escapeHtml(tag)}</span>`).join("")}</div>${link ? `<a class="opp-action-btn" href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer">Apply ↗</a>` : '<span class="opp-action-btn">Contact organization</span>'}<button type="button" class="opp-action-btn opp-save-btn" data-save-id="${escapeHtml(item.id)}" aria-pressed="${savedIds.has(item.id)}">${savedIds.has(item.id) ? "Saved" : "Save"}</button><button type="button" class="opp-action-btn" data-report-id="${escapeHtml(item.id)}">Report</button></div>
     `;
     cardsGrid.appendChild(card);
+}
+
+/** Work-mode and deadline tags for a verified opportunity card. */
+function opportunityStatusTags(item: PortalContent): string {
+    const tags: string[] = [];
+    const workMode = getMetadataText(item, "work_mode");
+    if (workMode) tags.push(`<span class="opp-status-tag is-mode">${escapeHtml(workMode)}</span>`);
+    const deadlineText = getMetadataText(item, "deadline") || getMetadataText(item, "apply_by");
+    const deadline = deadlineText ? new Date(deadlineText) : null;
+    if (deadline && !Number.isNaN(deadline.getTime())) {
+        const days = Math.ceil((deadline.getTime() - Date.now()) / 86400000);
+        const label = deadline.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+        if (days < 0) tags.push(`<span class="opp-status-tag is-closed">Closed ${escapeHtml(label)}</span>`);
+        else if (days <= 7) tags.push(`<span class="opp-status-tag is-soon">Closing soon · ${escapeHtml(label)}</span>`);
+        else tags.push(`<span class="opp-status-tag is-deadline">Apply by ${escapeHtml(label)}</span>`);
+    }
+    return tags.length ? `<div class="opp-status-tags">${tags.join("")}</div>` : "";
 }
 
 function appendEvent(item: PortalContent) {
@@ -513,7 +531,8 @@ cardsGrid?.addEventListener("click", async event => {
     const opportunityId = saveButton?.dataset.saveId;
     if (!saveButton || !opportunityId || !currentUserId) return;
     saveButton.disabled = true;
-    const { error } = savedIds.has(opportunityId)
+    const wasSaved = savedIds.has(opportunityId);
+    const { error } = wasSaved
         ? await supabase.from("saved_opportunities").delete().eq("opportunity_id", opportunityId).eq("user_id", currentUserId)
         : await supabase.from("saved_opportunities").insert({ opportunity_id: opportunityId, user_id: currentUserId });
     if (error) {
@@ -522,9 +541,11 @@ cardsGrid?.addEventListener("click", async event => {
             eventAlert.textContent = error.message;
             eventAlert.hidden = false;
         }
+        showToast("We couldn't update your saved list. Please try again.", "error");
         return;
     }
     await loadOpportunities();
+    showToast(wasSaved ? "Removed from your saved opportunities." : "Opportunity saved.");
 });
 
 // ---- Full opportunity detail on card click (events keep their RSVP card) ----

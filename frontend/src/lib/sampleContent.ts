@@ -9,7 +9,7 @@
  *   to turn them off everywhere.
  */
 
-export const SHOW_SAMPLE_CONTENT = true;
+export const SHOW_SAMPLE_CONTENT = false;
 export const SAMPLE_TOP_UP_LIMIT = 4;
 
 export const SAMPLE_ID_PREFIX = "sample-";

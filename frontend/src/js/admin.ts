@@ -13,6 +13,7 @@ import {
     officialBadge,
     pinnedBadge
 } from "../lib/adminReplies";
+import { showToast } from "../utils/feedback";
 
 void routeGuard;
 
@@ -28,6 +29,7 @@ void mountAdminAssistant();
 
 function showMessage(text: string) {
     if (message) message.textContent = text;
+    showToast(text, /only auratTech admins|error|could not|failed|denied/i.test(text) ? "error" : "success");
 }
 
 function getMetadataText(item: PortalContent, key: string, fallback = ""): string {

@@ -1,3 +1,4 @@
+import { mountMobileNav } from "../components/mobileNav";
 export type PortalContentType =
     | "announcement"
     | "opportunity"
@@ -32,6 +33,7 @@ export function formatTodayDate(): void {
         element.textContent = dateText;
     });
     initPortalTheme();
+    mountMobileNav();
 }
 
 export function initPortalTheme(): void {

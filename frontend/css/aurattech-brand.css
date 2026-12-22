@@ -1147,30 +1147,30 @@ body[data-theme="dark"] :where(a, button, select, summary, [role="tab"], [tabind
    content flows on #F7F7F0 straight into the footer.
    ========================================================= */
 
-body:has(> .portal-site-footer) {
+body.at-portal {
     padding-top: 0;
     padding-bottom: 0;
 }
 
-body:not([data-theme="dark"]):has(> .portal-site-footer) {
+body:not([data-theme="dark"]).at-portal {
     background-color: #F7F7F0;
 }
 
-body:has(> .portal-site-footer) > .ajrak-border {
+body.at-portal > .ajrak-border {
     display: none;
 }
 
-body:has(> .portal-site-footer) .dashboard-layout {
+body.at-portal .dashboard-layout {
     min-height: 100vh;
 }
 
-body:has(> .portal-site-footer) .sidebar {
+body.at-portal .sidebar {
     top: 0;
     height: 100vh;
     min-height: 100vh;
 }
 
-body:has(> .portal-site-footer) .topbar {
+body.at-portal .topbar {
     top: 0;
 }
 
@@ -1183,7 +1183,7 @@ body:has(> .portal-site-footer) .topbar {
    hairlines, and sections get even, roomier spacing.
    ========================================================= */
 
-body:has(> .portal-site-footer) {
+body.at-portal {
     --portal-canvas: #F7F7F0;
     --portal-card: #FFFFFF;
     --portal-hairline: #E6E4DA;
@@ -1198,7 +1198,7 @@ body:has(> .portal-site-footer) {
     --portal-section-gap: 26px;
 }
 
-body[data-theme="dark"]:has(> .portal-site-footer) {
+body[data-theme="dark"].at-portal {
     --portal-canvas: #04051F;
     --portal-card: #0E1030;
     --portal-hairline: rgba(255, 194, 26, 0.16);
@@ -1208,76 +1208,76 @@ body[data-theme="dark"]:has(> .portal-site-footer) {
 }
 
 /* No patterned bands or motif rows inside banners, cards or modals. */
-body:has(> .portal-site-footer) :is(.banner-ajrak-strip, .banner-motif-bar, .banner-motif-line, .modal-ajrak-bar, .approval-welcome-ajrak) {
+body.at-portal :is(.banner-ajrak-strip, .banner-motif-bar, .banner-motif-line, .modal-ajrak-bar, .approval-welcome-ajrak) {
     display: none;
 }
 
 /* Deep imperial plum sidebar with a whisper-thin edge instead of a gold rule. */
-body:not([data-theme="dark"]):has(> .portal-site-footer) .sidebar {
+body:not([data-theme="dark"]).at-portal .sidebar {
     background: linear-gradient(180deg, #58338A 0%, #3A2361 55%, #2E1B4D 100%);
 }
 
-body:has(> .portal-site-footer) .sidebar {
+body.at-portal .sidebar {
     border-right: 1px solid rgba(255, 194, 26, 0.18);
 }
 
 /* Even, roomier rhythm between page sections. */
-body:has(> .portal-site-footer) .content-wrapper {
+body.at-portal .content-wrapper {
     display: flex;
     flex-direction: column;
     gap: var(--portal-section-gap);
     padding: 32px 42px 44px;
 }
 
-body:has(> .portal-site-footer) .content-wrapper > * {
+body.at-portal .content-wrapper > * {
     min-width: 0;
     margin-block: 0;
 }
 
 /* Banners: keep their plum gradient, swap the heavy gold frame for a hairline. */
-body:has(> .portal-site-footer) :is(.welcome-banner, .directory-banner, .discussions-banner, .safety-banner) {
+body.at-portal :is(.welcome-banner, .directory-banner, .discussions-banner, .safety-banner) {
     border: 1px solid rgba(255, 194, 26, 0.38);
     border-radius: 20px;
 }
 
 /* Cards and panels: white surface, warm hairline, soft diffused shadow. */
-body:has(> .portal-site-footer) :is(.feature-panel, .filter-card, .hub-intro, .opp-card, .opp-toolbar, .project-empty, .alumni-card, .project-card, .hub-card, .thread-card, .discussion-card, .qa-card, .safety-card, .safety-review-card) {
+body.at-portal :is(.feature-panel, .filter-card, .hub-intro, .opp-card, .opp-toolbar, .project-empty, .alumni-card, .project-card, .hub-card, .thread-card, .discussion-card, .qa-card, .safety-card, .safety-review-card) {
     border: 1px solid var(--portal-hairline);
     border-radius: var(--portal-radius);
     background-color: var(--portal-card);
     box-shadow: var(--portal-shadow);
 }
 
-body:has(> .portal-site-footer) :is(.feature-panel, .filter-card, .hub-intro, .opp-toolbar) {
+body.at-portal :is(.feature-panel, .filter-card, .hub-intro, .opp-toolbar) {
     padding: 22px 26px;
 }
 
-body:has(> .portal-site-footer) :is(.opp-card, .alumni-card, .project-card, .hub-card, .thread-card, .discussion-card, .qa-card, .safety-card, .safety-review-card):hover {
+body.at-portal :is(.opp-card, .alumni-card, .project-card, .hub-card, .thread-card, .discussion-card, .qa-card, .safety-card, .safety-review-card):hover {
     border-color: rgba(255, 194, 26, 0.55);
     box-shadow: var(--portal-shadow-hover);
 }
 
 /* Card grids breathe a little more. */
-body:has(> .portal-site-footer) :is(.alumni-grid, .opp-grid, .updates-feed-grid, .admin-columns) {
+body.at-portal :is(.alumni-grid, .opp-grid, .updates-feed-grid, .admin-columns) {
     gap: 22px;
 }
 
 @media (max-width: 1200px) {
-    body:has(> .portal-site-footer) .content-wrapper {
+    body.at-portal .content-wrapper {
         padding: 26px 25px 36px;
     }
 }
 
 @media (max-width: 760px) {
-    body:has(> .portal-site-footer) {
+    body.at-portal {
         --portal-section-gap: 20px;
     }
 
-    body:has(> .portal-site-footer) .content-wrapper {
+    body.at-portal .content-wrapper {
         padding: 20px 16px 28px;
     }
 
-    body:has(> .portal-site-footer) :is(.feature-panel, .filter-card, .hub-intro, .opp-toolbar) {
+    body.at-portal :is(.feature-panel, .filter-card, .hub-intro, .opp-toolbar) {
         padding: 18px;
     }
 }
@@ -1895,7 +1895,7 @@ body[data-theme="dark"] .portal-footer-subscribe-note {
    deep-plum page title in the top bar.
    ========================================================= */
 
-body:has(> .portal-site-footer) .sidebar .brand-logo {
+body.at-portal .sidebar .brand-logo {
     display: flex;
     justify-content: center;
     margin: 0 0 22px;
@@ -1904,24 +1904,24 @@ body:has(> .portal-site-footer) .sidebar .brand-logo {
     text-decoration: none;
 }
 
-body:has(> .portal-site-footer) .sidebar .aurattech-brand-lockup {
+body.at-portal .sidebar .aurattech-brand-lockup {
     gap: 14px;
 }
 
-body:has(> .portal-site-footer) .sidebar .aurattech-brand-left {
+body.at-portal .sidebar .aurattech-brand-left {
     padding: 0;
     border-radius: 0;
     background: none;
 }
 
 /* Lift the purple half of the mark off the deep-plum sidebar. */
-body:has(> .portal-site-footer) .sidebar .aurattech-brand-emblem {
+body.at-portal .sidebar .aurattech-brand-emblem {
     width: 50px;
     height: 48px;
     filter: brightness(1.3) saturate(1.15) drop-shadow(0 0 1px rgba(247, 247, 240, 0.85)) drop-shadow(0 4px 10px rgba(232, 52, 136, 0.25));
 }
 
-body:has(> .portal-site-footer) .sidebar .aurattech-brand-wordmark {
+body.at-portal .sidebar .aurattech-brand-wordmark {
     margin-top: 6px;
     background: linear-gradient(90deg, #E83488 0%, #F1C3EC 100%);
     background-clip: text;
@@ -1931,13 +1931,13 @@ body:has(> .portal-site-footer) .sidebar .aurattech-brand-wordmark {
     letter-spacing: 0.2px;
 }
 
-body:has(> .portal-site-footer) .sidebar .aurattech-brand-divider {
+body.at-portal .sidebar .aurattech-brand-divider {
     display: block;
     min-height: 58px;
     background: linear-gradient(180deg, #FFC21A 0%, rgba(255, 194, 26, 0.55) 45%, rgba(155, 92, 190, 0.6) 100%);
 }
 
-body:has(> .portal-site-footer) .sidebar .aurattech-brand-network {
+body.at-portal .sidebar .aurattech-brand-network {
     gap: 5px;
     color: #FFE7A3;
     font-size: 9.5px;
@@ -1945,32 +1945,32 @@ body:has(> .portal-site-footer) .sidebar .aurattech-brand-network {
     letter-spacing: 0.24em;
 }
 
-body:has(> .portal-site-footer) .sidebar .aurattech-brand-network span:first-child {
+body.at-portal .sidebar .aurattech-brand-network span:first-child {
     color: #F7F7F0;
 }
 
 /* Mobile top-bar lockup (shown only where the sidebar is hidden). */
-body:has(> .portal-site-footer) .mobile-brand .aurattech-brand-left {
+body.at-portal .mobile-brand .aurattech-brand-left {
     padding: 0;
     border-radius: 0;
     background: none;
 }
 
-body:has(> .portal-site-footer) .mobile-brand .aurattech-brand-divider {
+body.at-portal .mobile-brand .aurattech-brand-divider {
     display: block;
     background: linear-gradient(180deg, #FFC21A 0%, rgba(88, 51, 138, 0.45) 100%);
 }
 
-body:has(> .portal-site-footer) .mobile-brand .aurattech-brand-network {
+body.at-portal .mobile-brand .aurattech-brand-network {
     color: #58338A;
 }
 
-body[data-theme="dark"]:has(> .portal-site-footer) .mobile-brand .aurattech-brand-network {
+body[data-theme="dark"].at-portal .mobile-brand .aurattech-brand-network {
     color: #F3E8FA;
 }
 
 /* ---- Navigation: one style on every page ---- */
-body:has(> .portal-site-footer) .sidebar .sidebar-label {
+body.at-portal .sidebar .sidebar-label {
     margin: 0 0 12px 14px;
     color: #FFC21A;
     font-size: 10px;
@@ -1978,7 +1978,7 @@ body:has(> .portal-site-footer) .sidebar .sidebar-label {
     letter-spacing: 0.18em;
 }
 
-body:has(> .portal-site-footer) .sidebar .nav-link {
+body.at-portal .sidebar .nav-link {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -1998,14 +1998,14 @@ body:has(> .portal-site-footer) .sidebar .nav-link {
     transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
 }
 
-body:has(> .portal-site-footer) .sidebar .nav-link:hover,
-body:has(> .portal-site-footer) .sidebar .nav-link:focus-visible {
+body.at-portal .sidebar .nav-link:hover,
+body.at-portal .sidebar .nav-link:focus-visible {
     border-color: rgba(255, 194, 26, 0.22);
     background: rgba(247, 247, 240, 0.07);
     color: #F7F7F0;
 }
 
-body:has(> .portal-site-footer) .sidebar .nav-link.active {
+body.at-portal .sidebar .nav-link.active {
     border-color: rgba(255, 194, 26, 0.35);
     background: linear-gradient(100deg, #E83488 0%, #B91D73 100%);
     color: #FFFFFF;
@@ -2013,13 +2013,13 @@ body:has(> .portal-site-footer) .sidebar .nav-link.active {
     box-shadow: 0 10px 22px -12px rgba(232, 52, 136, 0.8);
 }
 
-body:has(> .portal-site-footer) .sidebar .nav-link:focus-visible {
+body.at-portal .sidebar .nav-link:focus-visible {
     outline: 2px solid #FFC21A;
     outline-offset: 2px;
 }
 
 /* Consistent icon cell: same size, gold glyph, white when active. */
-body:has(> .portal-site-footer) .sidebar .nav-icon {
+body.at-portal .sidebar .nav-icon {
     display: inline-grid;
     flex: none;
     place-items: center;
@@ -2032,17 +2032,17 @@ body:has(> .portal-site-footer) .sidebar .nav-icon {
     line-height: 1;
 }
 
-body:has(> .portal-site-footer) .sidebar .nav-link.active .nav-icon {
+body.at-portal .sidebar .nav-link.active .nav-icon {
     background: rgba(247, 247, 240, 0.18);
     color: #FFFFFF;
 }
 
 /* ---- Top bar: plain deep-plum page title, no prefix ---- */
-body:has(> .portal-site-footer) .breadcrumb {
+body.at-portal .breadcrumb {
     gap: 0;
 }
 
-body:has(> .portal-site-footer) .breadcrumb strong {
+body.at-portal .breadcrumb strong {
     color: #58338A;
     font-family: 'Space Grotesk', 'Neulis Sans', 'DM Sans', system-ui, sans-serif;
     font-size: 18px;
@@ -2050,12 +2050,12 @@ body:has(> .portal-site-footer) .breadcrumb strong {
     letter-spacing: 0.1px;
 }
 
-body[data-theme="dark"]:has(> .portal-site-footer) .breadcrumb strong {
+body[data-theme="dark"].at-portal .breadcrumb strong {
     color: #F7F7F0;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    body:has(> .portal-site-footer) .sidebar .nav-link {
+    body.at-portal .sidebar .nav-link {
         transition: none;
     }
 }
@@ -2151,7 +2151,7 @@ body[data-theme="dark"]:has(> .portal-site-footer) .breadcrumb strong {
    ========================================================= */
 
 /* The admin footer keeps its logo (the alumni footer hides the repeat). */
-body:has(> .portal-site-footer) .portal-admin-footer .portal-footer-logo img {
+body.at-portal .portal-admin-footer .portal-footer-logo img {
     display: block;
 }
 
@@ -2180,7 +2180,7 @@ body:has(> .portal-site-footer) .portal-admin-footer .portal-footer-logo img {
    SIGN OUT — one design in the Alumni Portal and the Admin Panel
    ========================================================= */
 
-body:has(> .portal-site-footer) .sidebar .nav-link.sidebar-signout {
+body.at-portal .sidebar .nav-link.sidebar-signout {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -2201,27 +2201,27 @@ body:has(> .portal-site-footer) .sidebar .nav-link.sidebar-signout {
     transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
 }
 
-body:has(> .portal-site-footer) .sidebar .nav-link.sidebar-signout .nav-icon {
+body.at-portal .sidebar .nav-link.sidebar-signout .nav-icon {
     background: rgba(255, 194, 26, 0.14);
     color: #FFC21A;
 }
 
-body:has(> .portal-site-footer) .sidebar .nav-link.sidebar-signout:hover,
-body:has(> .portal-site-footer) .sidebar .nav-link.sidebar-signout:focus-visible {
+body.at-portal .sidebar .nav-link.sidebar-signout:hover,
+body.at-portal .sidebar .nav-link.sidebar-signout:focus-visible {
     border-color: #FFC21A;
     background: rgba(232, 52, 136, 0.22);
     color: #FFFFFF;
     transform: translateX(2px);
 }
 
-body:has(> .portal-site-footer) .sidebar .nav-link.sidebar-signout:focus-visible {
+body.at-portal .sidebar .nav-link.sidebar-signout:focus-visible {
     outline: 2px solid #FFC21A;
     outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    body:has(> .portal-site-footer) .sidebar .nav-link.sidebar-signout,
-    body:has(> .portal-site-footer) .sidebar .nav-link.sidebar-signout:hover {
+    body.at-portal .sidebar .nav-link.sidebar-signout,
+    body.at-portal .sidebar .nav-link.sidebar-signout:hover {
         transform: none;
         transition: none;
     }
@@ -2234,7 +2234,7 @@ body:has(> .portal-site-footer) .sidebar .nav-link.sidebar-signout:focus-visible
    plum-tinted square badge and a cream/gold exit arrow.
    ========================================================= */
 
-body:has(> .portal-site-footer) .sidebar .sidebar-bottom {
+body.at-portal .sidebar .sidebar-bottom {
     margin-top: auto;
     border: 1px solid rgba(255, 194, 26, 0.32);
     border-radius: 16px;
@@ -2244,34 +2244,34 @@ body:has(> .portal-site-footer) .sidebar .sidebar-bottom {
     box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 14px 30px -18px rgba(0, 0, 0, 0.55);
 }
 
-body:has(> .portal-site-footer) .sidebar .sidebar-bottom p {
+body.at-portal .sidebar .sidebar-bottom p {
     color: #FFFFFF;
     font-size: 13px;
     font-weight: 600;
     line-height: 1.55;
 }
 
-body:has(> .portal-site-footer) .sidebar .sidebar-bottom p strong {
+body.at-portal .sidebar .sidebar-bottom p strong {
     color: #FFC21A;
     font-weight: 800;
 }
 
-body:has(> .portal-site-footer) .sidebar .sidebar-bottom .sidebar-decoration {
+body.at-portal .sidebar .sidebar-bottom .sidebar-decoration {
     color: #FFC21A;
 }
 
-body:has(> .portal-site-footer) .sidebar .sidebar-bottom > span {
+body.at-portal .sidebar .sidebar-bottom > span {
     color: rgba(243, 232, 250, 0.72);
 }
 
 /* Inside the card the Sign Out button keeps its own rounded box. */
-body:has(> .portal-site-footer) .sidebar .sidebar-bottom .nav-link.sidebar-signout {
+body.at-portal .sidebar .sidebar-bottom .nav-link.sidebar-signout {
     margin-top: 14px;
     border-top: 1px solid rgba(255, 194, 26, 0.35);
     border-radius: 12px;
 }
 
-body:has(> .portal-site-footer) .sidebar .nav-link.sidebar-signout .nav-icon {
+body.at-portal .sidebar .nav-link.sidebar-signout .nav-icon {
     width: 26px;
     height: 26px;
     border: 1px solid rgba(255, 194, 26, 0.28);
@@ -2281,13 +2281,13 @@ body:has(> .portal-site-footer) .sidebar .nav-link.sidebar-signout .nav-icon {
     font-size: 13px;
 }
 
-body:has(> .portal-site-footer) .sidebar .nav-link.sidebar-signout:hover,
-body:has(> .portal-site-footer) .sidebar .nav-link.sidebar-signout:focus-visible {
+body.at-portal .sidebar .nav-link.sidebar-signout:hover,
+body.at-portal .sidebar .nav-link.sidebar-signout:focus-visible {
     border-radius: 12px;
     box-shadow: 0 0 0 3px rgba(255, 194, 26, 0.14), 0 10px 22px -12px rgba(232, 52, 136, 0.75);
 }
 
-body:has(> .portal-site-footer) .sidebar .nav-link.sidebar-signout:hover .nav-icon {
+body.at-portal .sidebar .nav-link.sidebar-signout:hover .nav-icon {
     border-color: rgba(255, 194, 26, 0.6);
     color: #FFC21A;
 }
@@ -2299,7 +2299,7 @@ body:has(> .portal-site-footer) .sidebar .nav-link.sidebar-signout:hover .nav-ic
    itself stays a plain canvas.
    ========================================================= */
 
-body:has(> .portal-site-footer) {
+body.at-portal {
     --portal-pk-map: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='106' viewBox='-2 -2 100 108'%3E %3Cpolygon points='86.5,0 95,11.5 88.3,25 84.7,34.6 84.7,39 85,47 77,54.6 68,70 59.5,73 54,81.5 63,97.7 48.5,103 39,94.6 35.6,90 22.7,91.5 4.9,91.5 6,80.8 14.7,76 12.3,67.7 1.2,58.5 10,59 33.7,55 36,46 49.7,42 53,31 58,28.5 56,23.8 63,20.8 65.6,10 66,4.6 75,2.3' fill='%23FFC21A' fill-opacity='0.14' stroke='%23FFC21A' stroke-width='3' stroke-linejoin='round'/%3E %3Ccircle cx='39' cy='92' r='3.5' fill='%23FFC21A'/%3E%3Ccircle cx='80' cy='8' r='3.5' fill='%23FFC21A'/%3E %3C/svg%3E");
     --portal-banner-arch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='320' viewBox='0 0 420 320'%3E %3Cg fill='none' stroke='%23FFC21A' stroke-linecap='round'%3E %3Cpath d='M30 320 V170 C30 90 130 40 210 6 C290 40 390 90 390 170 V320' stroke-opacity='0.28' stroke-width='1.6'/%3E %3Cpath d='M62 320 V178 C62 110 146 66 210 38 C274 66 358 110 358 178 V320' stroke-opacity='0.16' stroke-width='1.2' stroke-dasharray='2 6'/%3E %3C/g%3E%3C/svg%3E");
     --portal-corner-tl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E %3Cg fill='none' stroke='%23FFC21A' stroke-linecap='round' transform='rotate(0 28 28)'%3E %3Cpath d='M6 38 V6 H38' stroke-opacity='0.85' stroke-width='1.4'/%3E %3Cpath d='M12 30 C12 18 18 12 30 12' stroke-opacity='0.6' stroke-width='1.1'/%3E %3Cpath d='M6 6 L16 16' stroke-opacity='0.6' stroke-width='1.1'/%3E %3Ccircle cx='19' cy='19' r='2.2' fill='%23FFC21A' fill-opacity='0.8' stroke='none'/%3E %3C/g%3E%3C/svg%3E");
@@ -2309,12 +2309,12 @@ body:has(> .portal-site-footer) {
     --portal-card-line: linear-gradient(90deg, rgba(255, 194, 26, 0) 0%, rgba(255, 194, 26, 0.85) 25%, rgba(232, 52, 136, 0.55) 50%, rgba(255, 194, 26, 0.85) 75%, rgba(255, 194, 26, 0) 100%);
 }
 
-body[data-theme="dark"]:has(> .portal-site-footer) {
+body[data-theme="dark"].at-portal {
     --portal-card-line: linear-gradient(90deg, rgba(255, 194, 26, 0) 0%, rgba(255, 194, 26, 0.55) 30%, rgba(255, 194, 26, 0.55) 70%, rgba(255, 194, 26, 0) 100%);
 }
 
 /* Thin gold hairline across the top of each card. */
-body:has(> .portal-site-footer) :is(.feature-panel, .filter-card, .hub-intro, .opp-card, .opp-toolbar, .project-empty, .alumni-card, .project-card, .hub-card, .thread-card, .discussion-card, .qa-card, .safety-card, .safety-review-card) {
+body.at-portal :is(.feature-panel, .filter-card, .hub-intro, .opp-card, .opp-toolbar, .project-empty, .alumni-card, .project-card, .hub-card, .thread-card, .discussion-card, .qa-card, .safety-card, .safety-review-card) {
     background-image: var(--portal-card-line);
     background-repeat: no-repeat;
     background-position: top center;
@@ -2627,7 +2627,7 @@ body .feature-panel[data-admin-panel="accounts"] .admin-master-table button:disa
 }
 
 /* ---- Confirmation line ("Application approved." etc.) ---- */
-body:has(> .portal-site-footer) #adminMessage:not(:empty) {
+body.at-portal #adminMessage:not(:empty) {
     display: flex;
     align-items: center;
     gap: 12px;
@@ -2646,7 +2646,7 @@ body:has(> .portal-site-footer) #adminMessage:not(:empty) {
 }
 
 /* Sparkle badge (decorative). */
-body:has(> .portal-site-footer) #adminMessage:not(:empty)::before {
+body.at-portal #adminMessage:not(:empty)::before {
     content: "\2726" / "";
     display: grid;
     flex: none;
@@ -2660,7 +2660,7 @@ body:has(> .portal-site-footer) #adminMessage:not(:empty)::before {
     font-size: 13px;
 }
 
-body[data-theme="dark"]:has(> .portal-site-footer) #adminMessage:not(:empty) {
+body[data-theme="dark"].at-portal #adminMessage:not(:empty) {
     border-color: rgba(255, 194, 26, 0.35);
     background-color: #0E1030;
     color: #F7F7F0;
@@ -2687,28 +2687,28 @@ body[data-theme="dark"]:has(> .portal-site-footer) #adminMessage:not(:empty) {
 
 /* One logo per screen: the sidebar lockup (and, on phones where the
    sidebar is hidden, the top-bar lockup). The footer repeat is hidden. */
-body:has(> .portal-site-footer) .portal-footer-logo img {
+body.at-portal .portal-footer-logo img {
     display: none;
 }
 
 /* Sidebar card: deep plum with a tiny gold Pakistan map. */
-body:has(> .portal-site-footer) .sidebar .sidebar-bottom {
+body.at-portal .sidebar .sidebar-bottom {
     background:
         var(--portal-pk-map) right 14px top 14px / 30px 32px no-repeat,
         linear-gradient(160deg, #58338A 0%, #2E1B4D 100%);
 }
 
-body:has(> .portal-site-footer) .sidebar .sidebar-bottom p {
+body.at-portal .sidebar .sidebar-bottom p {
     padding-right: 34px;
 }
 
 /* Sign Out: plum badge, gold exit arrow, gold hairline. */
-body:has(> .portal-site-footer) .sidebar .nav-link.sidebar-signout .nav-icon {
+body.at-portal .sidebar .nav-link.sidebar-signout .nav-icon {
     color: #FFC21A;
 }
 
 /* Hero banners: plum → magenta, royal-arch curve, gold corner flourishes. */
-body:has(> .portal-site-footer) :is(.welcome-banner, .directory-banner, .discussions-banner, .safety-banner) {
+body.at-portal :is(.welcome-banner, .directory-banner, .discussions-banner, .safety-banner) {
     background:
         var(--portal-corner-tl) left 10px top 10px / 44px 44px no-repeat,
         var(--portal-corner-tr) right 10px top 10px / 44px 44px no-repeat,
@@ -2726,12 +2726,12 @@ body:has(> .portal-site-footer) :is(.welcome-banner, .directory-banner, .discuss
    the hero banners and on the cards.
    ========================================================= */
 
-body:has(> .portal-site-footer) {
+body.at-portal {
     --portal-canvas: #F7F7F0;
     background: var(--portal-canvas);
 }
 
-body[data-theme="dark"]:has(> .portal-site-footer) {
+body[data-theme="dark"].at-portal {
     --portal-canvas: #04051F;
     --portal-card: #0E1030;
     --portal-hairline: rgba(255, 194, 26, 0.22);
@@ -3011,15 +3011,15 @@ body[data-theme="dark"] .ann-detail-badge {
     --at-font-body: 'DM Sans', 'Mozaic Geo', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
-body:has(> .portal-site-footer) {
+body.at-portal {
     font-family: var(--at-font-body);
 }
 
-body:not([data-theme="dark"]):has(> .portal-site-footer) {
+body:not([data-theme="dark"]).at-portal {
     color: var(--at-ink);
 }
 
-body:has(> .portal-site-footer) :is(h1, h2, h3, h4, .page-title, .portal-footer-bar-title) {
+body.at-portal :is(h1, h2, h3, h4, .page-title, .portal-footer-bar-title) {
     font-family: var(--at-font-heading);
     letter-spacing: -0.01em;
 }
@@ -3035,7 +3035,7 @@ body:has(> .portal-site-footer) :is(h1, h2, h3, h4, .page-title, .portal-footer-
 /* Secondary buttons: Blue with white text (light and dark). */
 .feature-button.secondary,
 body[data-theme="dark"] .feature-button.secondary,
-body[data-theme="dark"]:has(> .portal-site-footer) .feature-button.secondary {
+body[data-theme="dark"].at-portal .feature-button.secondary {
     background: var(--at-blue);
     border-color: var(--at-blue);
     color: #FFFFFF;
@@ -3045,25 +3045,25 @@ body[data-theme="dark"]:has(> .portal-site-footer) .feature-button.secondary {
 .feature-button.secondary:hover,
 .feature-button.secondary:focus-visible,
 body[data-theme="dark"] .feature-button.secondary:hover,
-body[data-theme="dark"]:has(> .portal-site-footer) .feature-button.secondary:hover {
+body[data-theme="dark"].at-portal .feature-button.secondary:hover {
     background: #4842B0;
     border-color: #4842B0;
     color: #FFFFFF;
 }
 
 /* Rounded cards with clean spacing. */
-body:has(> .portal-site-footer) :is(.feature-panel, .feature-item, .opp-card, .stat-card) {
+body.at-portal :is(.feature-panel, .feature-item, .opp-card, .stat-card) {
     border-radius: 18px;
 }
 
 /* Logo lockup: one, top-left, on Paper with generous clearspace.
    No filters, gradients, stretching or rotation on the mark. */
-body:has(> .portal-site-footer) .sidebar .brand-logo {
+body.at-portal .sidebar .brand-logo {
     justify-content: flex-start;
     padding: 4px 0 22px;
 }
 
-body:has(> .portal-site-footer) :is(.sidebar, .mobile-brand) .aurattech-brand-lockup {
+body.at-portal :is(.sidebar, .mobile-brand) .aurattech-brand-lockup {
     box-sizing: border-box;
     max-width: 100%;
     gap: 10px;
@@ -3073,7 +3073,7 @@ body:has(> .portal-site-footer) :is(.sidebar, .mobile-brand) .aurattech-brand-lo
     box-shadow: 0 8px 20px rgba(4, 5, 31, 0.18);
 }
 
-body:has(> .portal-site-footer) :is(.sidebar, .mobile-brand) .aurattech-brand-emblem {
+body.at-portal :is(.sidebar, .mobile-brand) .aurattech-brand-emblem {
     width: 42px;
     height: 42px;
     object-fit: contain;
@@ -3081,27 +3081,27 @@ body:has(> .portal-site-footer) :is(.sidebar, .mobile-brand) .aurattech-brand-em
     transform: none;
 }
 
-body:has(> .portal-site-footer) :is(.sidebar, .mobile-brand) .aurattech-brand-wordmark {
+body.at-portal :is(.sidebar, .mobile-brand) .aurattech-brand-wordmark {
     background: none;
     color: var(--at-pink);
     -webkit-text-fill-color: var(--at-pink);
     font-family: var(--at-font-heading);
 }
 
-body:has(> .portal-site-footer) :is(.sidebar, .mobile-brand) .aurattech-brand-divider {
+body.at-portal :is(.sidebar, .mobile-brand) .aurattech-brand-divider {
     min-height: 52px;
     background: rgba(88, 51, 138, 0.35);
 }
 
-body:has(> .portal-site-footer) :is(.sidebar, .mobile-brand) .aurattech-brand-network,
-body[data-theme="dark"]:has(> .portal-site-footer) .mobile-brand .aurattech-brand-network,
-body:has(> .portal-site-footer) .sidebar .aurattech-brand-network span:first-child {
+body.at-portal :is(.sidebar, .mobile-brand) .aurattech-brand-network,
+body[data-theme="dark"].at-portal .mobile-brand .aurattech-brand-network,
+body.at-portal .sidebar .aurattech-brand-network span:first-child {
     color: var(--at-purple);
     letter-spacing: 0.16em;
 }
 
-body:has(> .portal-site-footer) .sidebar .brand-logo:hover .aurattech-brand-lockup,
-body:has(> .portal-site-footer) .sidebar .brand-logo:focus-visible .aurattech-brand-lockup {
+body.at-portal .sidebar .brand-logo:hover .aurattech-brand-lockup,
+body.at-portal .sidebar .brand-logo:focus-visible .aurattech-brand-lockup {
     transform: none;
     box-shadow: 0 0 0 2px var(--at-neon-pink), 0 8px 20px rgba(4, 5, 31, 0.18);
 }
@@ -3163,7 +3163,7 @@ html body :is(
 }
 
 /* Links: Purple. */
-body:not([data-theme="dark"]):has(> .portal-site-footer) main :is(p, li, .feature-meta) a:not([class]) {
+body:not([data-theme="dark"]).at-portal main :is(p, li, .feature-meta) a:not([class]) {
     color: var(--at-purple);
 }
 
@@ -3575,7 +3575,7 @@ html body .login-section .input-box svg {
    Visual only. The logo lockup rules above are left as they are.
    ========================================================= */
 
-body:has(> .portal-site-footer) {
+body.at-portal {
     --polish-lattice: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%2358338A' stroke-opacity='0.05' stroke-width='1'%3E%3Cpath d='M48 4 92 48 48 92 4 48Z'/%3E%3Cpath d='M48 24 72 48 48 72 24 48Z'/%3E%3Cpath d='M0 0 96 96M96 0 0 96'/%3E%3C/g%3E%3Ccircle cx='48' cy='48' r='2' fill='%23FFC21A' fill-opacity='0.12'/%3E%3C/svg%3E");
     --polish-card-lattice: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cdefs%3E%3ClinearGradient id='f' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23E83488' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23E83488' stop-opacity='0.14'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' stroke='url(%23f)' stroke-width='1.2'%3E%3Cpath d='M110 10 210 110 110 210 10 110Z'/%3E%3Cpath d='M110 50 170 110 110 170 50 110Z'/%3E%3Cpath d='M60 60 160 160M160 60 60 160M110 10V210M10 110H210'/%3E%3C/g%3E%3C/svg%3E");
     --polish-top-accent: linear-gradient(90deg, #FFC21A 0%, #E83488 100%);
@@ -3584,14 +3584,14 @@ body:has(> .portal-site-footer) {
     --polish-shadow-hover: 0 2px 4px rgba(4, 5, 31, 0.05), 0 26px 52px -24px rgba(88, 51, 138, 0.4);
 }
 
-body[data-theme="dark"]:has(> .portal-site-footer) {
+body[data-theme="dark"].at-portal {
     --polish-line: rgba(255, 194, 26, 0.16);
     --polish-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.6);
     --polish-shadow-hover: 0 26px 52px -24px rgba(0, 0, 0, 0.7);
 }
 
 /* Paper canvas with a faint lattice watermark (light theme). */
-html body:not([data-theme="dark"]):has(> .portal-site-footer) {
+html body:not([data-theme="dark"]).at-portal {
     background-color: #F7F7F0;
     background-image: var(--polish-lattice);
     background-size: 96px 96px;
@@ -3599,29 +3599,29 @@ html body:not([data-theme="dark"]):has(> .portal-site-footer) {
 }
 
 /* More room between and inside panels, filter bars and lists. */
-html body:has(> .portal-site-footer) :is(.opp-grid, .threads-list, .updates-feed-grid, .hub-safety-grid) {
+html body.at-portal :is(.opp-grid, .threads-list, .updates-feed-grid, .hub-safety-grid) {
     gap: 28px;
 }
 
-html body:has(> .portal-site-footer) :is(.filter-card, .opp-toolbar, .hub-intro) {
+html body.at-portal :is(.filter-card, .opp-toolbar, .hub-intro) {
     padding: 26px 30px;
     margin-bottom: 28px;
 }
 
-html body:has(> .portal-site-footer) .filter-grid {
+html body.at-portal .filter-grid {
     gap: 18px 20px;
 }
 
-html body:has(> .portal-site-footer) .feature-panel {
+html body.at-portal .feature-panel {
     padding: 30px 32px;
 }
 
-html body:has(> .portal-site-footer) .sidebar-nav {
+html body.at-portal .sidebar-nav {
     gap: 6px;
 }
 
 /* Cards: hairline border, gold-to-magenta top accent, soft shadow. */
-html body:has(> .portal-site-footer) :is(.opp-card, .thread-card) {
+html body.at-portal :is(.opp-card, .thread-card) {
     padding: 28px 30px;
     border: 1px solid var(--polish-line);
     border-radius: 22px;
@@ -3633,65 +3633,65 @@ html body:has(> .portal-site-footer) :is(.opp-card, .thread-card) {
     transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s ease;
 }
 
-html body:has(> .portal-site-footer) :is(.opp-card, .thread-card):hover {
+html body.at-portal :is(.opp-card, .thread-card):hover {
     transform: translate3d(0, -4px, 0);
     box-shadow: var(--polish-shadow-hover);
 }
 
 /* Opportunity card anatomy: eyebrow, title, metadata, chips, CTA. */
-html body:has(> .portal-site-footer) .opp-card .opp-card-top {
+html body.at-portal .opp-card .opp-card-top {
     gap: 16px;
 }
 
-html body:has(> .portal-site-footer) .opp-card .opp-type-tag {
+html body.at-portal .opp-card .opp-type-tag {
     display: inline-block;
     margin-bottom: 10px;
     letter-spacing: 0.14em;
 }
 
-html body:has(> .portal-site-footer) .opp-card h3 {
+html body.at-portal .opp-card h3 {
     margin: 0 0 8px;
     font-family: var(--at-font-heading);
     font-weight: 600;
     line-height: 1.3;
 }
 
-html body:has(> .portal-site-footer) .opp-card .opp-meta {
+html body.at-portal .opp-card .opp-meta {
     margin: 0;
 }
 
-html body:has(> .portal-site-footer) .opp-card .opp-summary {
+html body.at-portal .opp-card .opp-summary {
     margin: 16px 0 0;
     line-height: 1.65;
 }
 
-html body:has(> .portal-site-footer) .opp-card .opp-card-bottom {
+html body.at-portal .opp-card .opp-card-bottom {
     gap: 12px;
     margin-top: 22px;
     padding-top: 18px;
     border-top: 1px solid var(--polish-line);
 }
 
-html body:has(> .portal-site-footer) .opp-card .opp-tags {
+html body.at-portal .opp-card .opp-tags {
     gap: 8px;
 }
 
-html body:has(> .portal-site-footer) .opp-card .opp-tags span {
+html body.at-portal .opp-card .opp-tags span {
     padding: 5px 12px;
     border-radius: 999px;
 }
 
 /* Discussion cards. */
-html body:has(> .portal-site-footer) .thread-card .thread-header {
+html body.at-portal .thread-card .thread-header {
     gap: 14px;
     margin-bottom: 14px;
 }
 
-html body:has(> .portal-site-footer) .thread-card .thread-body {
+html body.at-portal .thread-card .thread-body {
     line-height: 1.65;
 }
 
-html body:has(> .portal-site-footer) .thread-card .thread-footer {
+html body.at-portal .thread-card .thread-footer {
     margin-top: 18px;
     padding-top: 16px;
     border-top: 1px solid var(--polish-line);
@@ -3740,12 +3740,12 @@ html body .login-section .login-card:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    html body:has(> .portal-site-footer) :is(.opp-card, .thread-card),
+    html body.at-portal :is(.opp-card, .thread-card),
     html body .login-section .login-card {
         transition: none;
     }
 
-    html body:has(> .portal-site-footer) :is(.opp-card, .thread-card):hover,
+    html body.at-portal :is(.opp-card, .thread-card):hover,
     html body .login-section .login-card:hover {
         transform: none;
     }
@@ -3756,11 +3756,11 @@ html body .login-section .login-card:hover {
    Pinned Announcements, Latest Opportunities, Upcoming Events.
    ========================================================= */
 
-html body:has(> .portal-site-footer) .updates-feed-grid {
+html body.at-portal .updates-feed-grid {
     margin-top: 32px;
 }
 
-html body:has(> .portal-site-footer) .updates-feed-grid > .feature-panel {
+html body.at-portal .updates-feed-grid > .feature-panel {
     display: flex;
     flex-direction: column;
     padding: 28px 26px;
@@ -3769,23 +3769,23 @@ html body:has(> .portal-site-footer) .updates-feed-grid > .feature-panel {
     box-shadow: var(--polish-shadow);
 }
 
-html body:has(> .portal-site-footer) .updates-feed-grid .panel-heading {
+html body.at-portal .updates-feed-grid .panel-heading {
     gap: 14px 16px;
     padding-bottom: 18px;
     border-bottom: 1px solid var(--polish-line);
 }
 
-html body:has(> .portal-site-footer) .updates-feed-grid .panel-heading h2 {
+html body.at-portal .updates-feed-grid .panel-heading h2 {
     margin: 6px 0 0;
     line-height: 1.2;
 }
 
-html body:has(> .portal-site-footer) .updates-feed-grid .feature-list {
+html body.at-portal .updates-feed-grid .feature-list {
     gap: 14px;
     margin-top: 22px;
 }
 
-html body:has(> .portal-site-footer) .updates-feed-grid .feature-item {
+html body.at-portal .updates-feed-grid .feature-item {
     flex-wrap: wrap;
     gap: 14px 16px;
     padding: 18px 20px;
@@ -3795,22 +3795,22 @@ html body:has(> .portal-site-footer) .updates-feed-grid .feature-item {
     transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.3s ease;
 }
 
-html body:has(> .portal-site-footer) .updates-feed-grid .feature-item > :first-child {
+html body.at-portal .updates-feed-grid .feature-item > :first-child {
     flex: 1 1 170px;
     min-width: 0;
 }
 
-html body:has(> .portal-site-footer) .updates-feed-grid .feature-item:hover {
+html body.at-portal .updates-feed-grid .feature-item:hover {
     transform: translate3d(0, -3px, 0);
     box-shadow: var(--polish-shadow-hover);
 }
 
-html body:has(> .portal-site-footer) .updates-feed-grid .feature-item :is(h3, h4, strong):first-child {
+html body.at-portal .updates-feed-grid .feature-item :is(h3, h4, strong):first-child {
     margin: 0 0 6px;
     line-height: 1.35;
 }
 
-html body:has(> .portal-site-footer) .updates-feed-grid .feature-item p {
+html body.at-portal .updates-feed-grid .feature-item p {
     margin: 0 0 4px;
     line-height: 1.6;
 }
@@ -3829,11 +3829,11 @@ html body .at-ai-root {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    html body:has(> .portal-site-footer) .updates-feed-grid .feature-item {
+    html body.at-portal .updates-feed-grid .feature-item {
         transition: none;
     }
 
-    html body:has(> .portal-site-footer) .updates-feed-grid .feature-item:hover {
+    html body.at-portal .updates-feed-grid .feature-item:hover {
         transform: none;
     }
 }
@@ -3848,24 +3848,24 @@ html body .portal-site-footer .portal-footer-brand > :not(.portal-footer-logo)::
    FILTER BAR — opportunities toolbar room and controls
    ========================================================= */
 
-html body:has(> .portal-site-footer) .opp-toolbar {
+html body.at-portal .opp-toolbar {
     gap: 20px;
     border-radius: 22px;
     border: 1px solid var(--polish-line);
     box-shadow: var(--polish-shadow);
 }
 
-html body:has(> .portal-site-footer) .opp-filter-tabs {
+html body.at-portal .opp-filter-tabs {
     gap: 10px;
     row-gap: 12px;
 }
 
-html body:has(> .portal-site-footer) .opp-filter-btn {
+html body.at-portal .opp-filter-btn {
     min-height: 38px;
     padding: 8px 16px;
 }
 
-html body:has(> .portal-site-footer) .opp-results-count {
+html body.at-portal .opp-results-count {
     flex: none;
     padding-left: 8px;
     font-size: 12px;
@@ -3873,21 +3873,21 @@ html body:has(> .portal-site-footer) .opp-results-count {
     white-space: nowrap;
 }
 
-html body:has(> .portal-site-footer) .opp-controls-right {
+html body.at-portal .opp-controls-right {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 12px 14px;
 }
 
-html body:has(> .portal-site-footer) :is(.opp-skill-row, .opp-skill-input-row, .opp-selected-skills, .opp-skill-suggestions) {
+html body.at-portal :is(.opp-skill-row, .opp-skill-input-row, .opp-selected-skills, .opp-skill-suggestions) {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 10px 12px;
 }
 
-html body:has(> .portal-site-footer) :is(.opp-skill-add, .opp-clear-filters) {
+html body.at-portal :is(.opp-skill-add, .opp-clear-filters) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -3898,29 +3898,29 @@ html body:has(> .portal-site-footer) :is(.opp-skill-add, .opp-clear-filters) {
     white-space: nowrap;
 }
 
-html body:has(> .portal-site-footer) .opp-clear-filters {
+html body.at-portal .opp-clear-filters {
     border: 1.5px solid #58338A;
     background: transparent;
     color: #58338A;
     cursor: pointer;
 }
 
-html body[data-theme="dark"]:has(> .portal-site-footer) .opp-clear-filters {
+html body[data-theme="dark"].at-portal .opp-clear-filters {
     border-color: #F1C3EC;
     color: #F1C3EC;
 }
 
 /* Opportunity card: space before metadata, chips and the CTA. */
-html body:has(> .portal-site-footer) .opp-card .opp-meta {
+html body.at-portal .opp-card .opp-meta {
     margin-top: 2px;
     line-height: 1.5;
 }
 
-html body:has(> .portal-site-footer) .opp-card :is(.opp-type-tag, .event-live-badge) {
+html body.at-portal .opp-card :is(.opp-type-tag, .event-live-badge) {
     margin-right: 6px;
 }
 
-html body:has(> .portal-site-footer) .opp-card .opp-action-btn {
+html body.at-portal .opp-card .opp-action-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -3932,16 +3932,16 @@ html body:has(> .portal-site-footer) .opp-card .opp-action-btn {
    FORUM & MEETUP CARDS — vertical rhythm
    ========================================================= */
 
-html body:has(> .portal-site-footer) .hub-card .thread-header {
+html body.at-portal .hub-card .thread-header {
     margin-bottom: 16px;
 }
 
-html body:has(> .portal-site-footer) .hub-card .thread-body {
+html body.at-portal .hub-card .thread-body {
     margin: 0 0 16px;
     line-height: 1.7;
 }
 
-html body:has(> .portal-site-footer) .hub-card :is(.thread-tags, .hub-meta-row) {
+html body.at-portal .hub-card :is(.thread-tags, .hub-meta-row) {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -3949,13 +3949,13 @@ html body:has(> .portal-site-footer) .hub-card :is(.thread-tags, .hub-meta-row) 
     margin: 0 0 16px;
 }
 
-html body:has(> .portal-site-footer) :is(.hub-reply-list, .replies-box) {
+html body.at-portal :is(.hub-reply-list, .replies-box) {
     display: grid;
     gap: 12px;
     margin-top: 16px;
 }
 
-html body:has(> .portal-site-footer) .reply-item {
+html body.at-portal .reply-item {
     padding: 14px 16px;
     border: 1px solid var(--polish-line);
     border-radius: 16px;
@@ -3963,19 +3963,19 @@ html body:has(> .portal-site-footer) .reply-item {
     line-height: 1.6;
 }
 
-html body[data-theme="dark"]:has(> .portal-site-footer) .reply-item {
+html body[data-theme="dark"].at-portal .reply-item {
     background: rgba(255, 255, 255, 0.04);
 }
 
-html body:has(> .portal-site-footer) .hub-reply {
+html body.at-portal .hub-reply {
     gap: 12px;
 }
 
-html body:has(> .portal-site-footer) .hub-reply-content {
+html body.at-portal .hub-reply-content {
     line-height: 1.6;
 }
 
-html body:has(> .portal-site-footer) :is(.hub-card-actions, .thread-footer) {
+html body.at-portal :is(.hub-card-actions, .thread-footer) {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -3985,18 +3985,18 @@ html body:has(> .portal-site-footer) :is(.hub-card-actions, .thread-footer) {
     border-top: 1px solid var(--polish-line);
 }
 
-html body:has(> .portal-site-footer) .hub-reply-form-row {
+html body.at-portal .hub-reply-form-row {
     gap: 10px;
     margin-top: 14px;
 }
 
 /* Dark mode: deep surfaces with crisp text. */
-html body[data-theme="dark"]:has(> .portal-site-footer) :is(.opp-card, .thread-card, .opp-toolbar, .filter-card) {
+html body[data-theme="dark"].at-portal :is(.opp-card, .thread-card, .opp-toolbar, .filter-card) {
     background-color: #0E1030;
     color: #F7F7F0;
 }
 
-html body[data-theme="dark"]:has(> .portal-site-footer) :is(.opp-card .opp-meta, .opp-card .opp-summary, .thread-body, .opp-results-count) {
+html body[data-theme="dark"].at-portal :is(.opp-card .opp-meta, .opp-card .opp-summary, .thread-body, .opp-results-count) {
     color: #D9D2E6;
 }
 
@@ -4097,7 +4097,7 @@ body[data-theme="dark"] .feature-panel[data-admin-panel="accounts"] .admin-maste
    Dark: Purple / Ink fade on the left, white text.
    ========================================================= */
 
-html body:has(> .portal-site-footer) .welcome-banner {
+html body.at-portal .welcome-banner {
     --hero-scrim: linear-gradient(90deg, rgba(247, 247, 240, 0.96) 0%, rgba(247, 247, 240, 0.9) 30%, rgba(241, 195, 236, 0.45) 50%, rgba(241, 195, 236, 0) 64%);
     position: relative;
     isolation: isolate;
@@ -4111,7 +4111,7 @@ html body:has(> .portal-site-footer) .welcome-banner {
         #F7F7F0;
 }
 
-html body[data-theme="dark"]:has(> .portal-site-footer) .welcome-banner {
+html body[data-theme="dark"].at-portal .welcome-banner {
     --hero-scrim: linear-gradient(90deg, rgba(4, 5, 31, 0.94) 0%, rgba(42, 16, 64, 0.88) 32%, rgba(88, 51, 138, 0.5) 52%, rgba(88, 51, 138, 0) 66%);
     color: #FFFFFF;
     background:
@@ -4120,17 +4120,17 @@ html body[data-theme="dark"]:has(> .portal-site-footer) .welcome-banner {
         #04051F;
 }
 
-html body:has(> .portal-site-footer) .welcome-banner .banner-flex {
+html body.at-portal .welcome-banner .banner-flex {
     flex: 1;
     padding: 40px 44px 36px;
 }
 
 /* The picture carries the art now: hide the old card and circles. */
-html body:has(> .portal-site-footer) .welcome-banner .welcome-art {
+html body.at-portal .welcome-banner .welcome-art {
     display: none;
 }
 
-html body:has(> .portal-site-footer) .welcome-banner .welcome-content {
+html body.at-portal .welcome-banner .welcome-content {
     max-width: min(520px, 50%);
     display: flex;
     flex-direction: column;
@@ -4138,7 +4138,7 @@ html body:has(> .portal-site-footer) .welcome-banner .welcome-content {
     gap: 14px;
 }
 
-html body:has(> .portal-site-footer) .welcome-banner .welcome-eyebrow {
+html body.at-portal .welcome-banner .welcome-eyebrow {
     padding: 6px 14px;
     background: rgba(255, 255, 255, 0.75);
     border-color: rgba(88, 51, 138, 0.28);
@@ -4146,60 +4146,60 @@ html body:has(> .portal-site-footer) .welcome-banner .welcome-eyebrow {
     font-size: 10.5px;
 }
 
-html body:has(> .portal-site-footer) .welcome-banner .welcome-content h1 {
+html body.at-portal .welcome-banner .welcome-content h1 {
     margin: 0;
     color: #58338A;
     line-height: 1.15;
 }
 
-html body:has(> .portal-site-footer) .welcome-banner .welcome-content h1 span:first-child {
+html body.at-portal .welcome-banner .welcome-content h1 span:first-child {
     color: #C4246E;
 }
 
-html body:has(> .portal-site-footer) .welcome-banner .welcome-content h1 .wave {
+html body.at-portal .welcome-banner .welcome-content h1 .wave {
     color: #E83488;
 }
 
-html body:has(> .portal-site-footer) .welcome-banner .welcome-content p {
+html body.at-portal .welcome-banner .welcome-content p {
     margin: 0;
     color: #292929;
     font-size: 14px;
     line-height: 1.7;
 }
 
-html body[data-theme="dark"]:has(> .portal-site-footer) .welcome-banner .welcome-eyebrow {
+html body[data-theme="dark"].at-portal .welcome-banner .welcome-eyebrow {
     background: rgba(4, 5, 31, 0.55);
     border-color: rgba(255, 194, 26, 0.5);
     color: #FFC21A;
 }
 
-html body[data-theme="dark"]:has(> .portal-site-footer) .welcome-banner .welcome-content h1 {
+html body[data-theme="dark"].at-portal .welcome-banner .welcome-content h1 {
     color: #FFFFFF;
 }
 
-html body[data-theme="dark"]:has(> .portal-site-footer) .welcome-banner .welcome-content h1 span:first-child {
+html body[data-theme="dark"].at-portal .welcome-banner .welcome-content h1 span:first-child {
     color: #FFC21A;
 }
 
-html body[data-theme="dark"]:has(> .portal-site-footer) .welcome-banner .welcome-content h1 .wave {
+html body[data-theme="dark"].at-portal .welcome-banner .welcome-content h1 .wave {
     color: #F1C3EC;
 }
 
-html body[data-theme="dark"]:has(> .portal-site-footer) .welcome-banner .welcome-content p {
+html body[data-theme="dark"].at-portal .welcome-banner .welcome-content p {
     color: rgba(255, 255, 255, 0.9);
 }
 
 /* Narrow screens: the picture sits behind the whole text, so fade more. */
 @media (max-width: 760px) {
-    html body:has(> .portal-site-footer) .welcome-banner {
+    html body.at-portal .welcome-banner {
         --hero-scrim: linear-gradient(90deg, rgba(247, 247, 240, 0.95) 0%, rgba(247, 247, 240, 0.88) 60%, rgba(241, 195, 236, 0.55) 100%);
     }
 
-    html body[data-theme="dark"]:has(> .portal-site-footer) .welcome-banner {
+    html body[data-theme="dark"].at-portal .welcome-banner {
         --hero-scrim: linear-gradient(90deg, rgba(4, 5, 31, 0.92) 0%, rgba(42, 16, 64, 0.85) 60%, rgba(88, 51, 138, 0.6) 100%);
     }
 
-    html body:has(> .portal-site-footer) .welcome-banner .welcome-content {
+    html body.at-portal .welcome-banner .welcome-content {
         max-width: 100%;
     }
 }
@@ -4210,7 +4210,7 @@ html body[data-theme="dark"]:has(> .portal-site-footer) .welcome-banner .welcome
    the two women on the right stay fully visible.
    ========================================================= */
 
-html body:has(> .portal-site-footer) .directory-banner {
+html body.at-portal :is(.directory-banner, .discussions-banner, .safety-banner) {
     --hero-scrim: linear-gradient(90deg, rgba(247, 247, 240, 0.97) 0%, rgba(247, 247, 240, 0.92) 28%, rgba(247, 247, 240, 0.7) 40%, rgba(241, 195, 236, 0.32) 50%, rgba(241, 195, 236, 0.08) 58%, rgba(241, 195, 236, 0) 64%);
     position: relative;
     isolation: isolate;
@@ -4225,7 +4225,7 @@ html body:has(> .portal-site-footer) .directory-banner {
         #F7F7F0;
 }
 
-html body[data-theme="dark"]:has(> .portal-site-footer) .directory-banner {
+html body[data-theme="dark"].at-portal :is(.directory-banner, .discussions-banner, .safety-banner) {
     --hero-scrim: linear-gradient(90deg, rgba(4, 5, 31, 0.95) 0%, rgba(30, 12, 50, 0.9) 30%, rgba(42, 16, 64, 0.7) 42%, rgba(88, 51, 138, 0.3) 52%, rgba(88, 51, 138, 0.08) 60%, rgba(88, 51, 138, 0) 66%);
     color: #FFFFFF;
     background:
@@ -4234,19 +4234,19 @@ html body[data-theme="dark"]:has(> .portal-site-footer) .directory-banner {
         #04051F;
 }
 
-html body:has(> .portal-site-footer) .directory-banner::before,
-html body:has(> .portal-site-footer) .directory-banner::after {
+html body.at-portal :is(.directory-banner, .discussions-banner, .safety-banner)::before,
+html body.at-portal :is(.directory-banner, .discussions-banner, .safety-banner)::after {
     content: none;
 }
 
-html body:has(> .portal-site-footer) .directory-banner .banner-flex {
+html body.at-portal :is(.directory-banner, .discussions-banner, .safety-banner) .banner-flex {
     flex: 1;
     display: flex;
     align-items: center;
     padding: 40px 44px 36px;
 }
 
-html body:has(> .portal-site-footer) .directory-banner .banner-content {
+html body.at-portal :is(.directory-banner, .discussions-banner, .safety-banner) .banner-content {
     max-width: min(520px, 50%);
     display: flex;
     flex-direction: column;
@@ -4254,7 +4254,7 @@ html body:has(> .portal-site-footer) .directory-banner .banner-content {
     gap: 14px;
 }
 
-html body:has(> .portal-site-footer) .directory-banner .banner-eyebrow {
+html body.at-portal :is(.directory-banner, .discussions-banner, .safety-banner) .banner-eyebrow {
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -4268,30 +4268,30 @@ html body:has(> .portal-site-footer) .directory-banner .banner-eyebrow {
     white-space: nowrap;
 }
 
-html body:has(> .portal-site-footer) .directory-banner .banner-eyebrow-flower {
+html body.at-portal :is(.directory-banner, .discussions-banner, .safety-banner) .banner-eyebrow-flower {
     color: #E83488;
     font-size: 12px;
     line-height: 1;
 }
 
-html body:has(> .portal-site-footer) .directory-banner h1 {
+html body.at-portal :is(.directory-banner, .discussions-banner, .safety-banner) h1 {
     margin: 0;
     color: #3E1568;
     line-height: 1.15;
 }
 
-html body:has(> .portal-site-footer) .directory-banner h1 .flower-accent {
+html body.at-portal :is(.directory-banner, .discussions-banner, .safety-banner) h1 .flower-accent {
     color: #E83488;
 }
 
-html body:has(> .portal-site-footer) .directory-banner .banner-content p {
+html body.at-portal :is(.directory-banner, .discussions-banner, .safety-banner) .banner-content p {
     margin: 0;
     color: #292929;
     font-size: 14px;
     line-height: 1.7;
 }
 
-html body:has(> .portal-site-footer) .directory-banner .banner-actions {
+html body.at-portal :is(.directory-banner, .discussions-banner, .safety-banner) .banner-actions {
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
@@ -4299,7 +4299,7 @@ html body:has(> .portal-site-footer) .directory-banner .banner-actions {
     margin-top: 6px;
 }
 
-html body:has(> .portal-site-footer) .directory-banner .banner-actions :is(.primary-action, .secondary-action) {
+html body.at-portal :is(.directory-banner, .discussions-banner, .safety-banner) .banner-actions :is(.primary-action, .secondary-action) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -4313,66 +4313,66 @@ html body:has(> .portal-site-footer) .directory-banner .banner-actions :is(.prim
     transition: transform 0.2s ease;
 }
 
-html body:has(> .portal-site-footer) .directory-banner .banner-actions .primary-action {
+html body.at-portal :is(.directory-banner, .discussions-banner, .safety-banner) .banner-actions .primary-action {
     border: 1px solid #E83488;
     background: #E83488;
     color: #FFFFFF;
 }
 
-html body:has(> .portal-site-footer) .directory-banner .banner-actions .secondary-action {
+html body.at-portal :is(.directory-banner, .discussions-banner, .safety-banner) .banner-actions .secondary-action {
     border: 1.5px solid #3E1568;
     background: rgba(255, 255, 255, 0.7);
     color: #3E1568;
 }
 
-html body:has(> .portal-site-footer) .directory-banner .banner-actions :is(.primary-action, .secondary-action):hover {
+html body.at-portal :is(.directory-banner, .discussions-banner, .safety-banner) .banner-actions :is(.primary-action, .secondary-action):hover {
     transform: translate3d(0, -2px, 0);
 }
 
-html body[data-theme="dark"]:has(> .portal-site-footer) .directory-banner .banner-eyebrow {
+html body[data-theme="dark"].at-portal :is(.directory-banner, .discussions-banner, .safety-banner) .banner-eyebrow {
     background: rgba(4, 5, 31, 0.55);
     border-color: rgba(255, 194, 26, 0.5);
     color: #FFC21A;
 }
 
-html body[data-theme="dark"]:has(> .portal-site-footer) .directory-banner h1 {
+html body[data-theme="dark"].at-portal :is(.directory-banner, .discussions-banner, .safety-banner) h1 {
     color: #FFFFFF;
 }
 
-html body[data-theme="dark"]:has(> .portal-site-footer) .directory-banner h1 .flower-accent {
+html body[data-theme="dark"].at-portal :is(.directory-banner, .discussions-banner, .safety-banner) h1 .flower-accent {
     color: #F1C3EC;
 }
 
-html body[data-theme="dark"]:has(> .portal-site-footer) .directory-banner .banner-content p {
+html body[data-theme="dark"].at-portal :is(.directory-banner, .discussions-banner, .safety-banner) .banner-content p {
     color: rgba(255, 255, 255, 0.9);
 }
 
-html body[data-theme="dark"]:has(> .portal-site-footer) .directory-banner .banner-actions .secondary-action {
+html body[data-theme="dark"].at-portal :is(.directory-banner, .discussions-banner, .safety-banner) .banner-actions .secondary-action {
     border-color: #F1C3EC;
     background: rgba(4, 5, 31, 0.4);
     color: #F1C3EC;
 }
 
 @media (max-width: 760px) {
-    html body:has(> .portal-site-footer) .directory-banner {
+    html body.at-portal :is(.directory-banner, .discussions-banner, .safety-banner) {
         --hero-scrim: linear-gradient(90deg, rgba(247, 247, 240, 0.95) 0%, rgba(247, 247, 240, 0.88) 60%, rgba(241, 195, 236, 0.55) 100%);
     }
 
-    html body[data-theme="dark"]:has(> .portal-site-footer) .directory-banner {
+    html body[data-theme="dark"].at-portal :is(.directory-banner, .discussions-banner, .safety-banner) {
         --hero-scrim: linear-gradient(90deg, rgba(4, 5, 31, 0.92) 0%, rgba(42, 16, 64, 0.85) 60%, rgba(88, 51, 138, 0.6) 100%);
     }
 
-    html body:has(> .portal-site-footer) .directory-banner .banner-content {
+    html body.at-portal :is(.directory-banner, .discussions-banner, .safety-banner) .banner-content {
         max-width: 100%;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    html body:has(> .portal-site-footer) .directory-banner .banner-actions :is(.primary-action, .secondary-action) {
+    html body.at-portal :is(.directory-banner, .discussions-banner, .safety-banner) .banner-actions :is(.primary-action, .secondary-action) {
         transition: none;
     }
 
-    html body:has(> .portal-site-footer) .directory-banner .banner-actions :is(.primary-action, .secondary-action):hover {
+    html body.at-portal :is(.directory-banner, .discussions-banner, .safety-banner) .banner-actions :is(.primary-action, .secondary-action):hover {
         transform: none;
     }
 }
@@ -4383,7 +4383,7 @@ html body[data-theme="dark"]:has(> .portal-site-footer) .directory-banner .banne
    gently raised text block. Static; hover lift is GPU-only.
    ========================================================= */
 
-html body:has(> .portal-site-footer) .directory-banner {
+html body.at-portal :is(.directory-banner, .discussions-banner, .safety-banner) {
     border: 1px solid rgba(88, 51, 138, 0.12);
     box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.85),
@@ -4397,7 +4397,7 @@ html body:has(> .portal-site-footer) .directory-banner {
         #F7F7F0;
 }
 
-html body[data-theme="dark"]:has(> .portal-site-footer) .directory-banner {
+html body[data-theme="dark"].at-portal :is(.directory-banner, .discussions-banner, .safety-banner) {
     border-color: rgba(255, 194, 26, 0.22);
     box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.08),
@@ -4410,46 +4410,46 @@ html body[data-theme="dark"]:has(> .portal-site-footer) .directory-banner {
 }
 
 /* Raised text block: its own layer, crisp edges, soft lift. */
-html body:has(> .portal-site-footer) .directory-banner .banner-flex {
+html body.at-portal :is(.directory-banner, .discussions-banner, .safety-banner) .banner-flex {
     perspective: 900px;
     perspective-origin: 0 50%;
 }
 
-html body:has(> .portal-site-footer) .directory-banner .banner-content {
+html body.at-portal :is(.directory-banner, .discussions-banner, .safety-banner) .banner-content {
     transform: translateZ(12px);
     transform-style: preserve-3d;
 }
 
-html body:has(> .portal-site-footer) .directory-banner .banner-eyebrow {
+html body.at-portal :is(.directory-banner, .discussions-banner, .safety-banner) .banner-eyebrow {
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 10px -6px rgba(62, 21, 104, 0.3);
 }
 
-html body:has(> .portal-site-footer) .directory-banner h1 {
+html body.at-portal :is(.directory-banner, .discussions-banner, .safety-banner) h1 {
     text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 20px rgba(62, 21, 104, 0.12);
 }
 
-html body:has(> .portal-site-footer) .directory-banner .banner-content p {
+html body.at-portal :is(.directory-banner, .discussions-banner, .safety-banner) .banner-content p {
     text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
 }
 
-html body:has(> .portal-site-footer) .directory-banner .banner-actions .primary-action {
+html body.at-portal :is(.directory-banner, .discussions-banner, .safety-banner) .banner-actions .primary-action {
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 10px 20px -10px rgba(232, 52, 136, 0.65);
 }
 
-html body:has(> .portal-site-footer) .directory-banner .banner-actions .secondary-action {
+html body.at-portal :is(.directory-banner, .discussions-banner, .safety-banner) .banner-actions .secondary-action {
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 6px 14px -8px rgba(62, 21, 104, 0.35);
 }
 
-html body[data-theme="dark"]:has(> .portal-site-footer) .directory-banner :is(h1, .banner-content p) {
+html body[data-theme="dark"].at-portal :is(.directory-banner, .discussions-banner, .safety-banner) :is(h1, .banner-content p) {
     text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
 }
 
-html body[data-theme="dark"]:has(> .portal-site-footer) .directory-banner :is(.banner-eyebrow, .banner-actions .secondary-action) {
+html body[data-theme="dark"].at-portal :is(.directory-banner, .discussions-banner, .safety-banner) :is(.banner-eyebrow, .banner-actions .secondary-action) {
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 6px 14px -8px rgba(0, 0, 0, 0.6);
 }
 
 @media (prefers-reduced-motion: reduce) {
-    html body:has(> .portal-site-footer) .directory-banner .banner-content {
+    html body.at-portal :is(.directory-banner, .discussions-banner, .safety-banner) .banner-content {
         transform: none;
     }
 }
@@ -4713,4 +4713,568 @@ body[data-theme="dark"] :is(.admin-response-actions, .admin-reply-form-row) butt
     border-color: #F1C3EC;
     background: #F1C3EC;
     color: #2A1040;
+}
+
+/* =========================================================
+   PORTAL FEEDBACK — toasts, skeleton loaders, filter pills,
+   open-to badges, opportunity status tags
+   Animations are opacity/transform only and stop under
+   prefers-reduced-motion.
+   ========================================================= */
+
+.at-toast-region {
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    z-index: 1200;
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+    width: min(92vw, 420px);
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.at-toast {
+    padding: 12px 18px;
+    border: 1px solid rgba(88, 51, 138, 0.18);
+    border-radius: 14px;
+    background: #FFFFFF;
+    box-shadow: 0 14px 30px -12px rgba(62, 21, 104, 0.35);
+    color: #04051F;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: center;
+    animation: at-toast-in 0.25s ease-out both;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.at-toast.is-success {
+    border-left: 4px solid #E83488;
+}
+
+.at-toast.is-info {
+    border-left: 4px solid #5751C8;
+}
+
+.at-toast.is-error {
+    border-left: 4px solid #C4246E;
+    background: #FFF4F8;
+}
+
+.at-toast.is-leaving {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+}
+
+@keyframes at-toast-in {
+    from { opacity: 0; transform: translate3d(0, 10px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+body[data-theme="dark"] .at-toast {
+    border-color: rgba(241, 195, 236, 0.25);
+    background: #0E1030;
+    color: #FFFFFF;
+}
+
+body[data-theme="dark"] .at-toast.is-error {
+    background: #2A1030;
+}
+
+.at-skeleton-card {
+    display: grid;
+    gap: 12px;
+    min-height: 150px;
+    padding: 22px;
+    border: 1px solid rgba(88, 51, 138, 0.1);
+    border-radius: 18px;
+    background: #FFFFFF;
+}
+
+.at-skeleton-line {
+    display: block;
+    width: 100%;
+    height: 12px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #F1ECF4, #F7F1F7);
+    animation: at-skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+.at-skeleton-line.is-short { width: 32%; }
+.at-skeleton-line.is-title { width: 70%; height: 18px; }
+.at-skeleton-line.is-mid { width: 55%; }
+
+@keyframes at-skeleton-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+}
+
+body[data-theme="dark"] .at-skeleton-card {
+    border-color: rgba(241, 195, 236, 0.12);
+    background: #0E1030;
+}
+
+body[data-theme="dark"] .at-skeleton-line {
+    background: linear-gradient(90deg, rgba(241, 195, 236, 0.12), rgba(241, 195, 236, 0.06));
+}
+
+.filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.filter-pills:empty {
+    display: none;
+}
+
+.filter-pill {
+    min-height: 36px;
+    padding: 0 16px;
+    border: 1px solid rgba(88, 51, 138, 0.25);
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: #58338A;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.filter-pill:hover {
+    transform: translate3d(0, -1px, 0);
+}
+
+.filter-pill:focus-visible {
+    outline: 2px solid #E83488;
+    outline-offset: 2px;
+}
+
+.filter-pill.is-active {
+    border-color: #58338A;
+    background: #58338A;
+    color: #FFFFFF;
+}
+
+body[data-theme="dark"] .filter-pill {
+    border-color: rgba(241, 195, 236, 0.3);
+    background: transparent;
+    color: #F1C3EC;
+}
+
+body[data-theme="dark"] .filter-pill.is-active {
+    border-color: #F1C3EC;
+    background: #F1C3EC;
+    color: #2A1040;
+}
+
+.open-to-badges,
+.opp-status-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 10px 0 2px;
+}
+
+.open-to-badge,
+.opp-status-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.open-to-badge {
+    border: 1px solid rgba(232, 52, 136, 0.35);
+    background: #FDEEF6;
+    color: #A3185A;
+}
+
+.opp-status-tag.is-mode {
+    background: #EEEDFB;
+    color: #3E3A9E;
+}
+
+.opp-status-tag.is-deadline {
+    background: #F3EEF8;
+    color: #58338A;
+}
+
+.opp-status-tag.is-soon {
+    background: #FFF3CF;
+    color: #6B4A00;
+}
+
+.opp-status-tag.is-closed {
+    background: #EFEDEA;
+    color: #55505C;
+}
+
+body[data-theme="dark"] .open-to-badge {
+    border-color: rgba(241, 195, 236, 0.35);
+    background: rgba(232, 52, 136, 0.14);
+    color: #F1C3EC;
+}
+
+body[data-theme="dark"] .opp-status-tag {
+    background: rgba(255, 255, 255, 0.08);
+    color: #E9E4F0;
+}
+
+body[data-theme="dark"] .opp-status-tag.is-soon {
+    background: rgba(255, 194, 26, 0.16);
+    color: #FFD970;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .at-toast,
+    .at-skeleton-line {
+        animation: none;
+    }
+
+    .at-toast,
+    .filter-pill {
+        transition: none;
+    }
+
+    .filter-pill:hover {
+        transform: none;
+    }
+}
+
+/* =========================================================
+   PORTAL UI REFRESH — surfaces, type scale, controls, sidebar,
+   mobile drawer. Light canvas #F7F7F0; dark mode keeps its own
+   surfaces. Motion is transform/opacity only and stops under
+   prefers-reduced-motion.
+   ========================================================= */
+
+html body.at-portal {
+    --ui-hairline: rgba(88, 51, 138, 0.11);
+    --ui-shadow: 0 1px 2px rgba(62, 21, 104, 0.04), 0 10px 26px -14px rgba(62, 21, 104, 0.16);
+    --ui-shadow-hover: 0 2px 4px rgba(62, 21, 104, 0.05), 0 18px 36px -16px rgba(62, 21, 104, 0.24);
+}
+
+/* ---- Surfaces: hairline border + layered shadow ---- */
+html body:not([data-theme="dark"]).at-portal :is(.feature-panel, .filter-card, .hub-intro, .opp-toolbar, .alumni-card, .opp-card, .hub-card, .thread-card, .project-card, .safety-review-card, .at-skeleton-card) {
+    border-color: var(--ui-hairline);
+    box-shadow: var(--ui-shadow);
+}
+
+html body:not([data-theme="dark"]).at-portal :is(.filter-card, .opp-toolbar, .hub-intro) {
+    background-color: #FFFFFF;
+    background-image: linear-gradient(180deg, #FFFFFF 0%, #FFFAFC 100%);
+}
+
+html body.at-portal :is(.alumni-card, .opp-card, .hub-card, .thread-card, .project-card, .safety-review-card) {
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+html body:not([data-theme="dark"]).at-portal :is(.alumni-card, .opp-card, .hub-card, .thread-card, .project-card, .safety-review-card):hover {
+    border-color: rgba(232, 52, 136, 0.28);
+    box-shadow: var(--ui-shadow-hover);
+    transform: translate3d(0, -2px, 0);
+}
+
+/* Banners on every page share the soft lift. */
+html body:not([data-theme="dark"]).at-portal .welcome-banner {
+    border: 1px solid rgba(88, 51, 138, 0.12);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 16px 38px rgba(62, 21, 104, 0.14), 0 2px 6px rgba(62, 21, 104, 0.05);
+}
+
+/* ---- Type scale ---- */
+html body.at-portal :is(.welcome-content, .banner-content) h1 {
+    font-family: "Space Grotesk", "DM Sans", sans-serif;
+    font-size: clamp(28px, 2.6vw, 36px);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+html body.at-portal :is(.feature-panel, .filter-card, .hub-intro) > h2,
+html body.at-portal .panel-heading h2 {
+    font-family: "Space Grotesk", "DM Sans", sans-serif;
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+html body.at-portal :is(.alumni-card, .opp-card, .hub-card, .thread-card, .project-card, .safety-review-card) h3 {
+    font-family: "Space Grotesk", "DM Sans", sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+html body.at-portal :is(.section-kicker, .badge-kicker, .opp-type-tag) {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+}
+
+/* ---- Controls: pill buttons, inputs, chips ---- */
+html body.at-portal .content-wrapper :is(.primary-action, .secondary-action, .view-profile-btn, .hub-btn, .opp-action-btn, .project-btn) {
+    border-radius: 999px;
+}
+
+html body.at-portal .content-wrapper :is(.filter-field input, .filter-field select, .project-filters input, .project-filters select) {
+    min-height: 44px;
+    border-radius: 12px;
+}
+
+html body.at-portal .content-wrapper :is(.filter-field input, .filter-field select):focus-visible {
+    outline: 2px solid #E83488;
+    outline-offset: 1px;
+}
+
+html body.at-portal :is(.cluster-badge, .skill-tag, .topic-tag, .category-tag) {
+    font-weight: 700;
+}
+
+html body:not([data-theme="dark"]).at-portal :is(.skill-tag, .topic-tag, .category-tag) {
+    background: #F3EEF8;
+    color: #4A2A75;
+}
+
+/* Friendly empty states: centred, roomy, warm. */
+html body.at-portal :is(.project-empty, .hub-no-replies, #emptyState, #emptyThreadsState, #emptySafetyState) {
+    padding: 28px 22px;
+    border: 1px dashed rgba(88, 51, 138, 0.25);
+    border-radius: 18px;
+    background: #FFFFFF;
+    color: #4A4458;
+    text-align: center;
+}
+
+html body[data-theme="dark"].at-portal :is(.project-empty, .hub-no-replies, #emptyState, #emptyThreadsState, #emptySafetyState) {
+    border-color: rgba(241, 195, 236, 0.25);
+    background: #0E1030;
+    color: #D9D2E6;
+}
+
+/* ---- Sidebar: tidy rhythm, aligned icons, crisp active pill ---- */
+html body.at-portal .sidebar .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-height: 44px;
+    padding: 10px 12px;
+}
+
+html body.at-portal .sidebar .nav-link + .nav-link {
+    margin-top: 4px;
+}
+
+html body.at-portal .sidebar .nav-link.active {
+    border-color: rgba(255, 255, 255, 0.22);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 10px 22px -12px rgba(232, 52, 136, 0.85);
+}
+
+html body.at-portal .sidebar .nav-link.active .nav-icon {
+    background: rgba(4, 5, 31, 0.12);
+    color: #04051F;
+}
+
+/* ---- Mobile drawer (≤720px): the same sidebar slides in ---- */
+.at-nav-toggle {
+    display: none;
+}
+
+@media (max-width: 720px) {
+    .at-nav-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 0 14px;
+        border: 1px solid rgba(88, 51, 138, 0.25);
+        border-radius: 999px;
+        background: #FFFFFF;
+        color: #58338A;
+        font: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .at-nav-toggle-bars {
+        display: grid;
+        gap: 3px;
+    }
+
+    .at-nav-toggle-bars span {
+        display: block;
+        width: 16px;
+        height: 2px;
+        border-radius: 2px;
+        background: currentColor;
+    }
+
+    html body.at-portal .sidebar {
+        position: fixed;
+        inset: 0 auto 0 0;
+        z-index: 1100;
+        display: flex;
+        width: min(84vw, 300px);
+        overflow-y: auto;
+        visibility: hidden;
+        transform: translate3d(-100%, 0, 0);
+        transition: transform 0.28s ease, visibility 0s linear 0.28s;
+        box-shadow: 18px 0 40px -18px rgba(4, 5, 31, 0.6);
+    }
+
+    html body.at-nav-open.at-portal .sidebar {
+        visibility: visible;
+        transform: translate3d(0, 0, 0);
+        transition: transform 0.28s ease, visibility 0s;
+    }
+
+    .at-nav-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 1090;
+        background: rgba(4, 5, 31, 0.45);
+        animation: at-fade-in 0.2s ease both;
+    }
+
+    .at-nav-backdrop[hidden] {
+        display: none;
+    }
+
+    body.at-nav-open {
+        overflow: hidden;
+    }
+
+    body[data-theme="dark"] .at-nav-toggle {
+        border-color: rgba(241, 195, 236, 0.35);
+        background: #0E1030;
+        color: #F1C3EC;
+    }
+}
+
+@media (max-width: 400px) {
+    .at-nav-toggle {
+        padding: 0 12px;
+    }
+
+    .at-nav-toggle-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+}
+
+@keyframes at-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html body.at-portal :is(.alumni-card, .opp-card, .hub-card, .thread-card, .project-card, .safety-review-card) {
+        transition: none;
+    }
+
+    html body.at-portal :is(.alumni-card, .opp-card, .hub-card, .thread-card, .project-card, .safety-review-card):hover {
+        transform: none;
+    }
+
+    html body.at-portal .sidebar,
+    html body.at-nav-open.at-portal .sidebar {
+        transition: none;
+    }
+
+    .at-nav-backdrop {
+        animation: none;
+    }
+}
+
+/* =========================================================
+   NO FOOTER — compact sidebar reference (tagline, social,
+   credit) and room for the floating AI Assistant pill.
+   ========================================================= */
+
+html body.at-portal .sidebar-meta {
+    display: grid;
+    gap: 6px;
+    margin-top: 8px;
+    padding: 9px 4px 0;
+    border-top: 1px solid rgba(247, 247, 240, 0.14);
+    text-align: left;
+}
+
+html body.at-portal .sidebar-meta-tagline {
+    margin: 0;
+    color: rgba(247, 247, 240, 0.86);
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+html body.at-portal .sidebar-meta-social {
+    display: flex;
+    gap: 6px;
+}
+
+html body.at-portal .sidebar-meta-social a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 28px;
+    padding: 0 10px;
+    border: 1px solid rgba(247, 247, 240, 0.2);
+    border-radius: 999px;
+    color: #F7F7F0;
+    font-size: 11.5px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+html body.at-portal .sidebar-meta-social a:hover {
+    border-color: rgba(255, 194, 26, 0.55);
+    background: rgba(247, 247, 240, 0.08);
+}
+
+html body.at-portal .sidebar-meta-social a:focus-visible {
+    outline: 2px solid #FFC21A;
+    outline-offset: 2px;
+}
+
+html body.at-portal .sidebar-meta-social svg {
+    width: 13px;
+    height: 13px;
+    color: #FFC21A;
+}
+
+html body.at-portal .sidebar-meta-credit {
+    margin: 0;
+    color: rgba(247, 247, 240, 0.62);
+    font-size: 10.5px;
+    line-height: 1.45;
+}
+
+/* Sidebar stays one screen tall: trim the brand block's bottom gap. */
+html body.at-portal .sidebar .brand-logo {
+    margin-bottom: 14px;
+    padding-bottom: 14px;
+}
+
+/* Last content stays clear of the AI Assistant pill (≈48px + 28px offset). */
+html body.at-portal .main-content {
+    padding-bottom: 96px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html body.at-portal .sidebar-meta-social a {
+        transition: none;
+    }
 }
