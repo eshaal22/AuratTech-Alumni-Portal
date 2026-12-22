@@ -5212,7 +5212,7 @@ html body.at-portal .main-content {
 
 /* mt-auto pt-6 pb-2. The AI pill is ≈180px wide, 28px from the right edge,
    so the icons and divider stop ≈200px short of the right edge. */
-html body.at-portal .portal-bar-footer {
+html body:is(.at-portal, .at-footer-page) .portal-bar-footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -5224,7 +5224,7 @@ html body.at-portal .portal-bar-footer {
 }
 
 /* Hairline divider ends where the icons end, so it never runs under the AI pill. */
-html body.at-portal .portal-bar-footer::before {
+html body:is(.at-portal, .at-footer-page) .portal-bar-footer::before {
     content: "";
     position: absolute;
     top: 0;
@@ -5234,11 +5234,11 @@ html body.at-portal .portal-bar-footer::before {
     background: var(--bar-divider);
 }
 
-html body.at-portal .portal-bar-text {
+/* Credit and tagline as one tidy pair: credit on top, tagline beneath. */
+html body:is(.at-portal, .at-footer-page) .portal-bar-text {
     display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 2px 12px;
+    flex-direction: column;
+    gap: 1px;
     min-width: 0;
 }
 
@@ -5248,22 +5248,22 @@ html body.at-portal :is(.portal-bar-credit, .portal-bar-tagline) {
     line-height: 1.5;
 }
 
-html body.at-portal .portal-bar-credit {
+html body:is(.at-portal, .at-footer-page) .portal-bar-credit {
     color: #58338A;
     font-weight: 700;
 }
 
-html body.at-portal .portal-bar-tagline {
+html body:is(.at-portal, .at-footer-page) .portal-bar-tagline {
     color: #5A5468;
 }
 
-html body.at-portal .portal-bar-social {
+html body:is(.at-portal, .at-footer-page) .portal-bar-social {
     display: flex;
     flex: none;
     gap: 8px;
 }
 
-html body.at-portal .portal-bar-social a {
+html body:is(.at-portal, .at-footer-page) .portal-bar-social a {
     display: inline-grid;
     place-items: center;
     width: 32px;
@@ -5275,76 +5275,76 @@ html body.at-portal .portal-bar-social a {
     transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
-html body.at-portal .portal-bar-social a:hover {
+html body:is(.at-portal, .at-footer-page) .portal-bar-social a:hover {
     border-color: #E83488;
     background: #E83488;
     color: #FFFFFF;
 }
 
-html body.at-portal .portal-bar-social a:focus-visible {
+html body:is(.at-portal, .at-footer-page) .portal-bar-social a:focus-visible {
     outline: 2px solid #58338A;
     outline-offset: 2px;
 }
 
-html body.at-portal .portal-bar-social svg {
+html body:is(.at-portal, .at-footer-page) .portal-bar-social svg {
     width: 15px;
     height: 15px;
 }
 
 /* The global :empty rule would hide the icon shapes; keep them drawn. */
-html body.at-portal .portal-bar-social svg :is(path, rect, circle) {
+html body:is(.at-portal, .at-footer-page) .portal-bar-social svg :is(path, rect, circle) {
     display: inline;
 }
 
-html body[data-theme="dark"].at-portal .portal-bar-footer {
+html body[data-theme="dark"]:is(.at-portal, .at-footer-page) .portal-bar-footer {
     --bar-divider: rgba(241, 195, 236, 0.16);
 }
 
-html body[data-theme="dark"].at-portal .portal-bar-credit {
+html body[data-theme="dark"]:is(.at-portal, .at-footer-page) .portal-bar-credit {
     color: #F1C3EC;
 }
 
-html body[data-theme="dark"].at-portal .portal-bar-tagline {
+html body[data-theme="dark"]:is(.at-portal, .at-footer-page) .portal-bar-tagline {
     color: rgba(247, 247, 240, 0.7);
 }
 
-html body[data-theme="dark"].at-portal .portal-bar-social a {
+html body[data-theme="dark"]:is(.at-portal, .at-footer-page) .portal-bar-social a {
     border-color: rgba(241, 195, 236, 0.35);
     background: rgba(232, 52, 136, 0.14);
     color: #F1C3EC;
 }
 
-html body[data-theme="dark"].at-portal .portal-bar-social a:hover {
+html body[data-theme="dark"]:is(.at-portal, .at-footer-page) .portal-bar-social a:hover {
     background: #E83488;
     color: #FFFFFF;
 }
 
 @media (max-width: 1200px) {
-    html body.at-portal .portal-bar-footer {
+    html body:is(.at-portal, .at-footer-page) .portal-bar-footer {
         margin-inline: 25px;
         padding-right: 210px;
     }
 
-    html body.at-portal .portal-bar-footer::before {
+    html body:is(.at-portal, .at-footer-page) .portal-bar-footer::before {
         right: 210px;
     }
 }
 
 /* Phones: full-width bar, with room below it for the AI pill instead. */
 @media (max-width: 760px) {
-    html body.at-portal .portal-bar-footer {
+    html body:is(.at-portal, .at-footer-page) .portal-bar-footer {
         margin-inline: 16px;
         padding-right: 0;
         padding-bottom: 76px;
     }
 
-    html body.at-portal .portal-bar-footer::before {
+    html body:is(.at-portal, .at-footer-page) .portal-bar-footer::before {
         right: 0;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    html body.at-portal .portal-bar-social a {
+    html body:is(.at-portal, .at-footer-page) .portal-bar-social a {
         transition: none;
     }
 }
@@ -5466,5 +5466,22 @@ html body.at-portal :is(.replies-box, .admin-response-list, .admin-reply-form) {
     html body.at-portal .sidebar {
         width: 220px;
         min-width: 220px;
+    }
+}
+
+/* My Profile and the approval screen: the same bar closes their main card. */
+html body.at-footer-page .portal-bar-footer {
+    margin: 28px 0 0;
+    padding-right: 0;
+}
+
+html body.at-footer-page .portal-bar-footer::before {
+    right: 0;
+}
+
+@media (max-width: 760px) {
+    html body.at-footer-page .portal-bar-footer {
+        flex-wrap: wrap;
+        padding-bottom: 8px;
     }
 }
