@@ -2,6 +2,17 @@ import { supabase } from "../lib/supabaseClient";
 import { routeGuard } from "../lib/routeGuard";
 import { escapeHtml, hydratePortalHeader, PortalContent } from "../lib/portalData";
 import { SAMPLE_THREADS, shouldShowSamples } from "../lib/sampleContent";
+import {
+    ADMIN_AUTHOR_NAME,
+    adminBadge,
+    adminReplyTime,
+    isAdminFlagged,
+    isOfficial,
+    isPinMarker,
+    officialBadge,
+    pinnedBadge,
+    verifiedAdminIds
+} from "../lib/adminReplies";
 
 void routeGuard;
 
@@ -9,10 +20,12 @@ type DiscussionThread = PortalContent & {
     author: string;
     role: string;
     category: string;
-    replies: { id: string; author: string; text: string }[];
+    replies: { id: string; author: string; text: string; isAdmin?: boolean; official?: boolean; createdAt?: string; editedAt?: string }[];
     likes: number;
     likedByMe: boolean;
     isSample?: boolean;
+    /** Pinned to the top by an admin. */
+    pinned?: boolean;
 };
 
 const sampleThreads: DiscussionThread[] = SAMPLE_THREADS.map(sample => ({
@@ -115,15 +128,27 @@ async function loadThreads() {
         }, new Map<string, number>());
         likedIds = new Set(((ownReactions.data || []) as { content_id: string }[]).map(reaction => reaction.content_id));
     }
+    // Admin flags are only honoured for authors verified as admins.
+    const adminIds = await verifiedAdminIds(replies);
+    const pinnedThreads = new Set<string>();
     const repliesByThread = new Map<string, DiscussionThread["replies"]>();
     replies.forEach(reply => {
         const threadId = metadataText(reply, "thread_id");
         if (!threadId) return;
+        const isAdmin = isAdminFlagged(reply) && adminIds.has(reply.created_by);
+        if (isPinMarker(reply)) {
+            if (isAdmin) pinnedThreads.add(threadId);
+            return;
+        }
         const threadReplies = repliesByThread.get(threadId) || [];
         threadReplies.push({
             id: reply.id,
-            author: metadataText(reply, "author_name", "Alumni member"),
-            text: reply.body
+            author: isAdmin ? ADMIN_AUTHOR_NAME : metadataText(reply, "author_name", "Alumni member"),
+            text: reply.body,
+            isAdmin,
+            official: isAdmin && isOfficial(reply),
+            createdAt: reply.created_at,
+            editedAt: isAdmin ? metadataText(reply, "edited_at") || undefined : undefined
         });
         repliesByThread.set(threadId, threadReplies);
     });
@@ -132,7 +157,9 @@ async function loadThreads() {
         author: metadataText(thread, "author_name", "Alumni member"),
         role: metadataText(thread, "role", "Alumni Member"),
         category: metadataText(thread, "category", "Community"),
-        replies: repliesByThread.get(thread.id) || [],
+        replies: (repliesByThread.get(thread.id) || [])
+            .sort((a, b) => Number(Boolean(b.official)) - Number(Boolean(a.official))),
+        pinned: pinnedThreads.has(thread.id),
         likes: counts.get(thread.id) || 0,
         likedByMe: likedIds.has(thread.id)
     }));
@@ -155,6 +182,7 @@ function filteredThreads() {
     filtered.sort((a, b) => {
         // Real member posts always come before sample posts.
         if (Boolean(a.isSample) !== Boolean(b.isSample)) return a.isSample ? 1 : -1;
+        if (Boolean(a.pinned) !== Boolean(b.pinned)) return a.pinned ? -1 : 1;
         if (sort === "replies") return b.replies.length - a.replies.length;
         if (sort === "likes") return b.likes - a.likes;
         return new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
@@ -193,10 +221,12 @@ function renderThreads() {
         <article class="thread-card${thread.isSample ? " is-sample" : ""}" data-thread-id="${id}">
             <div class="card-ajrak-accent" aria-hidden="true"></div>
             <div class="thread-body">
-                <div class="thread-header"><div class="thread-author"><div class="thread-avatar">${escapeHtml(initials(thread.author))}</div><div><strong>${escapeHtml(thread.author)}</strong><span>${escapeHtml(thread.role)}</span></div></div><div class="thread-tags">${thread.isSample ? '<span class="sample-tag">Sample</span>' : ""}<span class="category-tag">${escapeHtml(thread.category)}</span></div></div>
+                <div class="thread-header"><div class="thread-author"><div class="thread-avatar">${escapeHtml(initials(thread.author))}</div><div><strong>${escapeHtml(thread.author)}</strong><span>${escapeHtml(thread.role)}</span></div></div><div class="thread-tags">${thread.isSample ? '<span class="sample-tag">Sample</span>' : ""}${thread.pinned ? pinnedBadge() : ""}<span class="category-tag">${escapeHtml(thread.category)}</span></div></div>
                 <h3>${escapeHtml(thread.title)}</h3><p>${escapeHtml(thread.body)}</p>
                 <div class="thread-footer">${likeControl}<span class="thread-action-btn is-static">${replyCount}</span></div>
-                <div class="replies-box">${thread.replies.map(reply => `<div class="reply-item"><strong>${escapeHtml(reply.author)}:</strong> ${escapeHtml(reply.text)}</div>`).join("")}${replyControl}</div>
+                <div class="replies-box">${thread.replies.map(reply => reply.isAdmin
+                    ? `<div class="reply-item is-admin${reply.official ? " is-official" : ""}"><div class="admin-reply-meta"><strong>${escapeHtml(reply.author)}</strong>${adminBadge()}${reply.official ? officialBadge() : ""}${reply.createdAt ? adminReplyTime(reply.createdAt, reply.editedAt) : ""}</div><p>${escapeHtml(reply.text)}</p></div>`
+                    : `<div class="reply-item"><strong>${escapeHtml(reply.author)}:</strong> ${escapeHtml(reply.text)}</div>`).join("")}${replyControl}</div>
             </div>
         </article>
     `;

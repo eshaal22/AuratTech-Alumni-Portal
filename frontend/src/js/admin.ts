@@ -3,6 +3,16 @@ import { routeGuard } from "../lib/routeGuard";
 import { escapeHtml, formatDate, formatTodayDate, inputValue, PortalContent, safeHttpUrl } from "../lib/portalData";
 import { draftPostFromNote } from "../utils/aiHelpers";
 import { mountAdminCopilot } from "../components/adminCopilot";
+import {
+    ADMIN_AUTHOR_NAME,
+    adminBadge,
+    adminReplyTime,
+    isAdminFlagged,
+    isOfficial,
+    isPinMarker,
+    officialBadge,
+    pinnedBadge
+} from "../lib/adminReplies";
 
 void routeGuard;
 
@@ -94,9 +104,83 @@ const PROJECT_STATUS_LABELS: Record<string, string> = {
 
 let adminItems: PortalContent[] = [];
 let profileNames = new Map<string, string>();
+/** Authors who have a member profile (admins do not). */
+let memberIds = new Set<string>();
 
 function isCommunityType(type: string): type is CommunityType {
     return (COMMUNITY_TYPES as string[]).includes(type);
+}
+
+/** An admin reply or pin. A flagged row from a member's profile is treated as a normal member reply. */
+function isAdminRow(item: PortalContent): boolean {
+    return item.type === "discussion_reply" && isAdminFlagged(item) && !memberIds.has(item.created_by);
+}
+
+function adminRowsFor(targetKey: "thread_id" | "review_id", targetId: string): PortalContent[] {
+    return adminItems
+        .filter(item => isAdminRow(item) && !isPinMarker(item) && getMetadataText(item, targetKey) === targetId)
+        .sort((a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime());
+}
+
+function pinMarkersFor(threadId: string): PortalContent[] {
+    return adminItems.filter(item => isAdminRow(item) && isPinMarker(item) && getMetadataText(item, "thread_id") === threadId);
+}
+
+const openAdminReplyForms = new Set<string>();
+let editingAdminReplyId = "";
+
+function adminResponsesMarkup(targetKey: "thread_id" | "review_id", targetId: string): string {
+    const rows = adminRowsFor(targetKey, targetId);
+    if (!rows.length) return "";
+    return `
+        <ol class="admin-response-list" aria-label="Admin replies">
+            ${rows.map(row => {
+                const id = escapeHtml(row.id);
+                const official = isOfficial(row);
+                if (editingAdminReplyId === row.id) {
+                    return `
+                <li class="admin-response is-editing">
+                    <form class="admin-reply-form" data-admin-edit-form="${id}">
+                        <label class="sr-only" for="admin-edit-${id}">Edit admin reply</label>
+                        <textarea id="admin-edit-${id}" rows="3" maxlength="1200" required>${escapeHtml(row.body)}</textarea>
+                        <div class="admin-reply-form-row">
+                            <button type="button" data-admin-edit-cancel="${id}">Cancel</button>
+                            <button type="submit" class="approve">Save changes</button>
+                        </div>
+                    </form>
+                </li>`;
+                }
+                return `
+                <li class="admin-response${official ? " is-official" : ""}">
+                    <div class="admin-reply-meta">
+                        <strong>${escapeHtml(ADMIN_AUTHOR_NAME)}</strong>${adminBadge()}${official ? officialBadge() : ""}
+                        ${adminReplyTime(row.created_at, getMetadataText(row, "edited_at") || undefined)}
+                    </div>
+                    <p>${escapeHtml(row.body)}</p>
+                    <div class="admin-response-actions">
+                        <button type="button" data-admin-reply-edit="${id}">Edit</button>
+                        <button type="button" data-admin-reply-official="${id}">${official ? "Remove official mark" : "Mark as official"}</button>
+                        <button class="delete" type="button" data-content-delete="${id}" data-content-label="admin reply">Delete</button>
+                    </div>
+                </li>`;
+            }).join("")}
+        </ol>
+    `;
+}
+
+function adminReplyFormMarkup(target: "thread" | "review", targetId: string): string {
+    const id = escapeHtml(targetId);
+    return `
+        <form class="admin-reply-form" data-admin-reply-form="${id}" data-admin-reply-target="${target}" ${openAdminReplyForms.has(targetId) ? "" : "hidden"}>
+            <label class="sr-only" for="admin-reply-${id}">Write an admin reply</label>
+            <textarea id="admin-reply-${id}" rows="3" maxlength="1200" placeholder="Write a warm, clear reply as AuratTech Admin..." required></textarea>
+            <div class="admin-reply-form-row">
+                <label class="admin-official-check"><input type="checkbox" name="official"> Mark as official response</label>
+                <button type="button" data-admin-reply-cancel="${id}">Cancel</button>
+                <button type="submit" class="approve">Post reply</button>
+            </div>
+        </form>
+    `;
 }
 
 function isAnonymousReview(item: PortalContent): boolean {
@@ -214,7 +298,8 @@ function renderProjects() {
 function renderCommunity() {
     const list = document.getElementById("communityAdminList");
     if (!list) return;
-    const posts = adminItems.filter(item => isCommunityType(item.type));
+    // Admin replies and pins are shown under the post they belong to, not as posts.
+    const posts = adminItems.filter(item => isCommunityType(item.type) && !isAdminRow(item));
     const threadTitles = new Map(
         adminItems.filter(item => item.type === "discussion_thread").map(item => [item.id, item.title])
     );
@@ -268,17 +353,33 @@ function renderCommunity() {
         } else if (category === "community_post") {
             context = getMetadataText(item, "tab_category");
         }
+        const id = escapeHtml(item.id);
+        const isThread = item.type === "discussion_thread";
+        const isReview = item.type === "safety_review";
+        const pinned = isThread && pinMarkersFor(item.id).length > 0;
+        const hidden = isReview && item.status !== "published";
+        const statusChip = isReview
+            ? (hidden ? '<span class="feature-status pending">Hidden from members</span>' : "")
+            : (item.status !== "published" && item.status !== "approved"
+                ? `<span class="feature-status ${escapeHtml(item.status)}">${escapeHtml(PROJECT_STATUS_LABELS[item.status] || item.status)}</span>`
+                : "");
         return `
-        <article class="feature-item admin-review-item">
-            <div>
+        <article class="feature-item admin-review-item${pinned ? " is-pinned" : ""}">
+            <div class="admin-review-main">
                 <h3>${escapeHtml(heading)}</h3>
                 <p>${escapeHtml(item.body)}</p>
                 <span class="feature-meta">${escapeHtml(authorName(item))} · ${escapeHtml(shortDate(item.created_at))}${context ? ` · ${escapeHtml(context)}` : ""}</span>
+                ${isThread || isReview ? adminResponsesMarkup(isThread ? "thread_id" : "review_id", item.id) : ""}
+                ${isThread || isReview ? adminReplyFormMarkup(isThread ? "thread" : "review", item.id) : ""}
             </div>
             <div class="feature-actions">
                 <span class="feature-status admin-review-type">${escapeHtml(COMMUNITY_CATEGORY_LABELS[category])}</span>
-                ${item.status !== "published" && item.status !== "approved" ? `<span class="feature-status ${escapeHtml(item.status)}">${escapeHtml(PROJECT_STATUS_LABELS[item.status] || item.status)}</span>` : ""}
-                <button class="delete" type="button" data-content-delete="${escapeHtml(item.id)}" data-content-label="${label}">Delete</button>
+                ${pinned ? pinnedBadge() : ""}
+                ${statusChip}
+                ${isThread || isReview ? `<button type="button" data-admin-reply-toggle="${id}" aria-expanded="${openAdminReplyForms.has(item.id)}">Reply as Admin</button>` : ""}
+                ${isThread ? `<button type="button" data-admin-pin="${id}">${pinned ? "Unpin" : "Pin thread"}</button>` : ""}
+                ${isReview ? `<button type="button" data-admin-review-visibility="${id}" data-next-status="${hidden ? "published" : "pending"}">${hidden ? "Show to members" : "Hide from members"}</button>` : ""}
+                <button class="delete" type="button" data-content-delete="${id}" data-content-label="${label}">Delete</button>
             </div>
         </article>
     `;
@@ -301,7 +402,7 @@ function renderActivity() {
     const records = new Map<string, ActivityRecord>();
     adminItems
         // Anonymous safety reviews are left out so they cannot be traced to a person.
-        .filter(item => (item.type === "project" || isCommunityType(item.type)) && !isAnonymousReview(item))
+        .filter(item => (item.type === "project" || isCommunityType(item.type)) && !isAnonymousReview(item) && !isAdminRow(item))
         .forEach(item => {
             const record = records.get(item.created_by) || {
                 userId: item.created_by,
@@ -348,6 +449,7 @@ async function loadProfileNames(userIds: string[]) {
         .select("id, full_name")
         .in("id", ids);
     if (error || !data) return;
+    memberIds = new Set((data as { id: string }[]).map(row => String(row.id)));
     profileNames = new Map(
         (data as { id: string; full_name: string | null }[])
             .filter(row => row.full_name?.trim())
@@ -693,6 +795,150 @@ async function handleContentDelete(event: Event) {
 
 document.getElementById("projectApprovalList")?.addEventListener("click", handleContentDelete);
 document.getElementById("communityAdminList")?.addEventListener("click", handleContentDelete);
+
+/* ---------- Admin replies, pins and safety moderation ---------- */
+
+/** Every admin write checks the session role first; RLS enforces it again on the server. */
+async function adminUserId(): Promise<string> {
+    const { data, error } = await supabase.auth.getUser();
+    if (error || !data.user || data.user.app_metadata?.role !== "admin") {
+        showMessage("Only AuratTech admins can do this. Please sign in with an admin account.");
+        return "";
+    }
+    return data.user.id;
+}
+
+async function updateRow(id: string, values: Record<string, unknown>, done: string) {
+    const { error } = await supabase.from("portal_content").update(values).eq("id", id);
+    if (error) {
+        showMessage(error.message);
+        return;
+    }
+    await loadAdminContent();
+    showMessage(done);
+}
+
+document.getElementById("communityAdminList")?.addEventListener("click", async event => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const button = target.closest<HTMLButtonElement>("button");
+    if (!button) return;
+    const data = button.dataset;
+
+    if (data.adminReplyToggle || data.adminReplyCancel) {
+        const id = data.adminReplyToggle || data.adminReplyCancel || "";
+        if (data.adminReplyToggle && !openAdminReplyForms.has(id)) openAdminReplyForms.add(id);
+        else openAdminReplyForms.delete(id);
+        renderCommunity();
+        document.querySelector<HTMLTextAreaElement>(`[data-admin-reply-form="${CSS.escape(id)}"] textarea`)?.focus();
+        return;
+    }
+    if (data.adminReplyEdit || data.adminEditCancel) {
+        editingAdminReplyId = data.adminReplyEdit || "";
+        renderCommunity();
+        if (editingAdminReplyId) document.querySelector<HTMLTextAreaElement>(`[data-admin-edit-form="${CSS.escape(editingAdminReplyId)}"] textarea`)?.focus();
+        return;
+    }
+    if (!(data.adminReplyOfficial || data.adminPin || data.adminReviewVisibility)) return;
+    const userId = await adminUserId();
+    if (!userId) return;
+    button.disabled = true;
+
+    if (data.adminReplyOfficial) {
+        const row = adminItems.find(item => item.id === data.adminReplyOfficial);
+        if (!row) {
+            button.disabled = false;
+            return;
+        }
+        const official = !isOfficial(row);
+        await updateRow(row.id, { metadata: { ...row.metadata, official } },
+            official ? "Reply marked as the official response." : "Official mark removed.");
+        return;
+    }
+
+    if (data.adminPin) {
+        const threadId = data.adminPin;
+        const markers = pinMarkersFor(threadId);
+        if (markers.length) {
+            const { error } = await supabase.from("portal_content").delete().in("id", markers.map(item => item.id));
+            if (error) {
+                button.disabled = false;
+                showMessage(error.message);
+                return;
+            }
+            await loadAdminContent();
+            showMessage("Thread unpinned.");
+            return;
+        }
+        const { error } = await supabase.from("portal_content").insert({
+            type: "discussion_reply",
+            created_by: userId,
+            title: "Pinned thread",
+            body: "",
+            status: "published",
+            metadata: { thread_id: threadId, is_admin: true, admin_pin: true, author_name: ADMIN_AUTHOR_NAME }
+        });
+        if (error) {
+            button.disabled = false;
+            showMessage(error.message);
+            return;
+        }
+        await loadAdminContent();
+        showMessage("Thread pinned to the top for members.");
+        return;
+    }
+
+    if (data.adminReviewVisibility) {
+        const status = data.nextStatus === "published" ? "published" : "pending";
+        await updateRow(data.adminReviewVisibility, { status },
+            status === "published" ? "Safety review is visible to members again." : "Safety review hidden from members.");
+    }
+});
+
+document.getElementById("communityAdminList")?.addEventListener("submit", async event => {
+    const form = event.target;
+    if (!(form instanceof HTMLFormElement)) return;
+    event.preventDefault();
+    const text = form.querySelector("textarea")?.value.trim() || "";
+    if (!text) return;
+    const userId = await adminUserId();
+    if (!userId) return;
+    const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    if (submit) submit.disabled = true;
+
+    const editId = form.dataset.adminEditForm;
+    if (editId) {
+        const row = adminItems.find(item => item.id === editId);
+        if (!row) {
+            if (submit) submit.disabled = false;
+            return;
+        }
+        editingAdminReplyId = "";
+        await updateRow(editId, { body: text, metadata: { ...row.metadata, edited_at: new Date().toISOString() } }, "Admin reply updated.");
+        return;
+    }
+
+    const targetId = form.dataset.adminReplyForm;
+    if (!targetId) return;
+    const targetKey = form.dataset.adminReplyTarget === "review" ? "review_id" : "thread_id";
+    const official = form.querySelector<HTMLInputElement>('input[name="official"]')?.checked === true;
+    const { error } = await supabase.from("portal_content").insert({
+        type: "discussion_reply",
+        created_by: userId,
+        title: "Admin reply",
+        body: text,
+        status: "published",
+        metadata: { [targetKey]: targetId, is_admin: true, official, author_name: ADMIN_AUTHOR_NAME }
+    });
+    if (error) {
+        if (submit) submit.disabled = false;
+        showMessage(error.message);
+        return;
+    }
+    openAdminReplyForms.delete(targetId);
+    await loadAdminContent();
+    showMessage(official ? "Official admin reply posted." : "Admin reply posted.");
+});
 
 void loadAdminContent();
 void loadPendingReports();

@@ -9,6 +9,17 @@ import {
     shouldShowSamples
 } from "../lib/sampleContent";
 import { createSkillTagInput, toSkillList } from "../components/skillTagInput";
+import {
+    ADMIN_AUTHOR_NAME,
+    adminBadge,
+    adminReplyTime,
+    isAdminFlagged,
+    isOfficial,
+    isPinMarker,
+    officialBadge,
+    pinnedBadge,
+    verifiedAdminIds
+} from "../lib/adminReplies";
 
 void routeGuard;
 
@@ -26,6 +37,11 @@ type Reply = {
     createdAt: string;
     /** Reply to a sample post: kept in this browser only, never sent to Supabase. */
     local?: boolean;
+    /** Written by a verified AuratTech admin. */
+    isAdmin?: boolean;
+    /** Marked by an admin as the official response. */
+    official?: boolean;
+    editedAt?: string;
 };
 
 type Thread = {
@@ -44,6 +60,8 @@ type Thread = {
     createdAt: string;
     metadata: Record<string, unknown>;
     isSample: boolean;
+    /** Pinned to the top by an admin. */
+    pinned?: boolean;
 };
 
 type SafetyReview = {
@@ -58,6 +76,8 @@ type SafetyReview = {
     author: string;
     createdAt: string;
     isSample: boolean;
+    /** Replies from AuratTech admins. */
+    responses?: Reply[];
 };
 
 const TABS: HubTab[] = ["discussions", "qa", "safety"];
@@ -250,18 +270,36 @@ async function loadCommunity() {
         likedIds = new Set(((ownReactions.data || []) as { content_id: string }[]).map(row => row.content_id));
     }
 
+    // Admin flags are only honoured for authors verified as admins.
+    const adminIds = await verifiedAdminIds(replyRows);
+    const pinnedThreads = new Set<string>();
+    const responsesByReview = new Map<string, Reply[]>();
     const repliesByThread = new Map<string, Reply[]>();
     replyRows.forEach(reply => {
+        const isAdmin = isAdminFlagged(reply) && adminIds.has(reply.created_by);
         const threadId = metaText(reply, "thread_id");
-        if (!threadId) return;
-        const list = repliesByThread.get(threadId) || [];
-        list.push({
+        const reviewId = metaText(reply, "review_id");
+        if (isPinMarker(reply)) {
+            if (isAdmin && threadId) pinnedThreads.add(threadId);
+            return;
+        }
+        const entry: Reply = {
             id: reply.id,
-            author: metaText(reply, "author_name", "Alumni member"),
+            author: isAdmin ? ADMIN_AUTHOR_NAME : metaText(reply, "author_name", "Alumni member"),
             text: reply.body,
-            createdAt: reply.created_at
-        });
-        repliesByThread.set(threadId, list);
+            createdAt: reply.created_at,
+            isAdmin,
+            official: isAdmin && isOfficial(reply),
+            editedAt: isAdmin ? metaText(reply, "edited_at") || undefined : undefined
+        };
+        if (reviewId) {
+            // Only admins respond to safety reviews.
+            if (!isAdmin) return;
+            responsesByReview.set(reviewId, [...(responsesByReview.get(reviewId) || []), entry]);
+            return;
+        }
+        if (!threadId) return;
+        repliesByThread.set(threadId, [...(repliesByThread.get(threadId) || []), entry]);
     });
 
     threads = rows.map(row => ({
@@ -279,7 +317,8 @@ async function loadCommunity() {
         likedByMe: likedIds.has(row.id),
         createdAt: row.created_at,
         metadata: row.metadata || {},
-        isSample: false
+        isSample: false,
+        pinned: pinnedThreads.has(row.id)
     }));
 
     reviews = ((safetyResult.data || []) as PortalContent[]).map(row => {
@@ -295,7 +334,8 @@ async function loadCommunity() {
             body: row.body,
             author: row.metadata?.anonymous === false ? metaText(row, "author_name", "Alumni member") : "Anonymous alumna",
             createdAt: row.created_at,
-            isSample: false
+            isSample: false,
+            responses: responsesByReview.get(row.id) || []
         };
     });
 
@@ -381,19 +421,22 @@ function replyTime(value: string): string {
     return formatDate(value, { dateStyle: "medium", timeStyle: "short" });
 }
 
-function repliesMarkup(thread: Thread, emptyText: string, label: string): string {
-    if (!thread.replies.length) {
-        return emptyText ? `<p class="hub-no-replies">${escapeHtml(emptyText)}</p>` : "";
-    }
+function replyListMarkup(replies: Reply[], label: string): string {
+    // Official admin responses come first; everything else stays in time order.
+    const ordered = [...replies].sort((a, b) => Number(Boolean(b.official)) - Number(Boolean(a.official)));
     return `
         <ol class="hub-reply-list" aria-label="${escapeHtml(label)}">
-            ${thread.replies.map(reply => `
-                <li class="hub-reply${reply.local ? " is-local" : ""}">
+            ${ordered.map(reply => `
+                <li class="hub-reply${reply.local ? " is-local" : ""}${reply.isAdmin ? " is-admin" : ""}${reply.official ? " is-official" : ""}">
                     <span class="hub-reply-avatar" aria-hidden="true">${escapeHtml(initials(reply.author))}</span>
                     <div class="hub-reply-content">
                         <div class="hub-reply-meta">
                             <strong>${escapeHtml(reply.author)}</strong>
-                            <time datetime="${escapeHtml(reply.createdAt)}">${escapeHtml(replyTime(reply.createdAt))}</time>
+                            ${reply.isAdmin ? adminBadge() : ""}
+                            ${reply.official ? officialBadge() : ""}
+                            ${reply.isAdmin
+                                ? adminReplyTime(reply.createdAt, reply.editedAt)
+                                : `<time datetime="${escapeHtml(reply.createdAt)}">${escapeHtml(replyTime(reply.createdAt))}</time>`}
                             ${reply.local ? '<span class="hub-reply-local">Only visible to you</span>' : ""}
                         </div>
                         <p>${escapeHtml(reply.text)}</p>
@@ -402,6 +445,13 @@ function repliesMarkup(thread: Thread, emptyText: string, label: string): string
             `).join("")}
         </ol>
     `;
+}
+
+function repliesMarkup(thread: Thread, emptyText: string, label: string): string {
+    if (!thread.replies.length) {
+        return emptyText ? `<p class="hub-no-replies">${escapeHtml(emptyText)}</p>` : "";
+    }
+    return replyListMarkup(thread.replies, label);
 }
 
 function replyForm(thread: Thread, placeholder: string, submitLabel: string): string {
@@ -436,7 +486,7 @@ function qaCard(thread: Thread): string {
             <div class="thread-body">
                 <div class="thread-header">
                     <div class="thread-author"><div class="thread-avatar">${escapeHtml(initials(thread.author))}</div><div><strong>${escapeHtml(thread.author)}</strong><span>${escapeHtml(thread.role)} · ${escapeHtml(formatDate(thread.createdAt, { dateStyle: "medium" }))}</span></div></div>
-                    <div class="thread-tags">${sampleTag(thread.isSample)}<span class="qa-status ${thread.solved ? "solved" : "open"}">${thread.solved ? "✓ Solved" : "● Open"}</span></div>
+                    <div class="thread-tags">${sampleTag(thread.isSample)}${thread.pinned ? pinnedBadge() : ""}<span class="qa-status ${thread.solved ? "solved" : "open"}">${thread.solved ? "✓ Solved" : "● Open"}</span></div>
                 </div>
                 <h3><span class="qa-mark" aria-hidden="true">Q</span>${escapeHtml(thread.title)}</h3>
                 <p>${escapeHtml(thread.body)}</p>
@@ -470,7 +520,7 @@ function discussionCard(thread: Thread): string {
             <div class="thread-body">
                 <div class="thread-header">
                     <div class="thread-author"><div class="thread-avatar">${escapeHtml(initials(thread.author))}</div><div><strong>${escapeHtml(thread.author)}</strong><span>${escapeHtml(thread.role)} · ${escapeHtml(formatDate(thread.createdAt, { dateStyle: "medium" }))}</span></div></div>
-                    <div class="thread-tags">${sampleTag(thread.isSample)}<span class="topic-tag">${escapeHtml(thread.topic)}</span></div>
+                    <div class="thread-tags">${sampleTag(thread.isSample)}${thread.pinned ? pinnedBadge() : ""}<span class="topic-tag">${escapeHtml(thread.topic)}</span></div>
                 </div>
                 <h3>${escapeHtml(thread.title)}</h3>
                 <p>${escapeHtml(thread.body)}</p>
@@ -506,6 +556,7 @@ function safetyCard(review: SafetyReview): string {
             <div class="safety-rating-row">${stars(review.rating)}<span class="safety-rating-value">${review.rating}/5</span></div>
             ${review.tags.length ? `<ul class="safety-tag-list" aria-label="Workplace tags">${review.tags.map(tag => `<li class="${WARNING_TAG.test(tag) ? "warn" : "ok"}">${WARNING_TAG.test(tag) ? "⚠ " : ""}${escapeHtml(tag)}</li>`).join("")}</ul>` : ""}
             <p class="safety-review-body">${escapeHtml(review.body)}</p>
+            ${review.responses?.length ? `<div class="replies-box safety-responses">${replyListMarkup(review.responses, "Responses from AuratTech")}</div>` : ""}
             <div class="hub-card-actions safety-actions">
                 <span class="safety-author">${escapeHtml(review.author)} · ${escapeHtml(formatDate(review.createdAt, { dateStyle: "medium" }))}</span>
                 ${review.isSample ? "" : `<button type="button" class="hub-btn subtle" data-report="${id}">Report</button>`}
@@ -517,6 +568,7 @@ function safetyCard(review: SafetyReview): string {
 function sortThreads(list: Thread[], sort: string): Thread[] {
     return [...list].sort((a, b) => {
         if (a.isSample !== b.isSample) return a.isSample ? 1 : -1;
+        if (Boolean(a.pinned) !== Boolean(b.pinned)) return a.pinned ? -1 : 1;
         if (sort === "replies" || sort === "answers") return b.replies.length - a.replies.length;
         if (sort === "likes") return b.likes - a.likes;
         if (sort === "unanswered") {

@@ -4388,7 +4388,7 @@ html body:has(> .portal-site-footer) .directory-banner {
     box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.85),
         inset 0 0 0 1px rgba(255, 255, 255, 0.45),
-        0 12px 30px rgba(62, 21, 104, 0.08),
+        0 16px 38px rgba(62, 21, 104, 0.14),
         0 2px 6px rgba(62, 21, 104, 0.05);
     background:
         radial-gradient(ellipse 42% 70% at 78% 28%, rgba(255, 214, 140, 0.16), rgba(255, 214, 140, 0) 70%),
@@ -4452,4 +4452,265 @@ html body[data-theme="dark"]:has(> .portal-site-footer) .directory-banner :is(.b
     html body:has(> .portal-site-footer) .directory-banner .banner-content {
         transform: none;
     }
+}
+
+/* =========================================================
+   ADMIN REPLIES — badges, official responses, pins, admin tools
+   Warm light cards; Purple "Admin", gold "Official response",
+   Light Neon Pink "Pinned by admin". Shared by member pages
+   (community, discussions) and the admin Community tab.
+   ========================================================= */
+
+:is(.admin-reply-badge, .admin-official-badge, .admin-pinned-badge) {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.admin-reply-badge {
+    background: #58338A;
+    color: #FFFFFF;
+}
+
+.admin-official-badge {
+    background: #FFC21A;
+    color: #04051F;
+}
+
+.admin-pinned-badge {
+    background: #F1C3EC;
+    color: #58338A;
+}
+
+.admin-reply-edited {
+    color: #6B6478;
+    font-size: 12px;
+}
+
+/* Member pages: an admin reply reads as a warm, clearly marked card. */
+html body :is(.hub-reply, .reply-item).is-admin {
+    border: 1px solid rgba(88, 51, 138, 0.22);
+    border-radius: 14px;
+    background: #FBF6FD;
+}
+
+html body :is(.hub-reply, .reply-item).is-official {
+    border-color: rgba(255, 194, 26, 0.75);
+    background: #FFF9E8;
+}
+
+.hub-reply.is-admin .hub-reply-meta,
+.admin-reply-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+}
+
+.reply-item.is-admin {
+    display: grid;
+    gap: 6px;
+    padding: 12px 14px;
+}
+
+.reply-item.is-admin p,
+.admin-response p {
+    margin: 0;
+    color: #292929;
+    line-height: 1.6;
+}
+
+.safety-responses {
+    margin-top: 12px;
+}
+
+/* Admin Community tab: replies listed under each post, plus the reply form. */
+.admin-review-main {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+#communityAdminList .admin-review-item {
+    align-items: flex-start;
+    gap: 18px;
+}
+
+#communityAdminList .admin-review-item > .feature-actions {
+    flex: 0 0 220px;
+    align-self: flex-start;
+    justify-content: flex-end;
+}
+
+.admin-reply-meta strong,
+.hub-reply.is-admin .hub-reply-meta strong {
+    font-size: 13.5px;
+}
+
+.admin-reply-meta time,
+.hub-reply.is-admin .hub-reply-meta time {
+    color: #6B6478;
+    font-size: 12px;
+}
+
+@media (max-width: 760px) {
+    #communityAdminList .admin-review-item {
+        flex-direction: column;
+    }
+
+    #communityAdminList .admin-review-item > .feature-actions {
+        flex-basis: auto;
+        justify-content: flex-start;
+    }
+}
+
+.admin-review-item.is-pinned {
+    border-color: rgba(232, 52, 136, 0.35);
+}
+
+.admin-response-list {
+    display: grid;
+    gap: 10px;
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.admin-response {
+    display: grid;
+    gap: 8px;
+    padding: 12px 14px;
+    border: 1px solid rgba(88, 51, 138, 0.2);
+    border-radius: 14px;
+    background: #FBF6FD;
+}
+
+.admin-response.is-official {
+    border-color: rgba(255, 194, 26, 0.75);
+    background: #FFF9E8;
+}
+
+.admin-response-actions,
+.admin-reply-form-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.admin-reply-form {
+    display: grid;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.admin-reply-form[hidden] {
+    display: none;
+}
+
+.admin-reply-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 84px;
+    padding: 12px 14px;
+    border: 1px solid rgba(88, 51, 138, 0.28);
+    border-radius: 12px;
+    background: #FFFFFF;
+    color: #04051F;
+    font: inherit;
+    resize: vertical;
+}
+
+.admin-reply-form textarea:focus-visible {
+    outline: 2px solid #E83488;
+    outline-offset: 2px;
+}
+
+.admin-official-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-right: auto;
+    color: #58338A;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+:is(.admin-response-actions, .admin-reply-form-row) button {
+    min-height: 36px;
+    padding: 0 14px;
+    border: 1px solid rgba(88, 51, 138, 0.3);
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: #58338A;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+:is(.admin-response-actions, .admin-reply-form-row) button.approve {
+    border-color: #58338A;
+    background: #58338A;
+    color: #FFFFFF;
+}
+
+:is(.admin-response-actions, .admin-reply-form-row) button.delete {
+    border-color: rgba(196, 36, 110, 0.4);
+    color: #C4246E;
+}
+
+/* Dark mode */
+body[data-theme="dark"] :is(.hub-reply, .reply-item).is-admin,
+body[data-theme="dark"] .admin-response {
+    border-color: rgba(241, 195, 236, 0.28);
+    background: rgba(241, 195, 236, 0.06);
+}
+
+body[data-theme="dark"] :is(.hub-reply, .reply-item).is-official,
+body[data-theme="dark"] .admin-response.is-official {
+    border-color: rgba(255, 194, 26, 0.5);
+    background: rgba(255, 194, 26, 0.07);
+}
+
+body[data-theme="dark"] :is(.reply-item.is-admin p, .admin-response p) {
+    color: #E9E4F0;
+}
+
+body[data-theme="dark"] .admin-reply-edited {
+    color: #B8AFC6;
+}
+
+body[data-theme="dark"] .admin-reply-badge {
+    background: #F1C3EC;
+    color: #2A1040;
+}
+
+body[data-theme="dark"] .admin-reply-form textarea {
+    border-color: rgba(241, 195, 236, 0.3);
+    background: #0E1030;
+    color: #FFFFFF;
+}
+
+body[data-theme="dark"] .admin-official-check {
+    color: #F1C3EC;
+}
+
+body[data-theme="dark"] :is(.admin-response-actions, .admin-reply-form-row) button {
+    border-color: rgba(241, 195, 236, 0.35);
+    background: transparent;
+    color: #F1C3EC;
+}
+
+body[data-theme="dark"] :is(.admin-response-actions, .admin-reply-form-row) button.approve {
+    border-color: #F1C3EC;
+    background: #F1C3EC;
+    color: #2A1040;
 }
