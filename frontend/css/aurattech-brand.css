@@ -5485,3 +5485,84 @@ html body.at-footer-page .portal-bar-footer::before {
         padding-bottom: 8px;
     }
 }
+
+/* =========================================================
+   AI ASSISTANT + FOOTER SPACING
+   Button: fixed bottom-5 right-5 z-40 on every page.
+   Pages keep pb-24 (96px) below the footer, so at the end of
+   the page the button sits in that space, never on the footer.
+   ========================================================= */
+
+html body .at-ai-root {
+    right: 20px;
+    bottom: 20px;
+    z-index: 40;
+}
+
+@media (max-width: 640px) {
+    html body .at-ai-root {
+        right: 20px;
+        bottom: 20px;
+    }
+}
+
+html body.at-footer-page > main {
+    padding-bottom: 96px;
+}
+
+/* With room reserved below, the bar runs full width: icons right-aligned. */
+html body:is(.at-portal, .at-footer-page) .portal-bar-footer {
+    padding-right: 0;
+    padding-bottom: 8px;
+}
+
+html body:is(.at-portal, .at-footer-page) .portal-bar-footer::before {
+    right: 0;
+}
+
+/* =========================================================
+   FOOTER PINNED TO THE BOTTOM EDGE
+   Main column: flex flex-col min-h-screen; footer: mt-auto pt-2 pb-2.
+   The AI button (fixed bottom-5 right-5, 180x48) sits beside the
+   footer row, so the row keeps pr-44 (176px) free on the right;
+   the hairline divider stops at the same point.
+   ========================================================= */
+
+html body.at-portal .main-content {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    padding-bottom: 0;
+}
+
+html body.at-portal .main-content > .portal-bar-footer {
+    margin-top: auto;
+    padding: 8px 176px 8px 0;
+}
+
+html body.at-portal .main-content > .portal-bar-footer::before {
+    right: 176px;
+}
+
+/* Narrower side margin (25px) below 1200px: reserve a little more. */
+@media (max-width: 1200px) {
+    html body.at-portal .main-content > .portal-bar-footer {
+        padding-right: 196px;
+    }
+
+    html body.at-portal .main-content > .portal-bar-footer::before {
+        right: 196px;
+    }
+}
+
+/* Phones: the button spans half the width, so it gets its own space below. */
+@media (max-width: 760px) {
+    html body.at-portal .main-content > .portal-bar-footer {
+        flex-wrap: wrap;
+        padding: 8px 0 76px;
+    }
+
+    html body.at-portal .main-content > .portal-bar-footer::before {
+        right: 0;
+    }
+}

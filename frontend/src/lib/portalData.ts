@@ -75,6 +75,8 @@ export async function hydratePortalHeader(): Promise<void> {
     formatTodayDate();
     const { data: userData } = await supabase.auth.getUser();
     if (!userData.user) return;
+    // Floating AI button on every signed-in page (loaded separately to keep pages light).
+    void import("../components/portalAssistant").then(module => module.mountPortalAssistant());
 
     const [{ data: profile }, { data: privateProfile }] = await Promise.all([
         supabase
