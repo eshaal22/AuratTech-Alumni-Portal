@@ -3,11 +3,11 @@
 
 # 💜 AuratTech Alumni Portal
 
-### Connecting Talent. Building Community. Creating Opportunities.
+### One Community. Endless Possibilities.
 
-A community-driven digital platform built for the **AuratTech Data & AI Fellowship Alumni Network** in Pakistan.
+**A Community Platform for the AuratTech Data & AI Fellowship Alumni Network**
 
-Designed to connect alumni, share opportunities, showcase projects, encourage collaboration, and build a supportive professional community.
+Built for the **AuratTech Data & AI Fellowship Alumni Hackathon / Contest 2026–27**.
 
 <br/>
 
@@ -24,39 +24,54 @@ Designed to connect alumni, share opportunities, showcase projects, encourage co
 
 ## 🌸 About the Project
 
-The AuratTech Alumni Portal is designed to bring fellowship alumni together in one centralized digital space.
+The **AuratTech Alumni Portal** is a centralized community platform developed for the AuratTech Data & AI Fellowship alumni network in Pakistan.
 
-Instead of relying on scattered communication channels, the platform provides a structured environment where members can connect, discover opportunities, collaborate on projects, participate in discussions, and stay updated with community activities.
+Built as part of the **2026–27 Alumni Hackathon / Contest**, the platform aims to create a dedicated digital space where fellows and alumnae can stay connected beyond their fellowship experience.
 
-**The goal is simple:** Build a connected alumni ecosystem that supports professional growth, knowledge sharing, and meaningful collaboration.
+It brings networking, professional opportunities, knowledge sharing, project collaboration, and community engagement together in one place.
+
+### 🎯 The Problem
+
+Alumni communities often rely on scattered communication channels to share opportunities, stay connected, and collaborate. This makes it difficult to maintain organized information, discover relevant opportunities, and build lasting professional connections.
+
+### 💡 The Solution
+
+A centralized alumni ecosystem where members can:
+
+- Connect with fellow alumni.
+- Discover jobs, fellowships, and competitions.
+- Share projects and professional achievements.
+- Participate in study circles and discussions.
+- Stay informed about events and announcements.
+- Contribute ideas to improve their community.
 
 ---
 
-## ✨ Key Features
+## ✨ Platform Features
 
-### 👥 Alumni Community
-- Alumni directory with community-visible profiles.
+### 👥 Alumni Networking
+- Searchable alumni directory.
+- Community-visible profiles.
 - Guided 5-step profile setup.
-- Cohort-based community interaction.
 - Separate public and private profile information.
 
-### 💼 Opportunities Board
-- Job opportunities and freelance gigs.
+### 💼 Opportunities Hub
+- Jobs and freelance opportunities.
 - Fellowships and exchange programs.
 - Competitions and hackathons.
-- Curated opportunities for alumni.
+- Career-related opportunities.
 
 ### 📅 Events & Announcements
 - Upcoming workshops and meetups.
 - Community announcements.
-- Centralized dashboard updates.
+- Centralized activity dashboard.
 
 ### 💬 Community & Collaboration
 - Community feed for posts and updates.
 - Study circles for peer learning.
 - Threaded discussions and Q&A.
-- Projects showcase for alumni work.
-- Feature board for suggestions and ideas.
+- Projects showcase.
+- Feature board for community suggestions.
 
 ### 🛡️ Workplace Safety Reviews
 - Community-driven workplace reviews.
@@ -67,127 +82,105 @@ Instead of relying on scattered communication channels, the platform provides a 
 - Review pending registrations.
 - Approve or reject alumni accounts.
 - Manage community content.
-- Control administrative access.
+- Administrative access controls.
 
 ---
 
-## 🔐 Authentication & Security Architecture
+## 🔄 User Onboarding & Approval Workflow
 
-Security and access control are central to the platform.
-
-The application uses Supabase as its backend infrastructure, eliminating the need for a separate Express or SQLite backend.
-
-| Component | Implementation |
-|---|---|
-| Authentication | Supabase Auth |
-| Database | PostgreSQL |
-| Authorization | Row-Level Security (RLS) |
-| Admin Roles | Supabase `app_metadata` |
-| Resume Storage | Private Supabase Storage |
-| Profile Photos | Private Supabase Storage |
-| Frontend | React + TypeScript |
-
-### Database Architecture
-
-The platform separates public profile information from sensitive personal information.
-
-**Core Tables**
-
-- `public.profiles` — Community-visible alumni profiles.
-- `public.profile_private` — Private contact information and resume metadata.
-- Community tables — Opportunities, events, posts, study circles, projects, discussions, feature suggestions, and workplace reviews.
-
-### Security Implementation
-
-- RLS policies enforce database-level access control.
-- Admin privileges are assigned through trusted administrative processes using `app_metadata`.
-- User-editable `user_metadata` is not trusted for authorization.
-- Resume PDFs are stored in private storage.
-- Resume access uses short-lived signed URLs.
-- Frontend environment variables contain only the Supabase URL and publishable/anon key.
-
----
-
-## 🔄 User Onboarding Workflow
-
-The platform follows an approval-based registration process.
+The portal uses an approval-based registration system to maintain a controlled alumni community.
 
 <div align="center">
 
-**01. Sign Up**
+**01 — Registration**
 
 ↓
 
-**02. Pending Account**
+**02 — Pending Account**
 
 ↓
 
-**03. Admin Review & Approval**
+**03 — Admin Review**
 
 ↓
 
-**04. Five-Step Profile Setup**
+**04 — Account Approval**
 
 ↓
 
-**05. Access the Alumni Portal**
+**05 — Five-Step Profile Setup**
+
+↓
+
+**06 — Alumni Portal Access**
 
 </div>
 
-### Registration Process
+### How It Works
 
-1. A new user registers through Supabase Auth.
-2. A pending alumni profile is initialized.
+1. A user registers through Supabase Auth.
+2. A pending profile is initialized.
 3. An Organization Admin reviews the registration.
 4. The admin approves or rejects the account.
-5. Approved alumni complete their profile setup.
-6. Alumni can upload their resume to private Supabase Storage.
+5. Approved alumni complete their five-step profile setup.
+6. Members can upload their resumes to private Supabase Storage.
 
 ---
 
-## 🏗️ Technology Stack
+## 🏗️ Architecture & Technology
+
+The application uses a serverless backend architecture powered by Supabase. The React frontend connects directly to Supabase without requiring a separate Express or SQLite backend.
 
 | Technology | Purpose |
 |---|---|
-| React | User interface |
-| Vite | Frontend development and build tooling |
-| TypeScript | Type-safe application development |
+| React | Frontend user interface |
+| Vite | Development and build tooling |
+| TypeScript | Type-safe development |
 | Tailwind CSS | Responsive UI styling |
-| Supabase Auth | User authentication |
+| Supabase Auth | Authentication |
 | PostgreSQL | Relational database |
 | Supabase RLS | Database access control |
 | Supabase Storage | Private file management |
 
+### 🔐 Security Architecture
+
+Security and data separation are important parts of the platform.
+
+**Authentication & Authorization**
+- User authentication through Supabase Auth.
+- Admin privileges assigned through trusted `app_metadata`.
+- Admin role represented by `{"role": "admin"}`.
+- User-editable `user_metadata` is never trusted for admin authorization.
+
+**Database Structure**
+
+| Table | Purpose |
+|---|---|
+| `public.profiles` | Community-visible alumni profiles |
+| `public.profile_private` | Private contact information and file metadata |
+| Community tables | Opportunities, events, feed, study circles, projects, discussions, and reviews |
+
+**Row-Level Security (RLS)**
+- RLS policies enforce access control at the database level.
+- Access to protected records is controlled through database policies.
+
+**Private Supabase Storage**
+
+| Bucket | Purpose |
+|---|---|
+| `resumes` | Private resume PDF storage |
+| `avatars` | Private profile photo storage |
+
+Resume files are stored under individual user IDs and accessed through short-lived signed URLs.
+
 ---
 
-## 📂 Project Structure
-
-```text
-AuratTech-Alumni-Portal/
-│
-├── supabase/
-│   └── setup.sql
-│
-├── src/
-│   ├── components/
-│   ├── pages/
-│   ├── ...
-│
-├── .env
-├── package.json
-├── package-lock.json
-└── README.md
-```
-
----
-
-## 🚀 Getting Started
-
-Follow these steps to run the project locally.
+## 🚀 Setup & Local Installation
 
 ### Prerequisites
 
-- Node.js and npm
+- Node.js
+- npm
 - Supabase account
 - Git
 
@@ -202,30 +195,30 @@ cd YOUR_PROJECT_FOLDER
 
 1. Create a Supabase project.
 2. Open the Supabase SQL Editor.
-3. Run the SQL script:
+3. Run the setup script:
 
 ```text
 supabase/setup.sql
 ```
 
-This script sets up the database tables, RLS policies, and private storage buckets.
+The script creates the database tables, RLS policies, and private storage buckets.
 
-**Note:** If the project is already initialized, review the SQL script before rerunning it to ensure existing data and policies are handled safely.
+**Note:** Review the setup script before rerunning it on an existing project, particularly if it contains policies or operations that may affect existing data.
 
 ### 3. Configure Environment Variables
 
-Create a `.env` file in the project root.
+Create a `.env` file in the project root:
 
 ```env
 VITE_SUPABASE_URL=your_supabase_project_url
 VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
 ```
 
-Never expose your Supabase `service_role` key or secret key in frontend code.
+> **Security Warning:** Never expose your Supabase `service_role` key or secret key in frontend code.
 
-### 4. Configure Organization Admin
+### 4. Assign Organization Admin Access
 
-Assign the admin role through a trusted administrative process.
+Grant administrative access through a trusted administrative process, such as the Supabase Dashboard or a server-side Admin API.
 
 Example `app_metadata`:
 
@@ -235,47 +228,85 @@ Example `app_metadata`:
 }
 ```
 
-Do not allow users to grant themselves admin privileges.
+Never allow users to assign themselves administrative privileges.
 
 ### 5. Install Dependencies
 
-```bash
+```powershell
 npm install
 ```
 
 ### 6. Start the Development Server
 
-```bash
+```powershell
 npm run dev
 ```
 
-Open the local URL displayed in your terminal.
+Open the local development URL displayed in your terminal.
 
 ---
 
-## 🎯 Project Objectives
+## 📂 Project Structure
 
-- Create a centralized alumni networking platform.
-- Improve access to professional opportunities.
-- Encourage peer-to-peer learning and collaboration.
-- Showcase alumni projects and achievements.
-- Establish structured community communication.
-- Implement secure authentication and role-based access.
+```text
+AuratTech-Alumni-Portal/
+│
+├── supabase/
+│   └── setup.sql
+│
+├── src/
+│   ├── components/
+│   ├── pages/
+│   └── ...
+│
+├── .env
+├── package.json
+├── package-lock.json
+└── README.md
+```
 
 ---
 
-## 👩‍💻 Built For
+## 🌱 Project Impact & Vision
 
-**AuratTech Data & AI Fellowship Alumni Network**
+The portal is designed to support a stronger and more connected alumni ecosystem.
 
-A community-focused initiative designed to strengthen connections and create opportunities for alumni across Pakistan.
+Its broader goals include:
+
+- **Connection:** Strengthening relationships across fellowship cohorts.
+- **Opportunity:** Making professional opportunities easier to discover.
+- **Collaboration:** Encouraging peer learning and project partnerships.
+- **Visibility:** Giving alumni a space to showcase their work.
+- **Community:** Creating a structured space for communication and feedback.
+
+The vision is to make the fellowship experience continue through an active, collaborative alumni network.
+
+---
+
+## 🏆 Hackathon Project
+
+**Event:** AuratTech Data & AI Fellowship Alumni Hackathon / Contest
+
+**Edition:** 2026–27
+
+**Project:** AuratTech Alumni Portal
+
+**Focus:** Alumni Networking, Community Engagement, Professional Opportunities & Collaboration.
+
+---
+
+## 👩‍💻 License & Acknowledgment
+
+Built for the **AuratTech Data & AI Fellowship Alumni Network** as part of its 2026–27 Alumni Hackathon / Contest.
+
+Created with a focus on community, collaboration, and meaningful opportunities.
 
 ---
 
 <div align="center">
 
-### 💜 Connecting Alumni, Empowering Futures.
+### 💜 Beyond the Fellowship, Into the Future.
 
-*Built with purpose, collaboration, and community in mind.*
+**Connecting People. Creating Opportunities. Building Community.**
 
 </div>
