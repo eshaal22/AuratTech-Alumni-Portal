@@ -157,7 +157,7 @@ function projectCard(project: ProjectRow): string {
         <article class="project-card" data-project-id="${escapeHtml(project.id)}">
             <div class="project-card-cover">
                 <span class="project-card-mark" aria-hidden="true">${escapeHtml(projectInitials(title))}</span>
-                ${cover ? `<img src="${escapeHtml(cover)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ""}
+                ${cover ? `<img src="${escapeHtml(cover)}" alt="${escapeHtml(title)} cover image" loading="lazy" referrerpolicy="no-referrer">` : ""}
                 <span class="project-status-badge ${escapeHtml(status === "published" ? "approved" : status)}">${escapeHtml(statusLabel)}</span>
             </div>
             <div class="project-card-body">

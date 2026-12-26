@@ -4316,7 +4316,7 @@ html body.at-portal :is(.directory-banner, .discussions-banner, .safety-banner) 
 html body.at-portal :is(.directory-banner, .discussions-banner, .safety-banner) .banner-actions .primary-action {
     border: 1px solid #E83488;
     background: #E83488;
-    color: #FFFFFF;
+    color: #04051F;
 }
 
 html body.at-portal :is(.directory-banner, .discussions-banner, .safety-banner) .banner-actions .secondary-action {
@@ -5278,7 +5278,7 @@ html body:is(.at-portal, .at-footer-page) .portal-bar-social a {
 html body:is(.at-portal, .at-footer-page) .portal-bar-social a:hover {
     border-color: #E83488;
     background: #E83488;
-    color: #FFFFFF;
+    color: #04051F;
 }
 
 html body:is(.at-portal, .at-footer-page) .portal-bar-social a:focus-visible {
@@ -5316,7 +5316,7 @@ html body[data-theme="dark"]:is(.at-portal, .at-footer-page) .portal-bar-social 
 
 html body[data-theme="dark"]:is(.at-portal, .at-footer-page) .portal-bar-social a:hover {
     background: #E83488;
-    color: #FFFFFF;
+    color: #04051F;
 }
 
 @media (max-width: 1200px) {

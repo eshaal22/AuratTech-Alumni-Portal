@@ -1446,7 +1446,7 @@ body .setup-container .upload-btn {
 body .setup-container .upload-btn:hover {
     border-color: #E83488;
     background: #E83488;
-    color: #FFFFFF;
+    color: #04051F;
 }
 
 body[data-theme="dark"] .setup-container .photo-circle {
