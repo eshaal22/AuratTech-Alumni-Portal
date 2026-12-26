@@ -2,6 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import "../../css/ai-copilot.css";
 import { generateBioDraft } from "../utils/aiHelpers";
 import { draftSafePortalOutreach, suggestSkillShareSquad } from "../utils/contestFeatures";
+import { addHeaderControls, addMessage, bindDrawer, explainCurrentPage, fillLauncher } from "./copilotUi";
 
 type AlumniCopilotOptions = {
     supabase: SupabaseClient;
@@ -42,32 +43,6 @@ type PortalItem = {
 };
 
 const GEMINI_API_KEY = import.meta.env.VITE_GEMINI_API_KEY?.trim();
-
-function addMessage(container: HTMLElement, text: string, role: "assistant" | "user" | "error"): HTMLParagraphElement {
-    const message = document.createElement("p");
-    message.className = "at-ai-message";
-    message.dataset.role = role;
-    message.textContent = text;
-    container.append(message);
-    container.scrollTop = container.scrollHeight;
-    return message;
-}
-
-async function copyText(text: string): Promise<void> {
-    if (navigator.clipboard) {
-        await navigator.clipboard.writeText(text);
-        return;
-    }
-    const textarea = document.createElement("textarea");
-    textarea.value = text;
-    textarea.style.position = "fixed";
-    textarea.style.opacity = "0";
-    document.body.append(textarea);
-    textarea.select();
-    const copied = document.execCommand("copy");
-    textarea.remove();
-    if (!copied) throw new Error("Copying is not available in this browser.");
-}
 
 function words(values: readonly string[]): Set<string> {
     return new Set(values.flatMap(value => value.toLowerCase().match(/[a-z0-9+#]+/g) || []));
@@ -130,15 +105,18 @@ async function askGemini(question: string, profile: AlumniCopilotOptions["profil
             return "Use the Find Mentors action to see approved alumnae matched to your skills and fellowship track.";
         }
         if (normalized.includes("job") || normalized.includes("opportunity") || normalized.includes("event")) {
-            return "Use the Latest Opportunities action to see active jobs, fellowships, and events.";
+            return "Use the Summarize opportunities action for a quick overview of active jobs, fellowships, and events.";
         }
         if (normalized.includes("message") || normalized.includes("outreach") || normalized.includes("network")) {
-            return "Use the Networking Message action for a one-click, skills-aware outreach message.";
+            return "Use the Draft intro/referral note action for a ready-to-copy, skills-aware note.";
         }
         if (normalized.includes("bio")) {
             return "Use the Polish My Bio action to create a concise professional bio from your profile.";
         }
-        return "I can help with mentors, opportunities, networking messages, and profile bios. Choose a quick action or ask a career question.";
+        if (normalized.includes("safe") || normalized.includes("company") || normalized.includes("workplace")) {
+            return "Use the Check company safety tips action for a short checklist and the latest alumni safety reviews.";
+        }
+        return "I can summarize opportunities, draft intro or referral notes, share company safety tips, and explain this page. Choose a quick action or ask a career question.";
     }
 
     const response = await fetch(
@@ -173,7 +151,7 @@ export function mountAlumniCopilot(options: AlumniCopilotOptions): () => void {
     const launcher = document.createElement("button");
     launcher.type = "button";
     launcher.className = "at-ai-launcher";
-    launcher.textContent = "✨ Alumni AI Assistant";
+    fillLauncher(launcher, "✨", "Alumni AI Assistant");
     launcher.setAttribute("aria-expanded", "false");
     launcher.setAttribute("aria-controls", "at-alumni-copilot-drawer");
 
@@ -196,7 +174,7 @@ export function mountAlumniCopilot(options: AlumniCopilotOptions): () => void {
     close.className = "at-ai-close";
     close.setAttribute("aria-label", "Close Alumni AI Assistant");
     close.textContent = "×";
-    header.append(heading, close);
+    header.append(heading);
 
     const body = document.createElement("div");
     body.className = "at-ai-body";
@@ -236,6 +214,14 @@ export function mountAlumniCopilot(options: AlumniCopilotOptions): () => void {
     const showError = (error: unknown) => {
         addMessage(messages, error instanceof Error ? error.message : "Something went wrong. Please try again.", "error");
     };
+    const greet = () => addMessage(messages, "Hello! Pick a quick action below, or ask me about opportunities, intros and referrals, workplace safety, or this page.", "assistant", false);
+    addHeaderControls(heading, header, close, "Alumni", () => {
+        if (busy) return;
+        messages.replaceChildren();
+        mentors = [];
+        greet();
+        input.focus();
+    });
     const makeChip = (label: string, action: () => void | Promise<void>) => {
         const button = document.createElement("button");
         button.type = "button";
@@ -244,22 +230,93 @@ export function mountAlumniCopilot(options: AlumniCopilotOptions): () => void {
         button.addEventListener("click", () => void action());
         chips.append(button);
     };
-    const addCopyButton = (text: string) => {
-        const copy = document.createElement("button");
-        copy.type = "button";
-        copy.className = "at-ai-copy";
-        copy.textContent = "Copy";
-        copy.addEventListener("click", async () => {
-            try {
-                await copyText(text);
-                copy.textContent = "Copied";
-            } catch (error) {
-                showError(error);
+    makeChip("📊 Summarize opportunities", async () => {
+        if (busy) return;
+        setBusy(true);
+        addMessage(messages, "Summarize the latest opportunities for me.", "user");
+        try {
+            const items = await queryPublishedContent(options.supabase);
+            if (!items.length) {
+                addMessage(messages, "No active opportunities or events are available yet.", "assistant");
+                return;
             }
+            const opportunities = items.filter(item => item.type === "opportunity");
+            const events = items.filter(item => item.type === "event");
+            const categories = new Map<string, number>();
+            opportunities.forEach(item => {
+                const category = typeof item.metadata.category === "string" && item.metadata.category ? item.metadata.category : "General";
+                categories.set(category, (categories.get(category) || 0) + 1);
+            });
+            const mix = Array.from(categories, ([name, count]) => `${name} (${count})`).join(", ");
+            const lines = [
+                `Opportunity summary: ${opportunities.length} recent opportunit${opportunities.length === 1 ? "y" : "ies"} and ${events.length} event${events.length === 1 ? "" : "s"}.`,
+                mix ? `Mix: ${mix}.` : "",
+                "",
+                ...items.slice(0, 5).map(item => `• ${formatOpportunity(item)}`),
+                "",
+                "Open Verified Opportunities to save or apply."
+            ].filter((line, index, all) => line || (index > 0 && all[index - 1]));
+            addMessage(messages, lines.join("\n"), "assistant");
+        } catch (error) {
+            showError(error);
+        } finally {
+            setBusy(false);
+        }
+    });
+
+    makeChip("✉️ Draft intro/referral note", () => {
+        addMessage(messages, "Draft an intro or referral note for me.", "user");
+        const note = draftSafePortalOutreach({
+            recipientName: mentors[0]?.full_name,
+            senderName: options.profile?.full_name || "",
+            skills: options.profile?.skills || [],
+            purpose: "learn about your team and ask whether you would feel comfortable referring me for a suitable role"
         });
-        messages.append(copy);
-        messages.scrollTop = messages.scrollHeight;
-    };
+        addMessage(messages, `${note}\n\nTip: share your CV only after they agree, and keep the conversation on the AuratTech portal or LinkedIn.`, "assistant");
+    });
+
+    makeChip("🛡️ Check company safety tips", async () => {
+        if (busy) return;
+        setBusy(true);
+        addMessage(messages, "What should I check before joining a company?", "user");
+        const tips = [
+            "Company safety checklist",
+            "• Look for a real company website, LinkedIn page and office address.",
+            "• Never pay a fee or deposit to apply, train or get hired.",
+            "• Ask for a written offer with role, salary and working hours.",
+            "• Ask about the harassment policy and who you can report to.",
+            "• Prefer video interviews with company email addresses, not personal chats only.",
+            "• Tell someone you trust when and where you have an in-person interview."
+        ];
+        try {
+            const { data, error } = await options.supabase
+                .from("portal_content")
+                .select("metadata, created_at")
+                .eq("type", "safety_review")
+                .eq("status", "published")
+                .order("created_at", { ascending: false })
+                .limit(5);
+            if (error) throw error;
+            const reviews = (data || []).map(row => {
+                const meta = (row.metadata || {}) as Record<string, unknown>;
+                const name = typeof meta.company_name === "string" && meta.company_name ? meta.company_name : "Workplace";
+                const rating = typeof meta.rating === "number" && meta.rating > 0 ? ` · ${meta.rating}/5` : "";
+                return `• ${name}${rating}`;
+            });
+            if (reviews.length) tips.push("", "Latest alumni safety reviews", ...reviews);
+        } catch {
+            // Reviews are optional here; the checklist still helps.
+        } finally {
+            tips.push("", "Open Company Safety Reviews for the full reviews.");
+            addMessage(messages, tips.join("\n"), "assistant");
+            setBusy(false);
+        }
+    });
+
+    makeChip("🧭 Explain current page", () => {
+        addMessage(messages, "Explain this page.", "user");
+        addMessage(messages, explainCurrentPage(), "assistant");
+    });
 
     makeChip("👩‍💻 Find Mentors", async () => {
         if (busy) return;
@@ -290,46 +347,6 @@ export function mountAlumniCopilot(options: AlumniCopilotOptions): () => void {
         } finally {
             setBusy(false);
         }
-    });
-
-    makeChip("🚀 Latest Opportunities", async () => {
-        if (busy) return;
-        setBusy(true);
-        addMessage(messages, "Loading the latest jobs, fellowships, and events...", "user");
-        try {
-            const items = await queryPublishedContent(options.supabase);
-            addMessage(
-                messages,
-                items.length
-                    ? `Latest opportunities and events\n${items.map(formatOpportunity).join("\n")}`
-                    : "No active opportunities or events are available yet.",
-                "assistant"
-            );
-        } catch (error) {
-            showError(error);
-        } finally {
-            setBusy(false);
-        }
-    });
-
-    makeChip("✉️ Networking Message", () => {
-        const skills = (options.profile?.skills || []).slice(0, 3).join(", ");
-        const mentor = mentors[0];
-        const recipient = mentor ? ` ${mentor.full_name}` : "";
-        const message = `Hello${recipient}! I am an AuratTech alumna${skills ? ` with experience in ${skills}` : ""}. I admire your work and would value a brief conversation about your career journey. Would you be open to connecting?`;
-        addMessage(messages, message, "assistant");
-        addCopyButton(message);
-    });
-
-    makeChip("✉️ Safe Outreach", () => {
-        const message = draftSafePortalOutreach({
-            recipientName: mentors[0]?.full_name,
-            senderName: options.profile?.full_name || "",
-            skills: options.profile?.skills || [],
-            purpose: "learn about your career journey"
-        });
-        addMessage(messages, message, "assistant");
-        addCopyButton(message);
     });
 
     makeChip("🤝 Skill-Share Squad", async () => {
@@ -379,16 +396,9 @@ export function mountAlumniCopilot(options: AlumniCopilotOptions): () => void {
             variation: 1
         });
         addMessage(messages, bio, "assistant");
-        addCopyButton(bio);
     });
 
-    const setOpen = (open: boolean) => {
-        drawer.hidden = !open;
-        launcher.setAttribute("aria-expanded", String(open));
-        if (open) input.focus();
-    };
-    launcher.addEventListener("click", () => setOpen(Boolean(drawer.hidden)));
-    close.addEventListener("click", () => setOpen(false));
+    bindDrawer(launcher, drawer, close, input);
     compose.addEventListener("submit", event => {
         event.preventDefault();
         const question = input.value.trim();
@@ -402,6 +412,6 @@ export function mountAlumniCopilot(options: AlumniCopilotOptions): () => void {
             .finally(() => setBusy(false));
     });
 
-    addMessage(messages, "Hello! I can help with mentors, opportunities, networking, and your professional bio.", "assistant");
+    greet();
     return () => root.remove();
 }

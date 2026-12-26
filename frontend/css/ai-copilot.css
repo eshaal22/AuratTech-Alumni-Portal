@@ -250,3 +250,323 @@
         width: calc(100vw - 32px);
     }
 }
+
+/* =========================================================
+   AI ASSISTANT POLISH — gradient-border pill, context dot,
+   role badge, New chat, copy on replies, slide-up drawer.
+   Bright Screen palette: Pink→Lavender border, Ink text.
+   ========================================================= */
+
+/* Launcher: white pill, Pink→Lavender gradient border and glow, Ink text. */
+.at-ai-root .at-ai-launcher {
+    position: relative;
+    gap: 6px;
+    padding: 0 18px 0 14px;
+    border: 2px solid transparent;
+    background:
+        linear-gradient(#FFFFFF, #FFFFFF) padding-box,
+        linear-gradient(135deg, #E83488 0%, #9950F6 100%) border-box;
+    color: #04051F;
+    box-shadow:
+        0 10px 26px -10px rgba(232, 52, 136, 0.55),
+        0 6px 18px -8px rgba(153, 80, 246, 0.45);
+    transition: transform 220ms cubic-bezier(0.34, 1.4, 0.64, 1), box-shadow 220ms ease-out;
+}
+
+.at-ai-root .at-ai-launcher-icon {
+    font-size: 15px;
+    line-height: 1;
+}
+
+/* Hover: micro-tilt, stronger glow, one soft pulse ring. */
+.at-ai-root .at-ai-launcher:hover {
+    transform: translate3d(0, -2px, 0) rotate(-1.5deg);
+    border-color: transparent;
+    box-shadow:
+        0 14px 30px -10px rgba(232, 52, 136, 0.6),
+        0 10px 24px -8px rgba(153, 80, 246, 0.55);
+}
+
+.at-ai-root .at-ai-launcher:active {
+    transform: scale(0.97);
+}
+
+.at-ai-root .at-ai-launcher::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    box-shadow: 0 0 0 2px rgba(153, 80, 246, 0.45);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.at-ai-root .at-ai-launcher:hover::after {
+    animation: at-ai-pulse 900ms ease-out 1;
+}
+
+@keyframes at-ai-pulse {
+    0%   { opacity: 0.9; transform: scale(1); }
+    100% { opacity: 0;   transform: scale(1.12); }
+}
+
+/* Context dot: shows until the drawer is opened in this session. */
+.at-ai-root .at-ai-dot {
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    width: 12px;
+    height: 12px;
+    border: 2px solid #FFFFFF;
+    border-radius: 50%;
+    background: #E83488;
+    box-shadow: 0 0 0 0 rgba(232, 52, 136, 0.5);
+    animation: at-ai-dot 2.4s ease-out infinite;
+}
+
+@keyframes at-ai-dot {
+    0%   { transform: scale(1); }
+    15%  { transform: scale(1.2); }
+    30%  { transform: scale(1); }
+    100% { transform: scale(1); }
+}
+
+body[data-theme="dark"] .at-ai-root .at-ai-launcher {
+    background:
+        linear-gradient(#04051F, #04051F) padding-box,
+        linear-gradient(135deg, #E83488 0%, #9950F6 100%) border-box;
+    color: #FFFFFF;
+}
+
+body[data-theme="dark"] .at-ai-root .at-ai-dot {
+    border-color: #04051F;
+}
+
+/* Drawer: slides up over 200ms. */
+.at-ai-root .at-ai-drawer:not([hidden]) {
+    animation: at-ai-slide-up 200ms ease-out both;
+    transform-origin: 100% 100%;
+}
+
+@keyframes at-ai-slide-up {
+    from { opacity: 0; transform: translate3d(0, 12px, 0); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* Compact header: Purple (alumni) or Ink (admin), white text, role badge. */
+.at-ai-root .at-ai-header {
+    gap: 10px;
+    padding: 12px 12px 12px 16px;
+}
+
+.at-ai-alumni .at-ai-header {
+    background: #58338A;
+}
+
+.at-ai-admin .at-ai-header {
+    background: #04051F;
+}
+
+.at-ai-root .at-ai-title {
+    font-family: 'Space Grotesk', 'DM Sans', system-ui, sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.at-ai-root .at-ai-subtitle {
+    font-size: 11.5px;
+}
+
+.at-ai-root .at-ai-badge {
+    display: inline-block;
+    margin-bottom: 5px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    color: #04051F;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.at-ai-alumni .at-ai-badge {
+    background: #F1C3EC;
+}
+
+.at-ai-admin .at-ai-badge {
+    background: #FFC21A;
+}
+
+.at-ai-root .at-ai-header-actions {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 6px;
+}
+
+.at-ai-root .at-ai-new {
+    min-height: 30px;
+    padding: 0 12px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #FFFFFF;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.at-ai-root .at-ai-new:hover {
+    border-color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.at-ai-root .at-ai-close {
+    width: 30px;
+    height: 30px;
+    font-size: 20px;
+}
+
+.at-ai-root :is(.at-ai-new, .at-ai-close):focus-visible {
+    outline: 2px solid #F1C3EC;
+    outline-offset: 2px;
+}
+
+/* Chips: crisp pills with a small lift. */
+.at-ai-root .at-ai-chip {
+    transition: transform 180ms cubic-bezier(0.34, 1.4, 0.64, 1), border-color 180ms ease, background-color 180ms ease;
+}
+
+.at-ai-root .at-ai-chip:hover:not(:disabled) {
+    transform: translate3d(0, -1px, 0);
+}
+
+/* Copy button under each reply: small and quiet. */
+.at-ai-root .at-ai-copy {
+    margin-top: -4px;
+    padding: 4px 10px;
+    font-size: 11px;
+}
+
+/* Send: Pink fill carries Ink text. */
+.at-ai-root .at-ai-send {
+    color: #04051F;
+}
+
+.at-ai-root .at-ai-send:hover:not(:disabled) {
+    background: #58338A;
+    color: #FFFFFF;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .at-ai-root .at-ai-launcher,
+    .at-ai-root .at-ai-launcher:hover,
+    .at-ai-root .at-ai-launcher:active,
+    .at-ai-root .at-ai-chip,
+    .at-ai-root .at-ai-chip:hover {
+        transform: none;
+        transition: none;
+    }
+
+    .at-ai-root .at-ai-launcher:hover::after,
+    .at-ai-root .at-ai-dot,
+    .at-ai-root .at-ai-drawer:not([hidden]) {
+        animation: none;
+    }
+}
+
+/* =========================================================
+   ADMIN AI COPILOT — Purple accent (#58338A, white text).
+   The Alumni AI Assistant keeps its white pill and Purple header.
+   ========================================================= */
+
+/* Button: solid Purple pill, white text, Pink→Lavender glow ring on hover/focus. */
+.at-ai-root.at-ai-admin .at-ai-launcher,
+body[data-theme="dark"] .at-ai-root.at-ai-admin .at-ai-launcher {
+    border: 2px solid #58338A;
+    background: #58338A;
+    color: #FFFFFF;
+    box-shadow:
+        0 10px 24px -10px rgba(88, 51, 138, 0.55),
+        0 4px 10px -4px rgba(232, 52, 136, 0.22);
+}
+
+.at-ai-root.at-ai-admin .at-ai-launcher:hover,
+.at-ai-root.at-ai-admin .at-ai-launcher:focus-visible {
+    border-color: #58338A;
+    background: #58338A;
+    box-shadow:
+        0 0 0 3px rgba(232, 52, 136, 0.45),
+        0 0 0 6px rgba(153, 80, 246, 0.22),
+        0 14px 28px -10px rgba(88, 51, 138, 0.6);
+}
+
+.at-ai-root.at-ai-admin .at-ai-launcher:focus-visible {
+    outline: none;
+}
+
+.at-ai-root.at-ai-admin .at-ai-launcher::after {
+    box-shadow: 0 0 0 2px rgba(232, 52, 136, 0.5);
+}
+
+.at-ai-root.at-ai-admin .at-ai-dot {
+    border-color: #58338A;
+}
+
+/* Drawer: Purple header with white text; ADMIN badge stays Honey with Ink text. */
+.at-ai-root.at-ai-admin .at-ai-header {
+    background: #58338A;
+    color: #FFFFFF;
+}
+
+/* Chips and copy: white with Ink text, Purple outline on hover. */
+.at-ai-root.at-ai-admin .at-ai-chip {
+    border-color: rgba(88, 51, 138, 0.28);
+    background: #FFFFFF;
+    color: #04051F;
+}
+
+.at-ai-root.at-ai-admin .at-ai-chip:hover:not(:disabled) {
+    border-color: #58338A;
+    background: #F7F7F0;
+    color: #04051F;
+}
+
+.at-ai-root.at-ai-admin .at-ai-copy {
+    border-color: rgba(88, 51, 138, 0.28);
+    color: #58338A;
+}
+
+.at-ai-root.at-ai-admin .at-ai-copy:hover {
+    border-color: #58338A;
+    background: #F7F7F0;
+    color: #04051F;
+}
+
+.at-ai-root.at-ai-admin .at-ai-send,
+.at-ai-root.at-ai-admin .at-ai-send:hover:not(:disabled) {
+    border-color: #58338A;
+    background: #58338A;
+    color: #FFFFFF;
+}
+
+.at-ai-root.at-ai-admin .at-ai-send:hover:not(:disabled) {
+    box-shadow: 0 0 0 3px rgba(232, 52, 136, 0.3);
+}
+
+.at-ai-root.at-ai-admin .at-ai-message[data-role="user"] {
+    background: #58338A;
+    color: #FFFFFF;
+}
+
+.at-ai-root.at-ai-admin .at-ai-message[data-role="assistant"] {
+    background: #F7F7F0;
+    color: #04051F;
+}
+
+.at-ai-root.at-ai-admin .at-ai-input:focus-visible {
+    border-color: #58338A;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(232, 52, 136, 0.22), 0 0 0 1px rgba(88, 51, 138, 0.4);
+}

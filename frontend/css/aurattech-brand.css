@@ -5524,7 +5524,7 @@ html body:is(.at-portal, .at-footer-page) .portal-bar-footer::before {
    FOOTER PINNED TO THE BOTTOM EDGE
    Main column: flex flex-col min-h-screen; footer: mt-auto pt-2 pb-2.
    The AI button (fixed bottom-5 right-5, 180x48) sits beside the
-   footer row, so the row keeps pr-44 (176px) free on the right;
+   footer row, so the row keeps 200px free on the right;
    the hairline divider stops at the same point.
    ========================================================= */
 
@@ -5537,21 +5537,21 @@ html body.at-portal .main-content {
 
 html body.at-portal .main-content > .portal-bar-footer {
     margin-top: auto;
-    padding: 8px 176px 8px 0;
+    padding: 8px 200px 8px 0;
 }
 
 html body.at-portal .main-content > .portal-bar-footer::before {
-    right: 176px;
+    right: 200px;
 }
 
 /* Narrower side margin (25px) below 1200px: reserve a little more. */
 @media (max-width: 1200px) {
     html body.at-portal .main-content > .portal-bar-footer {
-        padding-right: 196px;
+        padding-right: 220px;
     }
 
     html body.at-portal .main-content > .portal-bar-footer::before {
-        right: 196px;
+        right: 220px;
     }
 }
 
@@ -5564,5 +5564,212 @@ html body.at-portal .main-content > .portal-bar-footer::before {
 
     html body.at-portal .main-content > .portal-bar-footer::before {
         right: 0;
+    }
+}
+
+/* =========================================================
+   DEPTH & MOTION — signed-in pages only (body.at-portal).
+   Layered Purple/Lavender shadows, a small 3D tilt on cards,
+   a slow drift on the hero photo, spring-like pill and tag
+   motion, modal entrances and faint floating accents.
+   Transform/opacity only. Footer and AI button untouched.
+   ========================================================= */
+
+body.at-portal {
+    --at-depth-rest:
+        0 1px 2px rgba(88, 51, 138, 0.06),
+        0 6px 14px -6px rgba(88, 51, 138, 0.12),
+        0 18px 36px -18px rgba(153, 80, 246, 0.18);
+    --at-depth-lift:
+        0 2px 4px rgba(88, 51, 138, 0.07),
+        0 14px 28px -10px rgba(88, 51, 138, 0.2),
+        0 32px 60px -24px rgba(153, 80, 246, 0.3);
+    --at-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --at-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+/* ---- Hero banners: photo on its own layer so it can drift (Ken Burns) ---- */
+html body.at-portal:not([data-motion-off]) :is(.welcome-banner, .directory-banner, .discussions-banner, .safety-banner) {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: #F7F7F0;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), var(--at-depth-rest);
+}
+
+html body[data-theme="dark"].at-portal:not([data-motion-off]) :is(.welcome-banner, .directory-banner, .discussions-banner, .safety-banner) {
+    background: #04051F;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 18px 40px -16px rgba(0, 0, 0, 0.6);
+}
+
+/* Photo layer: full bleed, cover, drifting slowly to scale(1.03). */
+html body.at-portal:not([data-motion-off]) :is(.welcome-banner, .directory-banner, .discussions-banner, .safety-banner)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url("/assets/images/hero-banner.jpg") right 0 top 22% / cover no-repeat;
+    transform-origin: 72% 40%;
+    animation: at-hero-drift 24s ease-in-out infinite alternate;
+    pointer-events: none;
+    will-change: transform;
+}
+
+/* Reading scrim + warm glow above the photo, below the text. */
+html body.at-portal:not([data-motion-off]) :is(.welcome-banner, .directory-banner, .discussions-banner, .safety-banner)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(ellipse 42% 70% at 78% 28%, rgba(255, 194, 26, 0.12), rgba(255, 194, 26, 0) 70%),
+        var(--hero-scrim);
+    pointer-events: none;
+}
+
+@keyframes at-hero-drift {
+    from { transform: scale(1) translate3d(0, 0, 0); }
+    to   { transform: scale(1.03) translate3d(-0.8%, -0.6%, 0); }
+}
+
+/* ---- Cards: layered tinted shadow and a gentle 3D tilt on hover ---- */
+html body.at-portal:not([data-motion-off]) :is(.feature-item, .opp-card, .thread-card, .stat-card, .project-card, .alumni-card, .hub-card, .safety-review-card, .at-post-card) {
+    box-shadow: var(--at-depth-rest);
+    transform-origin: 50% 100%;
+    transition: transform 280ms var(--at-ease-out), box-shadow 280ms var(--at-ease-out), border-color 200ms ease;
+}
+
+html body.at-portal:not([data-motion-off]) :is(.feature-item, .opp-card, .thread-card, .stat-card, .project-card, .alumni-card, .hub-card, .safety-review-card, .at-post-card):hover {
+    box-shadow: var(--at-depth-lift);
+    transform: perspective(1000px) rotateX(1.6deg) translate3d(0, -4px, 0);
+}
+
+html body[data-theme="dark"].at-portal:not([data-motion-off]) :is(.feature-item, .opp-card, .thread-card, .stat-card, .project-card, .alumni-card, .hub-card, .safety-review-card, .at-post-card) {
+    box-shadow: 0 16px 34px -18px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(153, 80, 246, 0.08);
+}
+
+html body[data-theme="dark"].at-portal:not([data-motion-off]) :is(.feature-item, .opp-card, .thread-card, .stat-card, .project-card, .alumni-card, .hub-card, .safety-review-card, .at-post-card):hover {
+    box-shadow: 0 26px 50px -20px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(153, 80, 246, 0.2);
+}
+
+/* Large panels: depth only, no tilt. */
+html body.at-portal:not([data-motion-off]) :is(.feature-panel, .filter-card, .form-card) {
+    box-shadow: var(--at-depth-rest);
+}
+
+/* ---- Pill buttons: spring lift, soft press ---- */
+html body.at-portal :is(.feature-button, .save-btn, .submit-btn, .hub-btn, .project-btn, .upload-btn,
+    .opp-filter-btn, .opp-action-btn, .opp-save-btn, .opp-rsvp-btn, .thread-action-btn,
+    .view-profile-btn, .secondary-modal-btn, .community-tab-btn, .skill-add-btn,
+    .opp-detail-apply, .ann-detail-link, .primary-action, .secondary-action) {
+    transition: transform 220ms var(--at-spring), box-shadow 220ms var(--at-ease-out),
+        background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+html body.at-portal :is(.feature-button, .save-btn, .submit-btn, .hub-btn, .project-btn, .upload-btn,
+    .opp-filter-btn, .opp-action-btn, .opp-save-btn, .opp-rsvp-btn, .thread-action-btn,
+    .view-profile-btn, .secondary-modal-btn, .community-tab-btn, .skill-add-btn,
+    .opp-detail-apply, .ann-detail-link, .primary-action, .secondary-action):hover:not(:disabled) {
+    transform: translate3d(0, -2px, 0);
+}
+
+html body.at-portal :is(.feature-button, .save-btn, .submit-btn, .hub-btn, .project-btn, .upload-btn,
+    .opp-filter-btn, .opp-action-btn, .opp-save-btn, .opp-rsvp-btn, .thread-action-btn,
+    .view-profile-btn, .secondary-modal-btn, .community-tab-btn, .skill-add-btn,
+    .opp-detail-apply, .ann-detail-link, .primary-action, .secondary-action):active:not(:disabled) {
+    transform: translate3d(0, 0, 0) scale(0.97);
+    transition-duration: 120ms;
+}
+
+/* ---- Tags and chips: a small pop on hover ---- */
+html body.at-portal :is(.opp-type-tag, .opp-status-tag, .chip, .topic-tag, .skill-tag, .modal-tag,
+    .freelance-tag, .opp-tags span, .thread-tags span, .feature-tags span, .skill-chips span, .safety-tags span) {
+    display: inline-block;
+    transition: transform 200ms var(--at-spring), box-shadow 200ms var(--at-ease-out);
+}
+
+html body.at-portal :is(.opp-type-tag, .opp-status-tag, .chip, .topic-tag, .skill-tag, .modal-tag,
+    .freelance-tag, .opp-tags span, .thread-tags span, .feature-tags span, .skill-chips span, .safety-tags span):hover {
+    transform: translate3d(0, -1px, 0) scale(1.04);
+}
+
+/* ---- Modals: rise and fade in each time they open ---- */
+html body.at-portal :is(.profile-modal, .modal-card, .project-modal[open], .welcome-modal) {
+    animation: at-modal-in 260ms var(--at-ease-out) both;
+}
+
+html body.at-portal :is(.profile-modal-backdrop, .modal-backdrop):not([hidden]) {
+    animation: at-fade-backdrop 200ms ease-out both;
+}
+
+@keyframes at-modal-in {
+    from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.97); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes at-fade-backdrop {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* ---- Floating ambient accents (Honey, Coral, Teal, Aqua) behind the content ---- */
+html body.at-portal .main-content {
+    position: relative;
+}
+
+html body.at-portal .main-content::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(circle at 12% 18%, rgba(255, 194, 26, 0.16) 0 5px, transparent 6px),
+        radial-gradient(circle at 88% 32%, rgba(255, 107, 61, 0.12) 0 4px, transparent 5px),
+        radial-gradient(circle at 70% 78%, rgba(46, 196, 182, 0.14) 0 6px, transparent 7px),
+        radial-gradient(circle at 28% 64%, rgba(28, 200, 227, 0.12) 0 4px, transparent 5px),
+        radial-gradient(circle at 52% 10%, rgba(255, 194, 26, 0.1) 0 3px, transparent 4px),
+        radial-gradient(circle at 94% 88%, rgba(46, 196, 182, 0.1) 0 3px, transparent 4px);
+    background-size: 100% 900px;
+    background-repeat: repeat-y;
+    animation: at-ambient-float 18s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+@keyframes at-ambient-float {
+    from { transform: translate3d(0, 0, 0); }
+    to   { transform: translate3d(0, -18px, 0); }
+}
+
+/* Touch screens: no hover tilt. */
+@media (hover: none) {
+    html body.at-portal:not([data-motion-off]) :is(.feature-item, .opp-card, .thread-card, .stat-card, .project-card, .alumni-card, .hub-card, .safety-review-card, .at-post-card):hover {
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html body.at-portal:not([data-motion-off]) :is(.welcome-banner, .directory-banner, .discussions-banner, .safety-banner)::before,
+    html body.at-portal .main-content::before,
+    html body.at-portal :is(.profile-modal, .modal-card, .project-modal[open], .welcome-modal),
+    html body.at-portal :is(.profile-modal-backdrop, .modal-backdrop):not([hidden]) {
+        animation: none;
+    }
+
+    html body.at-portal:not([data-motion-off]) :is(.feature-item, .opp-card, .thread-card, .stat-card, .project-card, .alumni-card, .hub-card, .safety-review-card, .at-post-card),
+    html body.at-portal:not([data-motion-off]) :is(.feature-item, .opp-card, .thread-card, .stat-card, .project-card, .alumni-card, .hub-card, .safety-review-card, .at-post-card):hover,
+    html body.at-portal :is(.feature-button, .save-btn, .submit-btn, .hub-btn, .project-btn, .upload-btn,
+        .opp-filter-btn, .opp-action-btn, .opp-save-btn, .opp-rsvp-btn, .thread-action-btn,
+        .view-profile-btn, .secondary-modal-btn, .community-tab-btn, .skill-add-btn,
+        .opp-detail-apply, .ann-detail-link, .primary-action, .secondary-action),
+    html body.at-portal :is(.feature-button, .save-btn, .submit-btn, .hub-btn, .project-btn, .upload-btn,
+        .opp-filter-btn, .opp-action-btn, .opp-save-btn, .opp-rsvp-btn, .thread-action-btn,
+        .view-profile-btn, .secondary-modal-btn, .community-tab-btn, .skill-add-btn,
+        .opp-detail-apply, .ann-detail-link, .primary-action, .secondary-action):is(:hover, :active),
+    html body.at-portal :is(.opp-type-tag, .opp-status-tag, .chip, .topic-tag, .skill-tag, .modal-tag,
+        .freelance-tag, .opp-tags span, .thread-tags span, .feature-tags span, .skill-chips span, .safety-tags span),
+    html body.at-portal :is(.opp-type-tag, .opp-status-tag, .chip, .topic-tag, .skill-tag, .modal-tag,
+        .freelance-tag, .opp-tags span, .thread-tags span, .feature-tags span, .skill-chips span, .safety-tags span):hover {
+        transform: none;
+        transition: none;
     }
 }
