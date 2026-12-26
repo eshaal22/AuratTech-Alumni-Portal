@@ -5773,3 +5773,138 @@ html body.at-portal .main-content::before {
         transition: none;
     }
 }
+
+/* =========================================================
+   AUTH 3D — Sign In and Create Account (visual only)
+   Mouse parallax on the left panel, floating ornaments and
+   illustration, purple-tinted card depth, sliding role pill.
+   ========================================================= */
+
+/* Parallax: the panel's perspective origin follows the pointer (--px/--py set by
+   src/utils/authParallax.ts). Ornaments at different depths shift by different amounts. */
+html body :is(.welcome-section, .brand-panel) {
+    --px: 0;
+    --py: 0;
+    perspective: 1000px;
+    perspective-origin: calc(50% - var(--px) * 140px) calc(50% - var(--py) * 100px);
+    transition: perspective-origin 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Illustration: tilts gently towards the pointer; its own float keeps running on the image. */
+html body :is(.welcome-section, .brand-panel) .auth-hero-art {
+    transform: perspective(1000px) rotateX(calc(var(--py) * -4deg)) rotateY(calc(var(--px) * 6deg));
+    transform-style: preserve-3d;
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Ornaments: a slightly richer float (drift + small turn) on top of their depth. */
+html body :is(.welcome-section, .brand-panel) .jali-ornament {
+    animation: at-auth-float var(--float-time, 9s) ease-in-out infinite alternate;
+    animation-delay: var(--float-delay, 0s);
+}
+
+@keyframes at-auth-float {
+    0%   { translate: 0 0;        rotate: 0deg; }
+    50%  { translate: 4px -8px;   rotate: 1.2deg; }
+    100% { translate: -3px -14px; rotate: -0.8deg; }
+}
+
+/* Sign In / Create Account card: soft layered purple shadow, 2px lift on hover. */
+html body .login-section .login-card,
+html body .form-panel .form-container {
+    transform: translateZ(0);
+    transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 260ms ease-out;
+    box-shadow:
+        0 1px 2px rgba(88, 51, 138, 0.06),
+        0 8px 18px -8px rgba(88, 51, 138, 0.16),
+        0 24px 44px -20px rgba(88, 51, 138, 0.26),
+        0 44px 80px -36px rgba(153, 80, 246, 0.26);
+}
+
+html body .login-section .login-card:hover,
+html body .form-panel .form-container:hover {
+    transform: translate3d(0, -2px, 0) rotateX(0.8deg);
+    box-shadow:
+        0 2px 4px rgba(88, 51, 138, 0.07),
+        0 12px 24px -10px rgba(88, 51, 138, 0.2),
+        0 30px 54px -22px rgba(88, 51, 138, 0.3),
+        0 54px 96px -38px rgba(153, 80, 246, 0.3);
+}
+
+/* Role toggle: one Pink pill slides between the two tabs (200ms ease-out). */
+html body .login-card .login-role-tabs {
+    position: relative;
+    isolation: isolate;
+}
+
+html body .login-card .login-role-tabs::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 5px;
+    bottom: 5px;
+    left: 5px;
+    width: calc(50% - 8.5px);
+    border-radius: 999px;
+    background: #E83488;
+    box-shadow: 0 6px 14px -6px rgba(232, 52, 136, 0.55);
+    transition: transform 200ms ease-out;
+}
+
+html body .login-card .login-role-tabs:has(#adminLoginTab.active)::before {
+    transform: translate3d(calc(100% + 7px), 0, 0);
+}
+
+html body .login-card .login-role-tabs :is(#alumniLoginTab, #adminLoginTab),
+html body .login-card .login-role-tabs :is(#alumniLoginTab, #adminLoginTab).active {
+    background: transparent;
+    box-shadow: none;
+    color: #58338A;
+    -webkit-text-fill-color: #58338A;
+    transition: color 200ms ease-out;
+}
+
+html body .login-card .login-role-tabs :is(#alumniLoginTab, #adminLoginTab).active {
+    color: #04051F;
+    -webkit-text-fill-color: #04051F;
+}
+
+/* Crisp focus rings on Email, Password and the sign-up fields. */
+html body .login-card .input-box:focus-within {
+    border-color: #E83488;
+    box-shadow: 0 0 0 3px rgba(232, 52, 136, 0.22), 0 0 0 1px #E83488;
+}
+
+html body .form-panel .form-container .form-group :is(input, select):focus {
+    outline: none;
+    border-color: #E83488;
+    box-shadow: 0 0 0 3px rgba(232, 52, 136, 0.22), 0 0 0 1px #E83488;
+}
+
+@media (hover: none) {
+    html body .login-section .login-card:hover,
+    html body .form-panel .form-container:hover {
+        transform: translateZ(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html body :is(.welcome-section, .brand-panel),
+    html body :is(.welcome-section, .brand-panel) .auth-hero-art,
+    html body .login-section .login-card,
+    html body .form-panel .form-container,
+    html body .login-card .login-role-tabs::before,
+    html body .login-card .login-role-tabs :is(#alumniLoginTab, #adminLoginTab) {
+        transition: none;
+    }
+
+    html body :is(.welcome-section, .brand-panel) .auth-hero-art,
+    html body .login-section .login-card:hover,
+    html body .form-panel .form-container:hover {
+        transform: none;
+    }
+
+    html body :is(.welcome-section, .brand-panel) .jali-ornament {
+        animation: none;
+    }
+}
