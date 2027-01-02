@@ -326,17 +326,6 @@
     overflow: visible;
 }
 
-body[data-theme="dark"] .opp-detail {
-    --od-surface: #1E0F2B;
-    --od-panel: #0E1030;
-    --od-line: rgba(255, 194, 26, 0.22);
-    --od-ink: #F7F7F0;
-    --od-text: #EDE2F3;
-    --od-muted: #C9B8D9;
-    --od-chip-bg: rgba(255, 194, 26, 0.12);
-    --od-chip-ink: #FFE7A3;
-}
-
 .opp-detail::backdrop {
     background: rgba(14, 16, 48, 0.55);
     backdrop-filter: blur(3px);
@@ -374,10 +363,6 @@ body[data-theme="dark"] .opp-detail {
     font-weight: 800;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-}
-
-body[data-theme="dark"] .opp-detail-type {
-    color: #F1C3EC;
 }
 
 .opp-detail-title {
@@ -548,4 +533,26 @@ body[data-theme="dark"] .opp-detail-type {
     .opp-detail-apply:hover {
         transform: none;
     }
+}
+
+/* =====================================================================
+   DARK MODE (opt-in from the top-bar toggle) — plum-slate palette:
+   #140F24 base · #1E1736 cards · #F7F7F0 text · Pink #E83488 ·
+   Lavender #9950F6 · Honey #FFC21A. Light mode is the default.
+   ===================================================================== */
+
+
+body[data-theme="dark"] .opp-detail {
+    --od-surface: #1E0F2B;
+    --od-panel: #0E1030;
+    --od-line: rgba(255, 194, 26, 0.22);
+    --od-ink: #F7F7F0;
+    --od-text: #EDE2F3;
+    --od-muted: #C9B8D9;
+    --od-chip-bg: rgba(255, 194, 26, 0.12);
+    --od-chip-ink: #FFE7A3;
+}
+
+body[data-theme="dark"] .opp-detail-type {
+    color: #F1C3EC;
 }

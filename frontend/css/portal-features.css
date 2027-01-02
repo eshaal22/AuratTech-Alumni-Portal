@@ -1383,82 +1383,6 @@
 
 /* ---- Dark mode ---- */
 
-body[data-theme="dark"] .project-filters input,
-body[data-theme="dark"] .project-filters select,
-body[data-theme="dark"] .project-modal-form input,
-body[data-theme="dark"] .project-modal-form textarea {
-    border-color: rgba(255, 194, 26, 0.3);
-    background: #04051F;
-    color: #F7F7F0;
-}
-
-body[data-theme="dark"] .project-card,
-body[data-theme="dark"] .project-empty {
-    border-color: rgba(255, 194, 26, 0.35);
-    background: rgba(14, 16, 48, 0.82);
-}
-
-body[data-theme="dark"] .project-card {
-    box-shadow:
-        inset 0 1px 0 rgba(247, 247, 240, 0.05),
-        0 2px 8px rgba(0, 0, 0, 0.2),
-        0 14px 32px rgba(0, 0, 0, 0.25);
-}
-
-body[data-theme="dark"] .project-card:hover,
-body[data-theme="dark"] .project-card:focus-within {
-    border-color: rgba(255, 194, 26, 0.6);
-    box-shadow:
-        inset 0 1px 0 rgba(247, 247, 240, 0.07),
-        0 0 0 1px rgba(255, 194, 26, 0.2),
-        0 10px 26px -8px rgba(232, 52, 136, 0.4),
-        0 0 40px -10px rgba(255, 194, 26, 0.35),
-        0 22px 44px rgba(0, 0, 0, 0.4);
-}
-
-body[data-theme="dark"] .project-card-body h3,
-body[data-theme="dark"] .project-modal-head h2,
-body[data-theme="dark"] .project-modal-form label {
-    color: #F7F7F0;
-}
-
-body[data-theme="dark"] .project-card-desc {
-    color: #DCD1DF;
-}
-
-body[data-theme="dark"] .project-stack li {
-    border-color: rgba(255, 194, 26, 0.3);
-    background: #04051F;
-    color: #F3E8FA;
-}
-
-body[data-theme="dark"] .project-card-footer .project-btn {
-    border-color: rgba(255, 194, 26, 0.3);
-    background: #04051F;
-    color: #F7F7F0;
-}
-
-body[data-theme="dark"] .project-card-footer .project-btn.live {
-    border-color: transparent;
-    background: linear-gradient(135deg, #E83488, #58338A);
-}
-
-body[data-theme="dark"] .project-card-footer .project-btn.edit {
-    color: #FFC21A;
-}
-
-body[data-theme="dark"] .project-modal,
-body[data-theme="dark"] .project-modal-head {
-    background: #0E1030;
-    color: #F7F7F0;
-}
-
-body[data-theme="dark"] .project-modal-close {
-    border-color: rgba(255, 194, 26, 0.3);
-    background: #04051F;
-    color: #F7F7F0;
-}
-
 @media (max-width: 720px) {
     .project-filters {
         flex-direction: column;
@@ -1536,13 +1460,6 @@ body[data-theme="dark"] .project-modal-close {
     text-align: center;
 }
 
-body[data-theme="dark"] .admin-review-controls select,
-body[data-theme="dark"] .admin-review-controls input {
-    border-color: rgba(255, 194, 26, 0.3);
-    background: #04051F;
-    color: #F7F7F0;
-}
-
 @media (prefers-reduced-motion: reduce) {
     .project-card,
     .project-card-footer .project-btn,
@@ -1582,12 +1499,6 @@ body[data-theme="dark"] .admin-review-controls input {
     color: #9A8BA0;
     font-weight: 500;
     opacity: 1;
-}
-
-body[data-theme="dark"] .project-modal-form input::placeholder,
-body[data-theme="dark"] .project-modal-form textarea::placeholder,
-body[data-theme="dark"] .project-filters input::placeholder {
-    color: rgba(247, 247, 240, 0.45);
 }
 
 /* =========================================================
@@ -1727,36 +1638,6 @@ body[data-theme="dark"] .project-filters input::placeholder {
     outline-offset: 2px;
 }
 
-body[data-theme="dark"] .skill-field > label {
-    color: #F7F7F0;
-}
-
-body[data-theme="dark"] .skill-tag-input {
-    border-color: rgba(255, 194, 26, 0.3);
-    background: #04051F;
-}
-
-body[data-theme="dark"] .skill-chip {
-    border-color: rgba(255, 194, 26, 0.35);
-    background: linear-gradient(135deg, rgba(232, 52, 136, 0.28), rgba(88, 51, 138, 0.5));
-    color: #F7F7F0;
-}
-
-body[data-theme="dark"] .skill-chip-remove {
-    background: rgba(247, 247, 240, 0.12);
-    color: #F7F7F0;
-}
-
-body[data-theme="dark"] .project-modal-form .skill-entry input {
-    background: transparent;
-}
-
-body[data-theme="dark"] .skill-add-btn {
-    border-color: rgba(255, 194, 26, 0.45);
-    background: rgba(255, 194, 26, 0.12);
-    color: #FFC21A;
-}
-
 /* ---- Sample (demo) projects ---- */
 
 .project-status-badge.sample {
@@ -1779,16 +1660,6 @@ body[data-theme="dark"] .skill-add-btn {
 .project-card-footer .project-btn.sample-note:hover {
     transform: none;
     box-shadow: none;
-}
-
-body[data-theme="dark"] .project-status-badge.sample {
-    color: #FFC21A;
-    background: #04051F;
-}
-
-body[data-theme="dark"] .project-card-footer .project-btn.sample-note {
-    background: transparent;
-    color: #CDBFD2;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2378,130 +2249,6 @@ body[data-community-tab="safety"] .hub-intro {
 
 /* ---- Dark mode ---- */
 
-body[data-theme="dark"] .hub-tab-icon {
-    background: rgba(247, 247, 240, 0.1);
-}
-
-body[data-theme="dark"] .hub-tabs .hub-tab-safety:not(.active) {
-    border-color: rgba(255, 194, 26, 0.45);
-    background: rgba(255, 194, 26, 0.1);
-    color: #FFC21A;
-}
-
-body[data-theme="dark"] .hub-intro,
-body[data-theme="dark"][data-community-tab="qa"] .hub-intro,
-body[data-theme="dark"][data-community-tab="safety"] .hub-intro {
-    border-top-color: rgba(255, 194, 26, 0.3);
-    border-right-color: rgba(255, 194, 26, 0.3);
-    border-bottom-color: rgba(255, 194, 26, 0.3);
-    background: rgba(14, 16, 48, 0.85);
-}
-
-body[data-theme="dark"] .hub-intro h2,
-body[data-theme="dark"] .safety-company h3,
-body[data-theme="dark"] .safety-rating-value,
-body[data-theme="dark"] .star-rating-input legend {
-    color: #F7F7F0;
-}
-
-body[data-theme="dark"] .hub-btn {
-    border-color: rgba(255, 194, 26, 0.3);
-    background: #04051F;
-    color: #F7F7F0;
-}
-
-body[data-theme="dark"] .hub-btn.primary {
-    border-color: transparent;
-    background: linear-gradient(135deg, #7A3A8E, #E83488);
-}
-
-body[data-theme="dark"] .hub-btn.liked {
-    background: rgba(232, 52, 136, 0.2);
-    color: #F1C3EC;
-}
-
-body[data-theme="dark"] .hub-btn.subtle {
-    border-color: transparent;
-    background: transparent;
-    color: #CDBFD2;
-}
-
-body[data-theme="dark"] .topic-tag {
-    border-color: rgba(232, 52, 136, 0.35);
-    background: rgba(232, 52, 136, 0.16);
-    color: #F1C3EC;
-}
-
-body[data-theme="dark"] .qa-status.open {
-    border-color: rgba(255, 194, 26, 0.35);
-    background: rgba(88, 51, 138, 0.55);
-    color: #F3E8FA;
-}
-
-body[data-theme="dark"] .qa-status.solved {
-    background: rgba(46, 158, 126, 0.2);
-    color: #7DE0C0;
-}
-
-body[data-theme="dark"] .answer-pill {
-    background: rgba(255, 194, 26, 0.12);
-    color: #FFC21A;
-}
-
-body[data-theme="dark"] .discussion-card .replies-box.conversation {
-    background: rgba(4, 5, 31, 0.6);
-}
-
-body[data-theme="dark"] .discussion-card .reply-item {
-    background: #0E1030;
-}
-
-body[data-theme="dark"] .conversation-bar {
-    border-top-color: rgba(247, 247, 240, 0.1);
-}
-
-body[data-theme="dark"] .safety-review-card {
-    border-color: rgba(255, 194, 26, 0.3);
-    background: rgba(14, 16, 48, 0.82);
-}
-
-body[data-theme="dark"] .safety-review-card.tone-good { border-top-color: #2E9E7E; }
-body[data-theme="dark"] .safety-review-card.tone-mixed { border-top-color: #FFC21A; }
-body[data-theme="dark"] .safety-review-card.tone-caution { border-top-color: #E83488; }
-
-body[data-theme="dark"] .safety-review-body {
-    color: #DCD1DF;
-}
-
-body[data-theme="dark"] .star-display .star-empty,
-body[data-theme="dark"] .project-modal-form .star-rating-options label {
-    color: rgba(247, 247, 240, 0.18);
-}
-
-body[data-theme="dark"] .star-rating-options input:checked ~ label,
-body[data-theme="dark"] .star-rating-options label:hover,
-body[data-theme="dark"] .star-rating-options label:hover ~ label {
-    color: #FFC21A;
-}
-
-body[data-theme="dark"] .safety-tag-list li.ok {
-    background: rgba(46, 158, 126, 0.16);
-    color: #7DE0C0;
-}
-
-body[data-theme="dark"] .safety-tag-list li.warn {
-    background: rgba(232, 52, 136, 0.18);
-    color: #F1C3EC;
-}
-
-body[data-theme="dark"] .tag-suggestions button {
-    color: #7DE0C0;
-}
-
-body[data-theme="dark"] .tag-suggestions button.warn {
-    color: #F1C3EC;
-}
-
 @media (max-width: 720px) {
     .hub-tabs {
         grid-template-columns: 1fr;
@@ -2690,6 +2437,282 @@ body[data-theme="dark"] .tag-suggestions button.warn {
     color: #58338A;
 }
 
+@media (max-width: 560px) {
+    .hub-reply-list {
+        padding-left: 10px;
+    }
+
+    .hub-reply-avatar {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hub-reply.is-new .hub-reply-content {
+        animation: none;
+    }
+}
+
+/* =====================================================================
+   DARK MODE (opt-in from the top-bar toggle) — plum-slate palette:
+   #140F24 base · #1E1736 cards · #F7F7F0 text · Pink #E83488 ·
+   Lavender #9950F6 · Honey #FFC21A. Light mode is the default.
+   ===================================================================== */
+
+
+body[data-theme="dark"] .project-filters input,
+body[data-theme="dark"] .project-filters select,
+body[data-theme="dark"] .project-modal-form input,
+body[data-theme="dark"] .project-modal-form textarea {
+    border-color: rgba(255, 194, 26, 0.3);
+    background: #140F24;
+    color: #F7F7F0;
+}
+
+body[data-theme="dark"] .project-card,
+body[data-theme="dark"] .project-empty {
+    border-color: rgba(255, 194, 26, 0.35);
+    background: rgba(14, 16, 48, 0.82);
+}
+
+body[data-theme="dark"] .project-card {
+    box-shadow:
+        inset 0 1px 0 rgba(247, 247, 240, 0.05),
+        0 2px 8px rgba(0, 0, 0, 0.2),
+        0 14px 32px rgba(0, 0, 0, 0.25);
+}
+
+body[data-theme="dark"] .project-card:hover,
+body[data-theme="dark"] .project-card:focus-within {
+    border-color: rgba(255, 194, 26, 0.6);
+    box-shadow:
+        inset 0 1px 0 rgba(247, 247, 240, 0.07),
+        0 0 0 1px rgba(255, 194, 26, 0.2),
+        0 10px 26px -8px rgba(232, 52, 136, 0.4),
+        0 0 40px -10px rgba(255, 194, 26, 0.35),
+        0 22px 44px rgba(0, 0, 0, 0.4);
+}
+
+body[data-theme="dark"] .project-card-body h3,
+body[data-theme="dark"] .project-modal-head h2,
+body[data-theme="dark"] .project-modal-form label {
+    color: #F7F7F0;
+}
+
+body[data-theme="dark"] .project-card-desc {
+    color: #DCD1DF;
+}
+
+body[data-theme="dark"] .project-stack li {
+    border-color: rgba(255, 194, 26, 0.3);
+    background: #140F24;
+    color: #F3E8FA;
+}
+
+body[data-theme="dark"] .project-card-footer .project-btn {
+    border-color: rgba(255, 194, 26, 0.3);
+    background: #140F24;
+    color: #F7F7F0;
+}
+
+body[data-theme="dark"] .project-card-footer .project-btn.live {
+    border-color: transparent;
+    background: linear-gradient(135deg, #E83488, #58338A);
+}
+
+body[data-theme="dark"] .project-card-footer .project-btn.edit {
+    color: #FFC21A;
+}
+
+body[data-theme="dark"] .project-modal,
+body[data-theme="dark"] .project-modal-head {
+    background: #1E1736;
+    color: #F7F7F0;
+}
+
+body[data-theme="dark"] .project-modal-close {
+    border-color: rgba(255, 194, 26, 0.3);
+    background: #140F24;
+    color: #F7F7F0;
+}
+
+body[data-theme="dark"] .admin-review-controls select,
+body[data-theme="dark"] .admin-review-controls input {
+    border-color: rgba(255, 194, 26, 0.3);
+    background: #140F24;
+    color: #F7F7F0;
+}
+
+body[data-theme="dark"] .project-modal-form input::placeholder,
+body[data-theme="dark"] .project-modal-form textarea::placeholder,
+body[data-theme="dark"] .project-filters input::placeholder {
+    color: rgba(247, 247, 240, 0.45);
+}
+
+body[data-theme="dark"] .skill-field > label {
+    color: #F7F7F0;
+}
+
+body[data-theme="dark"] .skill-tag-input {
+    border-color: rgba(255, 194, 26, 0.3);
+    background: #140F24;
+}
+
+body[data-theme="dark"] .skill-chip {
+    border-color: rgba(255, 194, 26, 0.35);
+    background: linear-gradient(135deg, rgba(232, 52, 136, 0.28), rgba(88, 51, 138, 0.5));
+    color: #F7F7F0;
+}
+
+body[data-theme="dark"] .skill-chip-remove {
+    background: rgba(247, 247, 240, 0.12);
+    color: #F7F7F0;
+}
+
+body[data-theme="dark"] .project-modal-form .skill-entry input {
+    background: transparent;
+}
+
+body[data-theme="dark"] .skill-add-btn {
+    border-color: rgba(255, 194, 26, 0.45);
+    background: rgba(255, 194, 26, 0.12);
+    color: #FFC21A;
+}
+
+body[data-theme="dark"] .project-status-badge.sample {
+    color: #FFC21A;
+    background: #140F24;
+}
+
+body[data-theme="dark"] .project-card-footer .project-btn.sample-note {
+    background: transparent;
+    color: #CDBFD2;
+}
+
+body[data-theme="dark"] .hub-tab-icon {
+    background: rgba(247, 247, 240, 0.1);
+}
+
+body[data-theme="dark"] .hub-tabs .hub-tab-safety:not(.active) {
+    border-color: rgba(255, 194, 26, 0.45);
+    background: rgba(255, 194, 26, 0.1);
+    color: #FFC21A;
+}
+
+body[data-theme="dark"] .hub-intro,
+body[data-theme="dark"][data-community-tab="qa"] .hub-intro,
+body[data-theme="dark"][data-community-tab="safety"] .hub-intro {
+    border-top-color: rgba(255, 194, 26, 0.3);
+    border-right-color: rgba(255, 194, 26, 0.3);
+    border-bottom-color: rgba(255, 194, 26, 0.3);
+    background: rgba(14, 16, 48, 0.85);
+}
+
+body[data-theme="dark"] .hub-intro h2,
+body[data-theme="dark"] .safety-company h3,
+body[data-theme="dark"] .safety-rating-value,
+body[data-theme="dark"] .star-rating-input legend {
+    color: #F7F7F0;
+}
+
+body[data-theme="dark"] .hub-btn {
+    border-color: rgba(255, 194, 26, 0.3);
+    background: #140F24;
+    color: #F7F7F0;
+}
+
+body[data-theme="dark"] .hub-btn.primary {
+    border-color: transparent;
+    background: linear-gradient(135deg, #7A3A8E, #E83488);
+}
+
+body[data-theme="dark"] .hub-btn.liked {
+    background: rgba(232, 52, 136, 0.2);
+    color: #F1C3EC;
+}
+
+body[data-theme="dark"] .hub-btn.subtle {
+    border-color: transparent;
+    background: transparent;
+    color: #CDBFD2;
+}
+
+body[data-theme="dark"] .topic-tag {
+    border-color: rgba(232, 52, 136, 0.35);
+    background: rgba(232, 52, 136, 0.16);
+    color: #F1C3EC;
+}
+
+body[data-theme="dark"] .qa-status.open {
+    border-color: rgba(255, 194, 26, 0.35);
+    background: rgba(88, 51, 138, 0.55);
+    color: #F3E8FA;
+}
+
+body[data-theme="dark"] .qa-status.solved {
+    background: rgba(46, 158, 126, 0.2);
+    color: #7DE0C0;
+}
+
+body[data-theme="dark"] .answer-pill {
+    background: rgba(255, 194, 26, 0.12);
+    color: #FFC21A;
+}
+
+body[data-theme="dark"] .discussion-card .replies-box.conversation {
+    background: rgba(4, 5, 31, 0.6);
+}
+
+body[data-theme="dark"] .discussion-card .reply-item {
+    background: #1E1736;
+}
+
+body[data-theme="dark"] .conversation-bar {
+    border-top-color: rgba(247, 247, 240, 0.1);
+}
+
+body[data-theme="dark"] .safety-review-card {
+    border-color: rgba(255, 194, 26, 0.3);
+    background: rgba(14, 16, 48, 0.82);
+}
+
+body[data-theme="dark"] .safety-review-card.tone-good { border-top-color: #2E9E7E; }
+body[data-theme="dark"] .safety-review-card.tone-mixed { border-top-color: #FFC21A; }
+body[data-theme="dark"] .safety-review-card.tone-caution { border-top-color: #E83488; }
+
+body[data-theme="dark"] .safety-review-body {
+    color: #DCD1DF;
+}
+
+body[data-theme="dark"] .star-display .star-empty,
+body[data-theme="dark"] .project-modal-form .star-rating-options label {
+    color: rgba(247, 247, 240, 0.18);
+}
+
+body[data-theme="dark"] .star-rating-options input:checked ~ label,
+body[data-theme="dark"] .star-rating-options label:hover,
+body[data-theme="dark"] .star-rating-options label:hover ~ label {
+    color: #FFC21A;
+}
+
+body[data-theme="dark"] .safety-tag-list li.ok {
+    background: rgba(46, 158, 126, 0.16);
+    color: #7DE0C0;
+}
+
+body[data-theme="dark"] .safety-tag-list li.warn {
+    background: rgba(232, 52, 136, 0.18);
+    color: #F1C3EC;
+}
+
+body[data-theme="dark"] .tag-suggestions button {
+    color: #7DE0C0;
+}
+
+body[data-theme="dark"] .tag-suggestions button.warn {
+    color: #F1C3EC;
+}
+
 body[data-theme="dark"] .hub-reply-list {
     border-left-color: rgba(255, 194, 26, 0.4);
 }
@@ -2736,20 +2759,4 @@ body[data-theme="dark"] .reply-pill {
     border-color: rgba(255, 194, 26, 0.3);
     background: rgba(88, 51, 138, 0.55);
     color: #F3E8FA;
-}
-
-@media (max-width: 560px) {
-    .hub-reply-list {
-        padding-left: 10px;
-    }
-
-    .hub-reply-avatar {
-        display: none;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .hub-reply.is-new .hub-reply-content {
-        animation: none;
-    }
 }

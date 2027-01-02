@@ -537,6 +537,7 @@ document.querySelectorAll<HTMLButtonElement>("[data-admin-tab]").forEach(button 
     });
 });
 
+// ---- Post Opportunity: 3 fields + work-mode and city pills ----
 document.getElementById("opportunityForm")?.addEventListener("submit", async event => {
     event.preventDefault();
     const form = event.currentTarget as HTMLFormElement;
@@ -546,28 +547,26 @@ document.getElementById("opportunityForm")?.addEventListener("submit", async eve
         return;
     }
     const link = inputValue("opportunityLink");
-    if (link && !safeHttpUrl(link)) {
+    if (!safeHttpUrl(link)) {
         showMessage("Enter a valid HTTP or HTTPS application link.");
         return;
     }
+    // Only the fields this form controls; an edit keeps everything else on the listing.
     const fields = {
         category: inputValue("opportunityType"),
-        organization: inputValue("opportunityOrganization"),
-        work_mode: inputValue("opportunityMode"),
-        tags: inputValue("opportunityTags").split(",").map(value => value.trim()).filter(Boolean),
+        work_mode: pillValue("work_mode"),
+        city: pillValue("city"),
         link
     };
     const submitButton = document.getElementById("opportunitySubmit") as HTMLButtonElement | null;
     if (submitButton) submitButton.disabled = true;
 
     if (editingOpportunityId) {
-        // Edit: update the existing row, keeping any other metadata keys it already has.
         const existing = adminItems.find(item => item.id === editingOpportunityId);
         const { error } = await supabase
             .from("portal_content")
             .update({
                 title: inputValue("opportunityTitle"),
-                body: inputValue("opportunitySummary"),
                 metadata: { ...(existing?.metadata || {}), ...fields, verified: true }
             })
             .eq("id", editingOpportunityId);
@@ -586,21 +585,60 @@ document.getElementById("opportunityForm")?.addEventListener("submit", async eve
         type: "opportunity",
         created_by: userData.user.id,
         title: inputValue("opportunityTitle"),
-        body: inputValue("opportunitySummary"),
+        body: "",
         status: "published",
-        metadata: { ...fields, verified: true }
+        metadata: { ...fields, organization: "", tags: [], verified: true }
     });
     if (submitButton) submitButton.disabled = false;
     if (error) {
         showMessage(error.message);
         return;
     }
-    form.reset();
+    resetOpportunityForm(form);
     await loadAdminContent();
-    showMessage("Verified opportunity published to the Opportunities Hub.");
+    showMessage("Opportunity posted to the Opportunities Hub.");
 });
 
 let editingOpportunityId = "";
+
+function pillButtons(group: string): HTMLButtonElement[] {
+    return Array.from(document.querySelectorAll<HTMLButtonElement>(`#opportunityForm [data-pill-group="${group}"]`));
+}
+
+/** The chosen pill, or a value kept from an older listing that matches no pill. */
+function pillValue(group: string): string {
+    const chosen = pillButtons(group).find(pill => pill.getAttribute("aria-pressed") === "true");
+    return chosen?.dataset.value || document.getElementById("opportunityForm")?.dataset[`legacy_${group}`] || "";
+}
+
+function setPill(group: string, value: string): void {
+    const wanted = value.trim().toLowerCase().replace(/[\s-]/g, "");
+    let matched = false;
+    pillButtons(group).forEach(pill => {
+        const on = Boolean(wanted) && (pill.dataset.value || "").toLowerCase().replace(/[\s-]/g, "") === wanted;
+        matched ||= on;
+        pill.setAttribute("aria-pressed", String(on));
+    });
+    const form = document.getElementById("opportunityForm");
+    if (!form) return;
+    if (value && !matched) form.dataset[`legacy_${group}`] = value;
+    else delete form.dataset[`legacy_${group}`];
+}
+
+function resetOpportunityForm(form: HTMLFormElement): void {
+    form.reset();
+    setPill("work_mode", "");
+    setPill("city", "");
+}
+
+// One pill per group: click to choose, click again to clear.
+document.getElementById("opportunityForm")?.addEventListener("click", event => {
+    const pill = (event.target as Element | null)?.closest<HTMLButtonElement>("[data-pill-group]");
+    if (!pill) return;
+    const group = pill.dataset.pillGroup || "";
+    const turnOn = pill.getAttribute("aria-pressed") !== "true";
+    setPill(group, turnOn ? pill.dataset.value || "" : "");
+});
 
 function setFieldValue(id: string, value: string) {
     const element = document.getElementById(id);
@@ -619,11 +657,9 @@ function startEditingOpportunity(item: PortalContent) {
     editingOpportunityId = item.id;
     setFieldValue("opportunityTitle", item.title);
     setFieldValue("opportunityType", getMetadataText(item, "category"));
-    setFieldValue("opportunityMode", getMetadataText(item, "work_mode"));
-    setFieldValue("opportunityOrganization", getMetadataText(item, "organization"));
-    setFieldValue("opportunitySummary", item.body);
-    setFieldValue("opportunityTags", opportunityTags(item).join(", "));
     setFieldValue("opportunityLink", getMetadataText(item, "link"));
+    setPill("work_mode", getMetadataText(item, "work_mode"));
+    setPill("city", getMetadataText(item, "city"));
     form.classList.add("is-editing");
     const submitButton = document.getElementById("opportunitySubmit");
     if (submitButton) submitButton.textContent = "Save Changes";
@@ -636,10 +672,10 @@ function startEditingOpportunity(item: PortalContent) {
 
 function stopEditingOpportunity(form: HTMLFormElement) {
     editingOpportunityId = "";
-    form.reset();
+    resetOpportunityForm(form);
     form.classList.remove("is-editing");
     const submitButton = document.getElementById("opportunitySubmit");
-    if (submitButton) submitButton.textContent = "Publish Verified Opportunity";
+    if (submitButton) submitButton.textContent = "Post Opportunity";
     const cancelButton = document.getElementById("opportunityCancelEdit");
     if (cancelButton) cancelButton.hidden = true;
 }

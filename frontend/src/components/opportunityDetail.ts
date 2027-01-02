@@ -51,6 +51,7 @@ function buildDialog(): HTMLDialogElement {
             <footer class="opp-detail-actions">
                 <a class="opp-detail-apply" target="_blank" rel="noopener noreferrer">Apply Now <span aria-hidden="true">↗</span></a>
                 <p class="opp-detail-no-link">No application link was shared. Contact the organization to apply.</p>
+                <div class="opp-detail-extra"></div>
             </footer>
         </div>
     `;
@@ -68,7 +69,7 @@ function buildDialog(): HTMLDialogElement {
     return modal;
 }
 
-export function openOpportunityDetail(detail: OpportunityDetail, opener?: HTMLElement): void {
+export function openOpportunityDetail(detail: OpportunityDetail, opener?: HTMLElement, actions: HTMLElement[] = []): void {
     dialog ??= buildDialog();
     returnFocusTo = opener || null;
     const set = (selector: string, value: string) => {
@@ -100,6 +101,7 @@ export function openOpportunityDetail(detail: OpportunityDetail, opener?: HTMLEl
         }
     }
     if (noLink) noLink.hidden = Boolean(detail.link);
+    dialog.querySelector(".opp-detail-extra")?.replaceChildren(...actions);
 
     if (!dialog.open) dialog.showModal();
     dialog.querySelector<HTMLButtonElement>(".opp-detail-close")?.focus();

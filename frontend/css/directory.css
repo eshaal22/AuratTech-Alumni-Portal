@@ -1087,8 +1087,15 @@ a {
     }
 }
 
+/* =====================================================================
+   DARK MODE (opt-in from the top-bar toggle) — plum-slate palette:
+   #140F24 base · #1E1736 cards · #F7F7F0 text · Pink #E83488 ·
+   Lavender #9950F6 · Honey #FFC21A. Light mode is the default.
+   ===================================================================== */
+
+
 body[data-theme="dark"] {
-    --cream: #04051F;
+    --cream: #140F24;
     --white: #F7F7F0;
     --text: #F3ECF8;
     --muted: #CDBFD2;
@@ -1102,7 +1109,7 @@ body[data-theme="dark"] .profile-modal,
 body[data-theme="dark"] .modal-card,
 body[data-theme="dark"] .topbar,
 body[data-theme="dark"] .dashboard-footer {
-    background: #0E1030;
+    background: #1E1736;
     color: #F7F7F0;
     border-color: rgba(247, 247, 240, 0.10);
 }
@@ -1128,7 +1135,7 @@ body[data-theme="dark"] .filter-card input,
 body[data-theme="dark"] .filter-card select,
 body[data-theme="dark"] .modal-card input,
 body[data-theme="dark"] .modal-card select {
-    background: #04051F;
+    background: #140F24;
     border: 1px solid rgba(247, 247, 240, 0.14);
     color: #F7F7F0;
     -webkit-text-fill-color: #F7F7F0;
@@ -1143,7 +1150,7 @@ body[data-theme="dark"] .modal-card input::placeholder {
 
 body[data-theme="dark"] select option,
 body[data-theme="dark"] select optgroup {
-    background: #0E1030;
+    background: #1E1736;
     color: #F7F7F0;
 }
 

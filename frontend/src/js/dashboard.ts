@@ -122,6 +122,7 @@ pinnedNews?.addEventListener("keydown", event => {
 
 async function loadDashboard() {
     void hydratePortalHeader();
+    void import("../components/impactStrip").then(module => module.renderImpactStrip());
     const { data: userData, error: authError } = await supabase.auth.getUser();
     if (authError || !userData.user) {
         showDataError("dashboardPinnedNews", authError?.message || "Sign in to view your dashboard.");

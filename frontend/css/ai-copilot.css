@@ -331,17 +331,6 @@
     100% { transform: scale(1); }
 }
 
-body[data-theme="dark"] .at-ai-root .at-ai-launcher {
-    background:
-        linear-gradient(#04051F, #04051F) padding-box,
-        linear-gradient(135deg, #E83488 0%, #9950F6 100%) border-box;
-    color: #FFFFFF;
-}
-
-body[data-theme="dark"] .at-ai-root .at-ai-dot {
-    border-color: #04051F;
-}
-
 /* Drawer: slides up over 200ms. */
 .at-ai-root .at-ai-drawer:not([hidden]) {
     animation: at-ai-slide-up 200ms ease-out both;
@@ -482,8 +471,7 @@ body[data-theme="dark"] .at-ai-root .at-ai-dot {
    ========================================================= */
 
 /* Button: solid Purple pill, white text, Pink→Lavender glow ring on hover/focus. */
-.at-ai-root.at-ai-admin .at-ai-launcher,
-body[data-theme="dark"] .at-ai-root.at-ai-admin .at-ai-launcher {
+.at-ai-root.at-ai-admin .at-ai-launcher {
     border: 2px solid #58338A;
     background: #58338A;
     color: #FFFFFF;
@@ -569,4 +557,30 @@ body[data-theme="dark"] .at-ai-root.at-ai-admin .at-ai-launcher {
     border-color: #58338A;
     outline: none;
     box-shadow: 0 0 0 3px rgba(232, 52, 136, 0.22), 0 0 0 1px rgba(88, 51, 138, 0.4);
+}
+
+/* =====================================================================
+   DARK MODE (opt-in from the top-bar toggle) — plum-slate palette:
+   #140F24 base · #1E1736 cards · #F7F7F0 text · Pink #E83488 ·
+   Lavender #9950F6 · Honey #FFC21A. Light mode is the default.
+   ===================================================================== */
+
+
+body[data-theme="dark"] .at-ai-root .at-ai-launcher {
+    background:
+        linear-gradient(#140F24, #140F24) padding-box,
+        linear-gradient(135deg, #E83488 0%, #9950F6 100%) border-box;
+    color: #FFFFFF;
+}
+
+body[data-theme="dark"] .at-ai-root .at-ai-dot {
+    border-color: #140F24;
+}
+body[data-theme="dark"] .at-ai-root.at-ai-admin .at-ai-launcher {
+    border: 2px solid #58338A;
+    background: #58338A;
+    color: #FFFFFF;
+    box-shadow:
+        0 10px 24px -10px rgba(88, 51, 138, 0.55),
+        0 4px 10px -4px rgba(232, 52, 136, 0.22);
 }

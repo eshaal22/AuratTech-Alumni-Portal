@@ -53,6 +53,25 @@ const profileModal = byId<HTMLElement>("profileModal");
 let alumni: AlumniRecord[] = [];
 let currentUserId = "";
 let currentMatchProfile: MatchProfile = {};
+/** Members with the most published community posts, answers, projects and reviews. */
+let topContributors = new Set<string>();
+
+async function loadTopContributors(): Promise<void> {
+    const { data, error } = await supabase
+        .from("portal_content")
+        .select("created_by")
+        .eq("status", "published")
+        .in("type", ["discussion_thread", "discussion_reply", "project", "safety_review", "community_post"])
+        .limit(2000);
+    if (error || !data) return;
+    const counts = new Map<string, number>();
+    (data as { created_by: string }[]).forEach(row => counts.set(row.created_by, (counts.get(row.created_by) || 0) + 1));
+    topContributors = new Set(Array.from(counts)
+        .filter(([, count]) => count >= 3)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 5)
+        .map(([id]) => id));
+}
 
 function initials(name: string) {
     return name.trim().split(/\s+/).filter(Boolean).slice(0, 2).map(part => part[0].toUpperCase()).join("") || "A";
@@ -157,14 +176,17 @@ function openProfile(person: AlumniRecord) {
     if (profileModal) profileModal.hidden = false;
 }
 
+/** Top alumni indicators: Mentor, Hiring Now (open to referrals) and Top Contributor. */
 function openToBadges(person: AlumniRecord): string {
     const values = person.openTo.map(value => value.toLowerCase());
-    const badges = [
-        values.some(value => value.startsWith("referral")) ? "Open to Referral" : "",
-        values.some(value => value.startsWith("mentor")) ? "Open to Mentorship" : ""
-    ].filter(Boolean);
-    return badges.length
-        ? `<div class="open-to-badges">${badges.map(label => `<span class="open-to-badge">${escapeHtml(label)}</span>`).join("")}</div>`
+    const badges: [string, string, string][] = [
+        values.some(value => value.startsWith("mentor")) ? ["Mentor", "is-mentor", "Happy to mentor you"] : ["", "", ""],
+        values.some(value => value.startsWith("referral")) ? ["Hiring Now", "is-hiring", "Open to referring alumni for roles"] : ["", "", ""],
+        topContributors.has(person.id) ? ["Top Contributor", "is-top", "One of the most active voices in the community"] : ["", "", ""]
+    ];
+    const shown = badges.filter(([label]) => label);
+    return shown.length
+        ? `<div class="open-to-badges">${shown.map(([label, tone, hint]) => `<span class="open-to-badge ${tone}" title="${escapeHtml(hint)}">${escapeHtml(label)}</span>`).join("")}</div>`
         : "";
 }
 
@@ -304,6 +326,8 @@ async function initDirectory() {
         if (event.key === "Escape" && profileModal && !profileModal.hidden) closeProfile();
     });
     renderAlumni();
+    // Top Contributor badges appear once the activity counts arrive.
+    void loadTopContributors().then(() => { if (topContributors.size) renderAlumni(); });
 }
 
 function closeProfile() {

@@ -926,179 +926,6 @@ body {
 }
 
 /* Profile Setup dark-mode surfaces */
-body[data-theme="dark"] {
-    --deep: #F7F7F0;
-    --text: #F3E8FA;
-    --muted: #C9B8D9;
-    --cream: #04051F;
-    background:
-        radial-gradient(circle at 12% 14%, rgba(255, 194, 26, 0.055), transparent 34%),
-        radial-gradient(circle at 88% 82%, rgba(232, 52, 136, 0.055), transparent 38%),
-        #04051F;
-    color: #F3E8FA;
-}
-
-body[data-theme="dark"] .setup-container,
-body[data-theme="dark"] .setup-form {
-    color: #F3E8FA;
-}
-
-body[data-theme="dark"] .progress-card,
-body[data-theme="dark"] .form-card {
-    background: #0E1030;
-    border: 1px solid rgba(255, 194, 26, 0.22);
-    box-shadow:
-        0 4px 12px rgba(0, 0, 0, 0.20),
-        0 16px 36px rgba(0, 0, 0, 0.24);
-}
-
-body[data-theme="dark"] .progress-label,
-body[data-theme="dark"] .progress-label strong,
-body[data-theme="dark"] .card-header h2,
-body[data-theme="dark"] .photo-meta h3,
-body[data-theme="dark"] .onboarding-step-label {
-    color: #F7F7F0;
-}
-
-body[data-theme="dark"] .progress-hint,
-body[data-theme="dark"] .card-header p,
-body[data-theme="dark"] .photo-meta p,
-body[data-theme="dark"] .photo-meta small,
-body[data-theme="dark"] .chip-label,
-body[data-theme="dark"] #resumeStatus {
-    color: #C9B8D9;
-}
-
-body[data-theme="dark"] .progress-track {
-    background: #04051F;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-body[data-theme="dark"] .progress-badge,
-body[data-theme="dark"] .step-num {
-    background: #58338A;
-    border-color: rgba(255, 194, 26, 0.32);
-    color: #FFD45C;
-}
-
-body[data-theme="dark"] .photo-row {
-    background: #1F0F2B;
-    border: 1px dashed rgba(255, 194, 26, 0.38);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
-}
-
-body[data-theme="dark"] .photo-circle {
-    background: #04051F;
-    border: 2px solid #FFC21A;
-    color: #F7F7F0;
-}
-
-body[data-theme="dark"] .upload-btn,
-body[data-theme="dark"] .draft-bio-btn {
-    background: #E83488;
-    border: 1px solid #E83488;
-    color: #F7F7F0;
-    box-shadow: 0 8px 18px rgba(232, 52, 136, 0.18);
-    transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
-}
-
-body[data-theme="dark"] .upload-btn:hover,
-body[data-theme="dark"] .draft-bio-btn:hover {
-    transform: translateY(-1px);
-    background: #E23786;
-    box-shadow: 0 10px 22px rgba(232, 52, 136, 0.24);
-}
-
-body[data-theme="dark"] .field label,
-body[data-theme="dark"] .field label span,
-body[data-theme="dark"] .chip-label,
-body[data-theme="dark"] .chip {
-    color: #F3E8FA;
-}
-
-body[data-theme="dark"] .field input,
-body[data-theme="dark"] .field select,
-body[data-theme="dark"] .field textarea {
-    background: #04051F;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    color: #F7F7F0;
-    -webkit-text-fill-color: #F7F7F0;
-}
-
-body[data-theme="dark"] .field input::placeholder,
-body[data-theme="dark"] .field textarea::placeholder {
-    color: #A693B8;
-    opacity: 1;
-}
-
-body[data-theme="dark"] .field select option,
-body[data-theme="dark"] .field select optgroup {
-    background: #0E1030;
-    color: #F7F7F0;
-}
-
-body[data-theme="dark"] .field input:focus,
-body[data-theme="dark"] .field select:focus,
-body[data-theme="dark"] .field textarea:focus {
-    border-color: #E83488;
-    box-shadow:
-        0 0 0 3px rgba(232, 52, 136, 0.16),
-        0 5px 14px rgba(232, 52, 136, 0.10);
-}
-
-body[data-theme="dark"] .onboarding-actions .save-btn.secondary {
-    background: #04051F;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    color: #F3E8FA;
-}
-
-body[data-theme="dark"] .save-btn {
-    border: 1px solid #E83488;
-    background: #E83488;
-    color: #F7F7F0;
-}
-
-body[data-theme="dark"] .save-btn:hover,
-body[data-theme="dark"] .save-btn.secondary:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 10px 22px rgba(232, 52, 136, 0.18);
-}
-
-body[data-theme="dark"] .chip {
-    background: #04051F;
-    border: 1px solid rgba(255, 194, 26, 0.30);
-    color: #F3E8FA;
-}
-
-body[data-theme="dark"] .chip:has(input:checked) {
-    background: #E83488;
-    border-color: rgba(255, 194, 26, 0.38);
-    color: #F7F7F0;
-}
-
-body[data-theme="dark"] .message {
-    color: #F3E8FA;
-}
-
-body[data-theme="dark"] .message:empty {
-    display: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    body[data-theme="dark"] .upload-btn,
-    body[data-theme="dark"] .draft-bio-btn,
-    body[data-theme="dark"] .save-btn,
-    body[data-theme="dark"] .save-btn.secondary {
-        transition: none;
-    }
-
-    body[data-theme="dark"] .upload-btn:hover,
-    body[data-theme="dark"] .draft-bio-btn:hover,
-    body[data-theme="dark"] .save-btn:hover,
-    body[data-theme="dark"] .save-btn.secondary:hover {
-        transform: none;
-    }
-}
 /* =========================================
    PROFILE POLISH — calm, borderless flow (Light + Dark)
    Cream canvas, soft white cards with warm hairlines and diffused
@@ -1120,24 +947,6 @@ body {
     --pf-focus-ring: 0 0 0 3px rgba(255, 194, 26, 0.32);
     --pf-shadow: 0 1px 2px rgba(88, 51, 138, 0.04), 0 14px 36px -20px rgba(88, 51, 138, 0.2);
     --pf-primary: linear-gradient(110deg, #E83488 0%, #58338A 100%);
-}
-
-body[data-theme="dark"] {
-    --pf-canvas: #04051F;
-    --pf-card: #0E1030;
-    --pf-hairline: rgba(255, 194, 26, 0.16);
-    --pf-field: #1B0D26;
-    --pf-field-border: rgba(255, 255, 255, 0.14);
-    --pf-ink: #F7F7F0;
-    --pf-muted: #C9B8D9;
-    --pf-link-hover-bg: rgba(255, 194, 26, 0.14);
-    --pf-focus-border: #FFC21A;
-    --pf-focus-ring: 0 0 0 3px rgba(255, 194, 26, 0.24);
-    --pf-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 16px 38px -22px rgba(0, 0, 0, 0.75);
-}
-
-body:not([data-theme="dark"]) {
-    background: var(--pf-canvas);
 }
 
 /* No patterned frame strips or motif bands. */
@@ -1403,19 +1212,6 @@ body .setup-container .aurattech-brand-divider {
     background: linear-gradient(180deg, rgba(255, 194, 26, 0.9) 0%, rgba(88, 51, 138, 0.45) 100%);
 }
 
-body[data-theme="dark"] .setup-container .aurattech-brand-network,
-body[data-theme="dark"] .setup-container .aurattech-brand-network span {
-    color: #F3E8FA;
-}
-
-body[data-theme="dark"] .setup-container .aurattech-brand-divider {
-    background: linear-gradient(180deg, rgba(255, 194, 26, 0.9) 0%, rgba(243, 232, 250, 0.4) 100%);
-}
-
-body[data-theme="dark"] .setup-container .aurattech-brand-emblem {
-    filter: brightness(1.25) saturate(1.1) drop-shadow(0 0 1px rgba(247, 247, 240, 0.9));
-}
-
 /* Side truck-art doodles removed for a calm, modern page. */
 .desi-side {
     display: none;
@@ -1449,25 +1245,6 @@ body .setup-container .upload-btn:hover {
     color: #04051F;
 }
 
-body[data-theme="dark"] .setup-container .photo-circle {
-    background: radial-gradient(circle at 35% 30%, rgba(232, 52, 136, 0.22) 0%, rgba(88, 51, 138, 0.35) 100%);
-    color: #F1C3EC;
-}
-
-body[data-theme="dark"] .setup-container #photoPlus {
-    color: #F1C3EC;
-}
-
-body[data-theme="dark"] .setup-container .photo-meta h3 {
-    color: #F7F7F0;
-}
-
-body[data-theme="dark"] .setup-container .upload-btn {
-    border-color: #E83488;
-    background: #E83488;
-    color: #F7F7F0;
-}
-
 /* =========================================
    PROFILE RICHNESS — layered canvas, jaali edges, accents
    Faint blush-lavender glow behind the hero, Pakistani jaali lattice
@@ -1484,13 +1261,6 @@ body {
     --pf-accent-bar: linear-gradient(90deg, #58338A 0%, #E83488 55%, #FFC21A 100%);
     --pf-card-rim: rgba(255, 194, 26, 0.3);
     --pf-card-shadow: 0 1px 2px rgba(88, 51, 138, 0.05), 0 18px 40px -22px rgba(88, 51, 138, 0.28);
-}
-
-body[data-theme="dark"] {
-    --pf-jaali-opacity: 0.6;
-    --pf-glow: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(232, 52, 136, 0.16) 0%, rgba(88, 51, 138, 0.2) 45%, rgba(4, 5, 31, 0) 75%);
-    --pf-card-rim: rgba(255, 194, 26, 0.22);
-    --pf-card-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 18px 40px -22px rgba(0, 0, 0, 0.8);
 }
 
 /* Blush-lavender glow behind the hero banner. */
@@ -1586,14 +1356,6 @@ body .setup-container .progress-card {
     box-shadow: 0 0 0 3px rgba(255, 194, 26, 0.16);
 }
 
-body[data-theme="dark"] .pf-divider::before {
-    background: linear-gradient(90deg, rgba(255, 194, 26, 0) 0%, #FFC21A 60%, rgba(243, 232, 250, 0.6) 100%);
-}
-
-body[data-theme="dark"] .pf-divider::after {
-    background: linear-gradient(90deg, rgba(243, 232, 250, 0.6) 0%, #FFC21A 40%, rgba(255, 194, 26, 0) 100%);
-}
-
 /* The hero's own bottom gap is taken over by the divider. */
 body .setup-container .desi-banner {
     margin-bottom: 18px;
@@ -1604,4 +1366,249 @@ body .setup-container .desi-banner {
         width: 80%;
         margin-bottom: 18px;
     }
+}
+
+/* =====================================================================
+   DARK MODE (opt-in from the top-bar toggle) — plum-slate palette:
+   #140F24 base · #1E1736 cards · #F7F7F0 text · Pink #E83488 ·
+   Lavender #9950F6 · Honey #FFC21A. Light mode is the default.
+   ===================================================================== */
+
+body[data-theme="dark"] {
+    --deep: #F7F7F0;
+    --text: #F3E8FA;
+    --muted: #C9B8D9;
+    --cream: #140F24;
+    background:
+        radial-gradient(circle at 12% 14%, rgba(255, 194, 26, 0.055), transparent 34%),
+        radial-gradient(circle at 88% 82%, rgba(232, 52, 136, 0.055), transparent 38%),
+        #140F24;
+    color: #F3E8FA;
+}
+
+body[data-theme="dark"] .setup-container,
+body[data-theme="dark"] .setup-form {
+    color: #F3E8FA;
+}
+
+body[data-theme="dark"] .progress-card,
+body[data-theme="dark"] .form-card {
+    background: #1E1736;
+    border: 1px solid rgba(255, 194, 26, 0.22);
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.20),
+        0 16px 36px rgba(0, 0, 0, 0.24);
+}
+
+body[data-theme="dark"] .progress-label,
+body[data-theme="dark"] .progress-label strong,
+body[data-theme="dark"] .card-header h2,
+body[data-theme="dark"] .photo-meta h3,
+body[data-theme="dark"] .onboarding-step-label {
+    color: #F7F7F0;
+}
+
+body[data-theme="dark"] .progress-hint,
+body[data-theme="dark"] .card-header p,
+body[data-theme="dark"] .photo-meta p,
+body[data-theme="dark"] .photo-meta small,
+body[data-theme="dark"] .chip-label,
+body[data-theme="dark"] #resumeStatus {
+    color: #C9B8D9;
+}
+
+body[data-theme="dark"] .progress-track {
+    background: #140F24;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+body[data-theme="dark"] .progress-badge,
+body[data-theme="dark"] .step-num {
+    background: #58338A;
+    border-color: rgba(255, 194, 26, 0.32);
+    color: #FFD45C;
+}
+
+body[data-theme="dark"] .photo-row {
+    background: #1F0F2B;
+    border: 1px dashed rgba(255, 194, 26, 0.38);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+
+body[data-theme="dark"] .photo-circle {
+    background: #140F24;
+    border: 2px solid #FFC21A;
+    color: #F7F7F0;
+}
+
+body[data-theme="dark"] .upload-btn,
+body[data-theme="dark"] .draft-bio-btn {
+    background: #E83488;
+    border: 1px solid #E83488;
+    color: #F7F7F0;
+    box-shadow: 0 8px 18px rgba(232, 52, 136, 0.18);
+    transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+body[data-theme="dark"] .upload-btn:hover,
+body[data-theme="dark"] .draft-bio-btn:hover {
+    transform: translateY(-1px);
+    background: #E23786;
+    box-shadow: 0 10px 22px rgba(232, 52, 136, 0.24);
+}
+
+body[data-theme="dark"] .field label,
+body[data-theme="dark"] .field label span,
+body[data-theme="dark"] .chip-label,
+body[data-theme="dark"] .chip {
+    color: #F3E8FA;
+}
+
+body[data-theme="dark"] .field input,
+body[data-theme="dark"] .field select,
+body[data-theme="dark"] .field textarea {
+    background: #140F24;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #F7F7F0;
+    -webkit-text-fill-color: #F7F7F0;
+}
+
+body[data-theme="dark"] .field input::placeholder,
+body[data-theme="dark"] .field textarea::placeholder {
+    color: #A693B8;
+    opacity: 1;
+}
+
+body[data-theme="dark"] .field select option,
+body[data-theme="dark"] .field select optgroup {
+    background: #1E1736;
+    color: #F7F7F0;
+}
+
+body[data-theme="dark"] .field input:focus,
+body[data-theme="dark"] .field select:focus,
+body[data-theme="dark"] .field textarea:focus {
+    border-color: #E83488;
+    box-shadow:
+        0 0 0 3px rgba(232, 52, 136, 0.16),
+        0 5px 14px rgba(232, 52, 136, 0.10);
+}
+
+body[data-theme="dark"] .onboarding-actions .save-btn.secondary {
+    background: #140F24;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #F3E8FA;
+}
+
+body[data-theme="dark"] .save-btn {
+    border: 1px solid #E83488;
+    background: #E83488;
+    color: #F7F7F0;
+}
+
+body[data-theme="dark"] .save-btn:hover,
+body[data-theme="dark"] .save-btn.secondary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px rgba(232, 52, 136, 0.18);
+}
+
+body[data-theme="dark"] .chip {
+    background: #140F24;
+    border: 1px solid rgba(255, 194, 26, 0.30);
+    color: #F3E8FA;
+}
+
+body[data-theme="dark"] .chip:has(input:checked) {
+    background: #E83488;
+    border-color: rgba(255, 194, 26, 0.38);
+    color: #F7F7F0;
+}
+
+body[data-theme="dark"] .message {
+    color: #F3E8FA;
+}
+
+body[data-theme="dark"] .message:empty {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body[data-theme="dark"] .upload-btn,
+body[data-theme="dark"] .draft-bio-btn,
+body[data-theme="dark"] .save-btn,
+body[data-theme="dark"] .save-btn.secondary {
+        transition: none;
+    }
+
+    body[data-theme="dark"] .upload-btn:hover,
+body[data-theme="dark"] .draft-bio-btn:hover,
+body[data-theme="dark"] .save-btn:hover,
+body[data-theme="dark"] .save-btn.secondary:hover {
+        transform: none;
+    }
+}
+
+body[data-theme="dark"] {
+    --pf-canvas: #04051F;
+    --pf-card: #0E1030;
+    --pf-hairline: rgba(255, 194, 26, 0.16);
+    --pf-field: #1B0D26;
+    --pf-field-border: rgba(255, 255, 255, 0.14);
+    --pf-ink: #F7F7F0;
+    --pf-muted: #C9B8D9;
+    --pf-link-hover-bg: rgba(255, 194, 26, 0.14);
+    --pf-focus-border: #FFC21A;
+    --pf-focus-ring: 0 0 0 3px rgba(255, 194, 26, 0.24);
+    --pf-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 16px 38px -22px rgba(0, 0, 0, 0.75);
+}
+
+body:not([data-theme="dark"]) {
+    background: var(--pf-canvas);
+}
+
+body[data-theme="dark"] .setup-container .aurattech-brand-network,
+body[data-theme="dark"] .setup-container .aurattech-brand-network span {
+    color: #F3E8FA;
+}
+
+body[data-theme="dark"] .setup-container .aurattech-brand-divider {
+    background: linear-gradient(180deg, rgba(255, 194, 26, 0.9) 0%, rgba(243, 232, 250, 0.4) 100%);
+}
+
+body[data-theme="dark"] .setup-container .aurattech-brand-emblem {
+    filter: brightness(1.25) saturate(1.1) drop-shadow(0 0 1px rgba(247, 247, 240, 0.9));
+}
+
+body[data-theme="dark"] .setup-container .photo-circle {
+    background: radial-gradient(circle at 35% 30%, rgba(232, 52, 136, 0.22) 0%, rgba(88, 51, 138, 0.35) 100%);
+    color: #F1C3EC;
+}
+
+body[data-theme="dark"] .setup-container #photoPlus {
+    color: #F1C3EC;
+}
+
+body[data-theme="dark"] .setup-container .photo-meta h3 {
+    color: #F7F7F0;
+}
+
+body[data-theme="dark"] .setup-container .upload-btn {
+    border-color: #E83488;
+    background: #E83488;
+    color: #F7F7F0;
+}
+
+body[data-theme="dark"] {
+    --pf-jaali-opacity: 0.6;
+    --pf-glow: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(232, 52, 136, 0.16) 0%, rgba(88, 51, 138, 0.2) 45%, rgba(4, 5, 31, 0) 75%);
+    --pf-card-rim: rgba(255, 194, 26, 0.22);
+    --pf-card-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 18px 40px -22px rgba(0, 0, 0, 0.8);
+}
+
+body[data-theme="dark"] .pf-divider::before {
+    background: linear-gradient(90deg, rgba(255, 194, 26, 0) 0%, #FFC21A 60%, rgba(243, 232, 250, 0.6) 100%);
+}
+
+body[data-theme="dark"] .pf-divider::after {
+    background: linear-gradient(90deg, rgba(243, 232, 250, 0.6) 0%, #FFC21A 40%, rgba(255, 194, 26, 0) 100%);
 }

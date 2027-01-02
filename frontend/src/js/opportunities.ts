@@ -2,8 +2,9 @@ import { supabase } from "../lib/supabaseClient";
 import { routeGuard } from "../lib/routeGuard";
 import { escapeHtml, formatDate, hydratePortalHeader, PortalContent, safeHttpUrl } from "../lib/portalData";
 import { MatchProfile, scoreMatch } from "../utils/aiHelpers";
-import { showToast } from "../utils/feedback";
+import { showToast, skeletonCards } from "../utils/feedback";
 import { OpportunityDetail, openOpportunityDetail } from "../components/opportunityDetail";
+import { openReferralRequest, ReferralProfile } from "../components/referralRequest";
 
 void routeGuard;
 
@@ -24,6 +25,7 @@ let currentMatchProfile: MatchProfile = {};
 let savedIds = new Set<string>();
 let rsvpedIds = new Set<string>();
 let rsvpCounts = new Map<string, number>();
+let referralProfile: ReferralProfile = { fullName: "", bio: "", track: "", role: "", skills: [] };
 
 function getMetadataText(item: PortalContent, key: string, fallback = "") {
     const value = item.metadata[key];
@@ -58,9 +60,15 @@ function appendOpportunity(item: PortalContent) {
     card.dataset.city = city;
     card.dataset.skills = skills.join("|");
     card.dataset.link = link;
+    card.className = "opp-card opp-card-simple";
+    card.dataset.summary = item.body;
+    const place = Array.from(new Set([getMetadataText(item, "work_mode"), city].filter(Boolean))).join(" · ");
+    const typeAndCompany = [category, getMetadataText(item, "organization")].filter(Boolean).join(" • ");
     card.innerHTML = `
-        <div><div class="opp-card-top"><div class="opp-icon symbol-pink">${escapeHtml(category.slice(0, 2).toUpperCase())}</div><div><span class="opp-type-tag">${escapeHtml(category.toUpperCase())} · VERIFIED</span><h3>${escapeHtml(item.title)}</h3><p class="opp-meta">${escapeHtml(getMetadataText(item, "organization"))} · ${escapeHtml(getMetadataText(item, "work_mode", "Work mode not specified"))}</p></div></div><p class="opp-summary">${escapeHtml(item.body)}</p>${opportunityStatusTags(item)}</div>
-        <div class="opp-card-bottom"><div class="opp-tags">${tags.map(tag => `<span>${escapeHtml(tag)}</span>`).join("")}</div>${link ? `<a class="opp-action-btn" href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer">Apply ↗</a>` : '<span class="opp-action-btn">Contact organization</span>'}<button type="button" class="opp-action-btn opp-save-btn" data-save-id="${escapeHtml(item.id)}" aria-pressed="${savedIds.has(item.id)}">${savedIds.has(item.id) ? "Saved" : "Save"}</button><button type="button" class="opp-action-btn" data-report-id="${escapeHtml(item.id)}">Report</button></div>
+        <h3>${escapeHtml(item.title)}</h3>
+        <p class="opp-meta">${escapeHtml(typeAndCompany)}</p>
+        ${place ? `<span class="opp-place-badge"><span aria-hidden="true">📍</span> ${escapeHtml(place)}</span>` : ""}
+        <div class="opp-card-bottom"><button type="button" class="opp-view-btn" data-view-opportunity>View Opportunity <span aria-hidden="true">→</span></button></div>
     `;
     cardsGrid.appendChild(card);
 }
@@ -107,7 +115,7 @@ function renderFilteredCards() {
     cardsGrid.querySelectorAll<HTMLElement>(".opp-card").forEach(card => {
         const categoryMatches = activeCategory.toLowerCase() === "all" ||
             normalizeCategory(card.dataset.category || "") === normalizeCategory(activeCategory);
-        const searchMatches = !query || (card.textContent || "").toLowerCase().includes(query);
+        const searchMatches = !query || [card.textContent, card.dataset.summary, card.dataset.skills, card.dataset.organization].join(" ").toLowerCase().includes(query);
         const workModeMatches = workModeFilter === "all"
             || (card.dataset.workMode || "").split(/[,;|]/).map(value => value.trim().toLowerCase()).includes(workModeFilter.toLowerCase());
         const cardSkills = (card.dataset.skills || "")
@@ -138,9 +146,13 @@ function renderFilteredCards() {
         cardsGrid.appendChild(empty);
     }
     if (empty) {
+        const anyInCategory = Array.from(cardsGrid.querySelectorAll<HTMLElement>(".opp-card")).some(card =>
+            activeCategory.toLowerCase() === "all" || normalizeCategory(card.dataset.category || "") === normalizeCategory(activeCategory));
         empty.textContent = activeCategory === "Events & Workshops"
-            ? "No upcoming events or workshops yet. Check back for new AuratTech sessions."
-            : "No matching opportunities found. Try another category filter or search keyword.";
+            ? "No upcoming events or workshops yet. Check back soon for new AuratTech sessions."
+            : anyInCategory
+                ? "Nothing matches those filters. Try another keyword or clear a filter."
+                : "No opportunities yet — be the first to share!";
         empty.hidden = visibleCount > 0;
     }
 }
@@ -379,7 +391,7 @@ async function loadOpportunities() {
     currentUserId = userData.user.id;
     const { data: profile, error: profileError } = await supabase
         .from("profiles")
-        .select("skills, fellowship_track, current_role, city, work_mode")
+        .select("skills, fellowship_track, current_role, city, work_mode, full_name, bio")
         .eq("id", currentUserId)
         .maybeSingle();
     if (profileError) {
@@ -398,7 +410,18 @@ async function loadOpportunities() {
         city: typeof profile?.city === "string" ? profile.city : "",
         workMode: typeof profile?.work_mode === "string" ? profile.work_mode : ""
     };
+    referralProfile = {
+        fullName: typeof profile?.full_name === "string" ? profile.full_name.trim() : "",
+        bio: typeof profile?.bio === "string" ? profile.bio.trim() : "",
+        track: currentMatchProfile.track || "",
+        role: currentMatchProfile.currentRole || "",
+        skills: [...(currentMatchProfile.skills || [])]
+    };
     renderOpportunityMatchBadges();
+    // Skeleton cards on the first load while Supabase fetches the listings.
+    if (cardsGrid && !cardsGrid.querySelector('[data-supabase-card="true"], .opp-loading')) {
+        cardsGrid.insertAdjacentHTML("afterbegin", skeletonCards(2, "opp-loading"));
+    }
     const { data, error } = await supabase
         .from("portal_content")
         .select("id, type, created_by, title, body, status, metadata, created_at")
@@ -406,6 +429,7 @@ async function loadOpportunities() {
         .eq("status", "published")
         .order("created_at", { ascending: false });
     if (error) {
+        cardsGrid?.querySelectorAll(".opp-loading").forEach(card => card.remove());
         if (eventAlert) {
             eventAlert.textContent = error.message;
             eventAlert.hidden = false;
@@ -429,6 +453,7 @@ async function loadOpportunities() {
     ]);
     const queryError = savedResult.error || allRsvps.error || ownRsvps.error;
     if (queryError) {
+        cardsGrid?.querySelectorAll(".opp-loading").forEach(card => card.remove());
         if (eventAlert) {
             eventAlert.textContent = queryError.message;
             eventAlert.hidden = false;
@@ -442,7 +467,7 @@ async function loadOpportunities() {
     }, new Map<string, number>());
     rsvpedIds = new Set(((ownRsvps.data || []) as { event_id: string }[]).map(item => item.event_id));
 
-    cardsGrid?.querySelectorAll('[data-supabase-card="true"]').forEach(card => card.remove());
+    cardsGrid?.querySelectorAll('[data-supabase-card="true"], .opp-loading').forEach(card => card.remove());
     content.filter(item => item.type === "opportunity").slice().reverse().forEach(appendOpportunity);
     eventItems.forEach(appendEvent);
     setupOpportunityFilters();
@@ -468,7 +493,7 @@ filterButtons.forEach(button => {
 });
 searchInput?.addEventListener("input", renderFilteredCards);
 
-cardsGrid?.addEventListener("click", async event => {
+async function handleOpportunityAction(event: Event) {
     const target = event.target;
     if (!(target instanceof Element)) return;
     const reportButton = target.closest<HTMLButtonElement>("[data-report-id]");
@@ -545,8 +570,16 @@ cardsGrid?.addEventListener("click", async event => {
         return;
     }
     await loadOpportunities();
+    // Keep the open detail view's Save button in step.
+    document.querySelectorAll<HTMLButtonElement>(`[data-save-id="${CSS.escape(opportunityId)}"]`).forEach(button => {
+        button.disabled = false;
+        button.textContent = savedIds.has(opportunityId) ? "Saved" : "Save";
+        button.setAttribute("aria-pressed", String(savedIds.has(opportunityId)));
+    });
     showToast(wasSaved ? "Removed from your saved opportunities." : "Opportunity saved.");
-});
+}
+
+cardsGrid?.addEventListener("click", handleOpportunityAction);
 
 // ---- Full opportunity detail on card click (events keep their RSVP card) ----
 const DETAIL_CARD = ".opp-card:not(.event-opportunity-card)";
@@ -576,11 +609,11 @@ function opportunityDetailFromCard(card: HTMLElement): OpportunityDetail {
     const externalLink = card.querySelector<HTMLAnchorElement>('a[target="_blank"]')?.href || "";
     return {
         title: text("h3"),
-        type: text(".opp-type-tag").replace(/\s*·\s*VERIFIED$/i, ""),
+        type: text(".opp-type-tag").replace(/\s*·\s*VERIFIED$/i, "") || text(".opp-meta"),
         workMode: (card.dataset.workMode || "").split("|").filter(Boolean).join(", "),
-        organization: card.dataset.organization || text(".opp-meta"),
-        summary: text(".opp-summary"),
-        tags: Array.from(card.querySelectorAll(".opp-tags span:not([data-match-badge])"), tag => tag.textContent?.trim() || "").filter(Boolean),
+        organization: card.dataset.organization || "",
+        summary: card.dataset.summary || text(".opp-summary"),
+        tags: (card.dataset.skills || "").split("|").map(tag => tag.trim()).filter(Boolean),
         link: safeHttpUrl(card.dataset.link || externalLink)
     };
 }
@@ -594,13 +627,50 @@ function markDetailCards() {
     });
 }
 
+/** Save, Request Referral and Report, shown inside the detail view. */
+function detailActions(card: HTMLElement, detail: OpportunityDetail): HTMLElement[] {
+    const make = (label: string, className: string, data: Record<string, string> = {}) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = `opp-detail-extra-btn ${className}`;
+        button.textContent = label;
+        Object.assign(button.dataset, data);
+        return button;
+    };
+    const id = card.dataset.opportunityId || "";
+    const actions: HTMLElement[] = [];
+    if (id) {
+        const save = make(savedIds.has(id) ? "Saved" : "Save", "opp-save-btn", { saveId: id });
+        save.setAttribute("aria-pressed", String(savedIds.has(id)));
+        actions.push(save);
+    }
+    const referral = make("Request Referral", "opp-referral-btn");
+    referral.addEventListener("click", () => openReferralRequest(referralProfile, {
+        title: detail.title,
+        type: detail.type,
+        organization: detail.organization,
+        link: detail.link
+    }, referral));
+    actions.push(referral);
+    if (id) actions.push(make("Report", "opp-report-btn", { reportId: id }));
+    return actions;
+}
+
 function openCardDetail(event: Event) {
     const target = event.target;
     if (!(target instanceof Element)) return;
-    // Apply, Save, Report and other controls inside a card keep their own behaviour.
-    if (target.closest("a, button, input, select, textarea, label")) return;
+    // Other controls inside a card keep their own behaviour; the View button opens the details.
+    if (target.closest("a, button, input, select, textarea, label") && !target.closest("[data-view-opportunity]")) return;
     const card = target.closest<HTMLElement>(DETAIL_CARD);
-    if (card) openOpportunityDetail(opportunityDetailFromCard(card), card);
+    if (!card) return;
+    const detail = opportunityDetailFromCard(card);
+    openOpportunityDetail(detail, card, detailActions(card, detail));
+    // The detail view's Save / Report buttons use the same handler as the grid.
+    const modal = document.querySelector<HTMLElement>(".opp-detail");
+    if (modal && !modal.dataset.actionsBound) {
+        modal.dataset.actionsBound = "true";
+        modal.addEventListener("click", handleOpportunityAction);
+    }
 }
 
 cardsGrid?.addEventListener("click", openCardDetail);
