@@ -215,6 +215,7 @@ function renderAlumni() {
                 <div class="skill-tags">${person.skills.map(skill => `<span class="skill-tag">${escapeHtml(skill)}</span>`).join("")}</div>
                 <div class="alumni-card-footer">
                     <button type="button" class="view-profile-btn" data-profile-id="${escapeHtml(person.id)}">View Profile</button>
+                    ${person.id !== currentUserId ? `<a class="message-alumna-link" href="messages.html?to=${encodeURIComponent(person.id)}">Message</a>` : ""}
                     ${person.linkedin ? `<a class="linkedin-link" href="${escapeHtml(person.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>` : '<span class="linkedin-disabled">No LinkedIn</span>'}
                 </div>
             </div>

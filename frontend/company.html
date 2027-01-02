@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Partners | AuratTech Alumni Network</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/portal-features.css">
+    <link rel="stylesheet" href="css/aurattech-brand.css">
+</head>
+<body class="at-company-page at-footer-page">
+<header class="at-company-header">
+    <a href="company.html" class="brand-logo" aria-label="AuratTech Company Partners home"><span class="aurattech-brand-lockup"><span class="aurattech-brand-left"><img class="aurattech-brand-emblem" src="/assets/logos/aurattech-logo-mark.png" alt="AuratTech emblem"><span class="aurattech-brand-wordmark"><span class="aurattech-wm-aurat">Aurat</span><span class="aurattech-wm-tech">Tech</span></span></span><span class="aurattech-brand-divider" aria-hidden="true"></span><span class="aurattech-brand-network"><span>COMPANY</span><span>PARTNERS</span></span></span></a>
+    <nav class="at-company-nav" aria-label="Company partner">
+        <span class="at-company-who" id="companyWho" hidden></span>
+        <button type="button" class="at-ghost-btn" id="companySignOut" hidden>Sign out</button>
+        <a class="at-ghost-btn" href="index.html" id="alumniLink">Alumni sign in</a>
+    </nav>
+</header>
+<main class="at-company-main">
+    <div id="companyAlert" class="feature-alert" role="status" aria-live="polite" hidden></div>
+
+    <section id="companyAuth" class="at-company-auth" hidden>
+        <div class="at-company-intro">
+            <span class="section-kicker">INDUSTRY ACCESS</span>
+            <h1>Hire AuratTech <span>talent</span></h1>
+            <p>Search verified AuratTech alumni by skill, city and track, and invite them to talk about a role. Every company is approved by the AuratTech team, and alumni decide who can message them.</p>
+            <ul class="at-company-points">
+                <li><span aria-hidden="true">✓</span> Skilled women in data, AI and tech from across Pakistan</li>
+                <li><span aria-hidden="true">🛡️</span> Contact details stay private: you connect through the portal</li>
+                <li><span aria-hidden="true">💬</span> Chat directly once an alumna accepts your request</li>
+            </ul>
+        </div>
+        <div class="at-company-forms">
+            <div class="at-tabs" role="tablist" aria-label="Company account">
+                <button type="button" role="tab" class="at-tab" id="tabSignIn" aria-selected="true" aria-controls="companySignInForm">Sign in</button>
+                <button type="button" role="tab" class="at-tab" id="tabRegister" aria-selected="false" aria-controls="companyRegisterForm" tabindex="-1">Register your company</button>
+            </div>
+            <form id="companySignInForm" class="feature-panel feature-form" role="tabpanel" aria-labelledby="tabSignIn">
+                <label>Work email<input id="signInEmail" type="email" required autocomplete="email"></label>
+                <label>Password<input id="signInPassword" type="password" required autocomplete="current-password"></label>
+                <button type="submit" class="feature-button at-primary-btn">Sign in</button>
+            </form>
+            <form id="companyRegisterForm" class="feature-panel feature-form" role="tabpanel" aria-labelledby="tabRegister" hidden>
+                <label>Company name<input id="regCompany" required maxlength="120" autocomplete="organization"></label>
+                <div class="feature-form-row">
+                    <label>Website<input id="regWebsite" type="url" placeholder="https://"></label>
+                    <label>Industry<input id="regIndustry" maxlength="80" placeholder="e.g. Fintech"></label>
+                </div>
+                <div class="feature-form-row">
+                    <label>Your name<input id="regContact" required maxlength="80" autocomplete="name"></label>
+                    <label>Your role<input id="regRole" maxlength="80" placeholder="e.g. Talent Lead"></label>
+                </div>
+                <label>About your company<textarea id="regAbout" rows="3" maxlength="1000" placeholder="What you do and the kinds of roles you hire for"></textarea></label>
+                <div class="feature-form-row">
+                    <label>Work email<input id="regEmail" type="email" required autocomplete="email"></label>
+                    <label>Password<input id="regPassword" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"></label>
+                </div>
+                <button type="submit" class="feature-button at-primary-btn">Register for review</button>
+                <p class="feature-muted">The AuratTech team reviews every company before it can search alumni.</p>
+            </form>
+        </div>
+    </section>
+
+    <section id="companyStatus" class="at-empty-card at-company-status" hidden></section>
+
+    <section id="companyApp" hidden>
+        <div class="at-company-hero">
+            <div><span class="section-kicker">VERIFIED PARTNER</span><h1>Find your next <span>hire</span></h1><p>Search approved alumni profiles. Send a short request; once she accepts, you can chat here.</p></div>
+        </div>
+        <div class="at-tabs" role="tablist" aria-label="Company partner tools">
+            <button type="button" role="tab" class="at-tab" id="tabTalent" aria-selected="true" aria-controls="panelTalent">Talent search</button>
+            <button type="button" role="tab" class="at-tab" id="tabRequests" aria-selected="false" aria-controls="panelRequests" tabindex="-1">Requests</button>
+            <button type="button" role="tab" class="at-tab" id="tabChat" aria-selected="false" aria-controls="panelChat" tabindex="-1">Messages</button>
+        </div>
+        <section id="panelTalent" role="tabpanel" aria-labelledby="tabTalent" class="feature-panel">
+            <div class="at-talent-filters">
+                <label>Skill or keyword<input type="search" id="talentSearch" placeholder="e.g. Python, Power BI, UI design"></label>
+                <label>City<select id="talentCity"><option value="">All cities</option></select></label>
+                <label>Track<select id="talentTrack"><option value="">All tracks</option></select></label>
+            </div>
+            <p class="feature-muted" id="talentSummary"></p>
+            <div id="talentList" class="at-card-grid" aria-live="polite"></div>
+        </section>
+        <section id="panelRequests" role="tabpanel" aria-labelledby="tabRequests" class="feature-panel" hidden>
+            <div id="requestList" class="at-request-list"></div>
+        </section>
+        <section id="panelChat" role="tabpanel" aria-labelledby="tabChat" class="feature-panel" hidden>
+            <p class="at-safety-note"><span aria-hidden="true">🛡️</span> Keep conversations about the role. Alumni can report any message to the AuratTech team.</p>
+            <div id="companyChat"></div>
+        </section>
+    </section>
+</main>
+<footer class="portal-bar-footer">
+            <div class="portal-bar-text">
+                <p class="portal-bar-credit">© 2026 AuratTech | Designed &amp; Developed by Eshaal Atif</p>
+                <p class="portal-bar-tagline"><span aria-hidden="true">• </span>One Pakistan. One Powerful Community.</p>
+            </div>
+            <nav class="portal-bar-social" aria-label="AuratTech on social media">
+                <a href="https://www.linkedin.com/company/aurattech/" target="_blank" rel="noopener noreferrer" aria-label="AuratTech on LinkedIn (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.3 21 14.7V21h-4v-5.6c0-1.34-.03-3.06-1.87-3.06-1.87 0-2.16 1.46-2.16 2.96V21H9z"/></svg></a>
+                <a href="https://www.instagram.com/aurattech.alumni1?gwpx=YzlzNHAzNWl5MTJz" target="_blank" rel="noopener noreferrer" aria-label="AuratTech on Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg></a>
+            </nav>
+        </footer>
+
+<dialog id="requestDialog" class="at-referral-dialog" aria-labelledby="requestDialogTitle">
+    <form id="requestForm" class="feature-form">
+        <h2 id="requestDialogTitle">Invite <span id="requestName">this alumna</span> to connect</h2>
+        <label>Role<input id="requestRole" required maxlength="120" placeholder="e.g. Junior Data Analyst (Hybrid, Karachi)"></label>
+        <label>Your message<textarea id="requestMessage" required minlength="10" maxlength="1000" rows="4" placeholder="Why you think she'd be a great fit, and what happens next"></textarea></label>
+        <div class="at-report-actions"><button type="button" class="at-ghost-btn" id="requestCancel">Cancel</button><button type="submit" class="feature-button at-primary-btn">Send request</button></div>
+    </form>
+</dialog>
+<script type="module" src="src/js/company.ts"></script>
+</body>
+</html>

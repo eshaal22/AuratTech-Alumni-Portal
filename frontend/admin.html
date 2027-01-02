@@ -20,6 +20,8 @@
             <button type="button" class="nav-link admin-tab-link" data-admin-tab="announcements" aria-selected="false"><span class="nav-icon">❖</span><span>Announcements</span></button>
             <button type="button" class="nav-link admin-tab-link" data-admin-tab="projects" aria-selected="false"><span class="nav-icon">▤</span><span>Project Review</span><span class="nav-count" id="pendingProjectNavCount" hidden></span></button>
             <button type="button" class="nav-link admin-tab-link" data-admin-tab="community" aria-selected="false"><span class="nav-icon">✦</span><span>Community &amp; Safety</span></button>
+            <button type="button" class="nav-link admin-tab-link" data-admin-tab="forms" aria-selected="false"><span class="nav-icon">▣</span><span>Forms &amp; Surveys</span></button>
+            <button type="button" class="nav-link admin-tab-link" data-admin-tab="partners" aria-selected="false"><span class="nav-icon">◈</span><span>Company Partners</span><span class="nav-count" id="pendingCompanyNavCount" hidden></span></button>
             <button type="button" class="nav-link admin-tab-link" data-admin-tab="activity" aria-selected="false"><span class="nav-icon">◷</span><span>Activity Records</span></button>
         </nav>
         <div class="sidebar-bottom">
@@ -142,6 +144,32 @@
                     </div>
                     <div id="communityAdminList" class="feature-list" aria-live="polite"></div>
                 </section>
+                <section class="feature-panel" data-admin-panel="forms" hidden>
+                    <span class="section-kicker">SHARE WITH ALUMNI</span><h2>Add a form or survey</h2>
+                    <form id="portalFormForm" class="feature-form opp-simple-form">
+                        <label>Title<input id="portalFormTitle" required maxlength="140" placeholder="e.g. Alumni Elections 2027 nomination form"></label>
+                        <label>Type<select id="portalFormKind"><option value="form">Form</option><option value="survey">Survey</option><option value="application">Application</option></select></label>
+                        <label>Link<input id="portalFormUrl" type="url" required placeholder="https://forms.gle/…"></label>
+                        <label>Short description<textarea id="portalFormDescription" rows="3" maxlength="600" placeholder="What it's for and who should fill it in"></textarea></label>
+                        <label>Deadline (optional)<input id="portalFormDeadline" type="date"></label>
+                        <div class="admin-opportunity-actions"><button class="feature-button opp-post-btn" type="submit">Share with alumni</button></div>
+                    </form>
+                </section>
+                <section class="feature-panel" data-admin-panel="forms" hidden>
+                    <span class="section-kicker">LIVE IN THE PORTAL</span><h2>Shared forms &amp; surveys</h2>
+                    <div id="adminFormList" class="feature-list" aria-live="polite"></div>
+                </section>
+                <section class="feature-panel feature-wide" data-admin-panel="partners" hidden>
+                    <span class="section-kicker">INDUSTRY ACCESS</span><h2>Company partners</h2>
+                    <p class="feature-muted">Companies register on the Company Partners page. Only approved companies can search alumni, and they can contact an alumna only after she accepts their request.</p>
+                    <div class="admin-review-counts" id="companyCounts"></div>
+                    <div id="adminCompanyList" class="feature-list" aria-live="polite"></div>
+                </section>
+                <section class="feature-panel feature-wide" data-admin-panel="partners" hidden>
+                    <span class="section-kicker">KEEPING MESSAGES SAFE</span><h2>Reported messages</h2>
+                    <p class="feature-muted">Private messages stay private. You only see a message here after the person who received it reports it.</p>
+                    <div id="adminMessageReports" class="feature-list" aria-live="polite"></div>
+                </section>
                 <section class="feature-panel feature-wide" data-admin-panel="activity" hidden>
                     <span class="section-kicker">ALUMNI ENGAGEMENT</span><h2>Activity Records</h2>
                     <p class="feature-muted" id="activitySummary">Loading activity…</p>
@@ -179,5 +207,6 @@
 <div class="ajrak-border bottom" aria-hidden="true"></div>
 <script type="module" src="src/js/adminProfiles.ts"></script>
 <script type="module" src="src/js/admin.ts"></script>
+<script type="module" src="src/js/adminContest.ts"></script>
 </body>
 </html>

@@ -534,4 +534,7 @@ form?.addEventListener("submit", async event => {
 void (async () => {
     await loadUser();
     await loadProjects();
+    // Links from Community (#submit) and My Profile (#mine).
+    if (window.location.hash === "#submit" && currentUserId) openProjectDialog();
+    else if (window.location.hash === "#mine") selectTab("mine");
 })();

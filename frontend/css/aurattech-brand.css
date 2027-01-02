@@ -6475,3 +6475,28 @@ html body[data-theme="dark"] .open-to-badge.is-mentor { background: #9950F6; bor
 /* Skeletons */
 html body[data-theme="dark"] .at-impact-stat.is-loading .at-impact-icon,
 html body[data-theme="dark"] .at-skeleton-card { background: linear-gradient(90deg, #1E1736 0%, #2A2148 50%, #1E1736 100%) 0 0 / 200% 100%; }
+
+/* My Profile: "My projects" block (Project Showcase folded into the profile). */
+.pf-projects .card-header h2 { display: inline-flex; align-items: center; gap: 10px; }
+.pf-projects-count { min-width: 24px; padding: 3px 9px; border-radius: 999px; background: #58338A; color: #FFFFFF; font: 700 0.78rem/1.2 "DM Sans", sans-serif; text-align: center; }
+.pf-projects-list { display: grid; gap: 10px; margin: 8px 0 18px; padding: 0; list-style: none; }
+.pf-project { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid rgba(88, 51, 138, 0.12); border-radius: 14px; background: #FFFFFF; }
+.pf-project-main { display: grid; gap: 2px; min-width: 0; }
+.pf-project-main strong { color: #04051F; font: 600 0.98rem/1.3 "Space Grotesk", sans-serif; }
+.pf-project-tech { color: #6B6280; font: 500 0.8rem/1.3 "DM Sans", sans-serif; }
+.pf-project-status { padding: 5px 11px; border-radius: 999px; font: 700 0.74rem/1 "DM Sans", sans-serif; white-space: nowrap; }
+.pf-project-status.is-approved { background: #E3F7F5; color: #04051F; }
+.pf-project-status.is-pending { background: #FFF3CC; color: #04051F; }
+.pf-project-status.is-rejected { background: #FBE3EF; color: #04051F; }
+.pf-project-link { color: #58338A; font-weight: 600; text-decoration: none; }
+.pf-project-link:hover { color: #E83488; text-decoration: underline; }
+.pf-projects-empty { padding: 16px; border: 1px dashed rgba(232, 52, 136, 0.35); border-radius: 14px; color: #3E3550; }
+.pf-projects-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+html body .pf-projects-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 999px; background: #E83488; color: #04051F; -webkit-text-fill-color: #04051F; font: 600 0.92rem "Space Grotesk", sans-serif; text-decoration: none; transition: background-color 200ms ease-out, color 200ms ease-out; }
+html body .pf-projects-btn:hover, html body .pf-projects-btn:focus-visible { background: #58338A; color: #FFFFFF; -webkit-text-fill-color: #FFFFFF; }
+.pf-projects-link { color: #58338A; font: 600 0.92rem "Space Grotesk", sans-serif; text-decoration: none; }
+.pf-projects-link:hover { color: #E83488; text-decoration: underline; }
+.pf-projects[hidden] { display: none !important; }
+@media (max-width: 640px) { .pf-project { grid-template-columns: minmax(0, 1fr) auto; } .pf-project-link { grid-column: 1 / -1; } }
+html body[data-theme="dark"] .pf-project { background: #1E1736; border-color: rgba(153, 80, 246, 0.22); }
+html body[data-theme="dark"] .pf-project-main strong { color: #F7F7F0; }

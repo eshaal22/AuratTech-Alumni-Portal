@@ -535,6 +535,61 @@
     }
 }
 
+/* Keep the listings grid clear of sticky and fixed UI while scrolling. */
+.dashboard-layout,
+.main-content,
+.content-wrapper.overflow-visible,
+.opp-listings-view.overflow-visible {
+    overflow: visible;
+}
+
+.opp-listings-view.pb-28 {
+    padding-bottom: 7rem;
+}
+
+#oppCardsGrid.pt-4 {
+    align-items: stretch;
+    overflow: visible;
+    padding-top: 1rem;
+    scroll-margin-top: 6rem;
+}
+
+#oppCardsGrid > .opp-card.h-full.flex.flex-col {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+#oppCardsGrid > .opp-card {
+    background-color: #FFFFFF;
+}
+
+#oppCardsGrid .opp-card h3.line-clamp-2 {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+#oppCardsGrid .opp-card .opp-meta.truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#oppCardsGrid .opp-card .opp-place-badge {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#oppCardsGrid .opp-card-bottom {
+    margin-top: auto;
+}
+
 /* =====================================================================
    DARK MODE (opt-in from the top-bar toggle) — plum-slate palette:
    #140F24 base · #1E1736 cards · #F7F7F0 text · Pink #E83488 ·

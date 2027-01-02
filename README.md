@@ -203,6 +203,14 @@ supabase/setup.sql
 
 The script creates the database tables, RLS policies, and private storage buckets.
 
+Then run the contest features script, which adds peer messaging, company partners, forms and surveys, freelancing gigs and skill-share teams:
+
+```text
+supabase/contest-features.sql
+```
+
+Run it again whenever you rerun `setup.sql`, because `setup.sql` resets access to the `private` schema that these policies use.
+
 **Note:** Review the setup script before rerunning it on an existing project, particularly if it contains policies or operations that may affect existing data.
 
 ### 3. Configure Environment Variables

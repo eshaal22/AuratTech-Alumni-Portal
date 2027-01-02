@@ -81,6 +81,7 @@ export async function hydratePortalHeader(): Promise<void> {
     if (!userData.user) return;
     // Floating AI button on every signed-in page (loaded separately to keep pages light).
     void import("../components/portalAssistant").then(module => module.mountPortalAssistant());
+    void showUnreadMessageCount(userData.user.id);
 
     const [{ data: profile }, { data: privateProfile }] = await Promise.all([
         supabase
@@ -161,4 +162,21 @@ export function safeHttpUrl(value: unknown): string {
 export function formatDate(value: string, options?: Intl.DateTimeFormatOptions): string {
     const date = new Date(value);
     return Number.isNaN(date.getTime()) ? "" : date.toLocaleString("en-PK", options);
+}
+
+/** Unread private messages, shown as a badge on the sidebar's Messages link. */
+async function showUnreadMessageCount(userId: string): Promise<void> {
+    const badges = document.querySelectorAll<HTMLElement>("[data-unread-count]");
+    if (!badges.length) return;
+    const { count, error } = await supabase
+        .from("direct_messages")
+        .select("id", { count: "exact", head: true })
+        .eq("recipient_id", userId)
+        .is("read_at", null);
+    if (error) return;
+    badges.forEach(badge => {
+        badge.textContent = count ? String(count > 99 ? "99+" : count) : "";
+        badge.hidden = !count;
+        badge.setAttribute("aria-label", `${count} unread`);
+    });
 }

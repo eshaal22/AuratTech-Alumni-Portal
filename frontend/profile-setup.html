@@ -404,6 +404,22 @@
 
             </form>
 
+            <!-- MY PROJECTS (edit mode) -->
+            <section class="form-card pf-projects" id="myProjectsBlock" aria-labelledby="myProjectsTitle" hidden>
+                <div class="card-header">
+                    <span class="step-num" aria-hidden="true">◆</span>
+                    <div>
+                        <h2 id="myProjectsTitle">My projects <span class="pf-projects-count" id="myProjectsCount">0</span></h2>
+                        <p>Show employers what you've built. Approved projects appear in the Community Projects tab.</p>
+                    </div>
+                </div>
+                <ul class="pf-projects-list" id="myProjectsList" aria-live="polite"></ul>
+                <div class="pf-projects-actions">
+                    <a class="pf-projects-btn" href="project-showcase.html#submit">+ Share a project</a>
+                    <a class="pf-projects-link" href="project-showcase.html#mine">Manage my projects →</a>
+                </div>
+            </section>
+
             <!-- FOOTER CREDIT -->
             <footer class="portal-bar-footer">
                 <div class="portal-bar-text">
@@ -467,5 +483,6 @@
     </div>
 
     <script type="module" src="src/js/profile.ts"></script>
+<script type="module" src="src/js/profileProjects.ts"></script>
 </body>
 </html>

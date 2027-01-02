@@ -62,14 +62,20 @@ function appendOpportunity(item: PortalContent) {
     card.dataset.link = link;
     card.className = "opp-card opp-card-simple";
     card.dataset.summary = item.body;
-    const place = Array.from(new Set([getMetadataText(item, "work_mode"), city].filter(Boolean))).join(" · ");
-    const typeAndCompany = [category, getMetadataText(item, "organization")].filter(Boolean).join(" • ");
+    const workMode = getMetadataText(item, "work_mode").split(/[,;|·•]/).map(value => value.trim()).filter(Boolean)[0] || "";
+    const location = city.split(/[,;|·•]/).map(value => value.trim()).filter(Boolean)[0] || "";
+    const place = Array.from(new Set([workMode, location].filter(Boolean))).slice(0, 2).join(" • ");
+    const normalizedCategory = normalizeCategory(category);
+    const displayCategory = normalizedCategory === "job" ? "Job" :
+        normalizedCategory === "freelance gig" ? "Freelance" : category;
+    const typeAndCompany = [displayCategory, getMetadataText(item, "organization").trim() || "Company"].join(" • ");
     card.innerHTML = `
-        <h3>${escapeHtml(item.title)}</h3>
-        <p class="opp-meta">${escapeHtml(typeAndCompany)}</p>
+        <h3 class="line-clamp-2">${escapeHtml(item.title)}</h3>
+        <p class="opp-meta truncate">${escapeHtml(typeAndCompany)}</p>
         ${place ? `<span class="opp-place-badge"><span aria-hidden="true">📍</span> ${escapeHtml(place)}</span>` : ""}
         <div class="opp-card-bottom"><button type="button" class="opp-view-btn" data-view-opportunity>View Opportunity <span aria-hidden="true">→</span></button></div>
     `;
+    card.classList.add("h-full", "flex", "flex-col");
     cardsGrid.appendChild(card);
 }
 
@@ -97,12 +103,12 @@ function appendEvent(item: PortalContent) {
     const count = rsvpCounts.get(item.id) || 0;
     const joined = rsvpedIds.has(item.id);
     const card = document.createElement("article");
-    card.className = "opp-card event-opportunity-card";
+    card.className = "opp-card event-opportunity-card h-full flex flex-col";
     card.dataset.category = "Events & Workshops";
     card.dataset.eventId = item.id;
     card.dataset.supabaseCard = "true";
     card.innerHTML = `
-        <div><div class="opp-card-top"><div class="opp-icon symbol-gold">✿</div><div>${recent ? '<span class="event-live-badge">NEW EVENT</span>' : ""}<span class="opp-type-tag">${escapeHtml(getMetadataText(item, "format", "EVENT"))}</span><h3>${escapeHtml(item.title)}</h3><p class="opp-meta">${escapeHtml(formatDate(startsAt, { dateStyle: "medium", timeStyle: "short" }))}</p></div></div><p class="opp-summary">${escapeHtml(item.body)}</p></div>
+        <div><div class="opp-card-top"><div class="opp-icon symbol-gold">✿</div><div>${recent ? '<span class="event-live-badge">NEW EVENT</span>' : ""}<span class="opp-type-tag">${escapeHtml(getMetadataText(item, "format", "EVENT"))}</span><h3 class="line-clamp-2">${escapeHtml(item.title)}</h3><p class="opp-meta">${escapeHtml(formatDate(startsAt, { dateStyle: "medium", timeStyle: "short" }))}</p></div></div><p class="opp-summary">${escapeHtml(item.body)}</p></div>
         <div class="opp-card-bottom"><div class="opp-tags"><span>${count} RSVP${count === 1 ? "" : "s"}</span><span>Official AuratTech Event</span></div><button class="opp-action-btn opp-rsvp-btn" type="button" data-event-rsvp="${escapeHtml(item.id)}" aria-pressed="${joined}">${joined ? "Cancel RSVP" : "RSVP Now"}</button><button type="button" class="opp-action-btn" data-report-id="${escapeHtml(item.id)}">Report</button></div>
     `;
     cardsGrid.appendChild(card);
@@ -681,6 +687,37 @@ cardsGrid?.addEventListener("keydown", event => {
     openCardDetail(event);
 });
 markDetailCards();
+
+/* ---------- Opportunities | Gigs & Teams view switch ---------- */
+const viewTabs = [document.getElementById("oppViewListings"), document.getElementById("oppViewGigs")].filter(Boolean) as HTMLButtonElement[];
+function showView(view: "listings" | "gigs", focus = false) {
+    viewTabs.forEach(tab => {
+        const selected = (tab.id === "oppViewGigs") === (view === "gigs");
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        if (selected && focus) tab.focus();
+        const panel = document.getElementById(tab.getAttribute("aria-controls") || "");
+        if (panel) panel.hidden = !selected;
+    });
+    if (view === "gigs") {
+        void import("./gigs").then(module => {
+            void module.initGigs();
+            if (window.location.hash === "#teams") module.showTeamsTab();
+            else if (window.location.hash !== "#gigs") history.replaceState(null, "", "#gigs");
+        });
+    } else if (window.location.hash === "#gigs" || window.location.hash === "#teams") {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+}
+viewTabs.forEach(tab => {
+    tab.addEventListener("click", () => showView(tab.id === "oppViewGigs" ? "gigs" : "listings"));
+    tab.addEventListener("keydown", event => {
+        if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+        event.preventDefault();
+        showView(tab.id === "oppViewGigs" ? "listings" : "gigs", true);
+    });
+});
+if (window.location.hash === "#gigs" || window.location.hash === "#teams") showView("gigs");
 
 if (window.location.hash === "#events") {
     activeCategory = "Events & Workshops";

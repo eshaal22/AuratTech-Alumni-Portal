@@ -21,6 +21,7 @@ import {
     verifiedAdminIds
 } from "../lib/adminReplies";
 import { showToast, skeletonCards } from "../utils/feedback";
+import { GalleryProject, loadGalleryProjects, projectCardMarkup, projectTech } from "../components/projectGallery";
 
 void routeGuard;
 
@@ -28,7 +29,7 @@ void routeGuard;
    Types & state
    ========================================================= */
 
-type HubTab = "discussions" | "qa" | "safety";
+type HubTab = "discussions" | "qa" | "safety" | "projects";
 type ThreadKind = "qa" | "discussion";
 
 type Reply = {
@@ -81,7 +82,7 @@ type SafetyReview = {
     responses?: Reply[];
 };
 
-const TABS: HubTab[] = ["discussions", "qa", "safety"];
+const TABS: HubTab[] = ["discussions", "qa", "safety", "projects"];
 const TOPICS = ["Career", "Tech", "Campus", "Data & AI", "Fellowship", "Community"];
 const WARNING_TAG = /warning|unsafe|night|no transport|unclear|harass|late|unpaid|toxic/i;
 const SHIELD_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#E9B84C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>';
@@ -129,13 +130,25 @@ const TAB_COPY: Record<HubTab, {
         filterLabel: "Minimum rating",
         emptyTitle: "No safety reviews found",
         emptyText: "Try a lower rating filter or add the first review."
+    },
+    projects: {
+        kicker: "PROJECT SHOWCASE",
+        title: "See what alumnae are building",
+        text: "Approved projects from across the network. Share yours and it appears here once an admin approves it.",
+        action: "+ Share a Project",
+        searchLabel: "Search projects",
+        searchPlaceholder: "Search title, author or tech...",
+        filterLabel: "Tech",
+        emptyTitle: "No projects found",
+        emptyText: "Try another tech filter, or share the first project."
     }
 };
 
 const SORT_OPTIONS: Record<HubTab, [string, string][]> = {
     discussions: [["newest", "Most recent"], ["replies", "Most replies"], ["likes", "Most liked"]],
     qa: [["newest", "Most recent"], ["unanswered", "Unanswered first"], ["answers", "Most answers"]],
-    safety: [["newest", "Most recent"], ["highest", "Highest rated"], ["lowest", "Lowest rated"]]
+    safety: [["newest", "Most recent"], ["highest", "Highest rated"], ["lowest", "Lowest rated"]],
+    projects: [["newest", "Most recent"], ["az", "Title A–Z"]]
 };
 
 let activeTab: HubTab = "discussions";
@@ -171,6 +184,33 @@ function saveSampleReply(threadId: string, reply: Reply) {
 const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) as T | null;
 const threadPanel = byId("hubPanelThreads");
 const safetyPanel = byId("hubPanelSafety");
+const projectsPanel = byId("hubPanelProjects");
+let projects: GalleryProject[] = [];
+let projectsState: "idle" | "loading" | "ready" = "idle";
+let projectsError = "";
+
+/** Projects load the first time the Projects tab opens. */
+async function ensureProjects() {
+    if (projectsState !== "idle") return;
+    projectsState = "loading";
+    if (projectsPanel) projectsPanel.innerHTML = skeletonCards(3, "is-project");
+    const result = await loadGalleryProjects();
+    projects = result.projects;
+    projectsError = result.error;
+    projectsState = "ready";
+    setText("hubCountProjects", String(projects.length));
+    if (activeTab === "projects") {
+        fillProjectFilter();
+        renderActive();
+    }
+}
+
+function fillProjectFilter() {
+    const counts = new Map<string, number>();
+    projects.forEach(project => projectTech(project).forEach(tag => counts.set(tag, (counts.get(tag) || 0) + 1)));
+    const top = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([tag]) => [tag, tag] as [string, string]);
+    fillSelect(filterSelect, [["all", "All tech"], ...top]);
+}
 const emptyState = byId("hubEmptyState");
 const searchInput = byId<HTMLInputElement>("hubSearch");
 const filterSelect = byId<HTMLSelectElement>("hubFilter");
@@ -608,7 +648,16 @@ function renderActive() {
     let total = 0;
     let samples = 0;
 
-    if (activeTab === "safety") {
+    if (activeTab === "projects") {
+        const visible = projects
+            .filter(project => filter === "all" || projectTech(project).includes(filter))
+            .filter(project => !query || [project.title, project.body, String(project.metadata?.author_name || ""), ...projectTech(project)].join(" ").toLowerCase().includes(query))
+            .sort((a, b) => sort === "az" ? a.title.localeCompare(b.title) : new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
+        if (projectsPanel && projectsState === "ready") projectsPanel.innerHTML = visible.map(project => projectCardMarkup(project)).join("");
+        shown = projectsState === "ready" ? visible.length : 1;
+        total = projects.length;
+        samples = projects.filter(project => isSampleId(project.id)).length;
+    } else if (activeTab === "safety") {
         const source = allReviews();
         const minRating = filter === "all" ? 0 : Number(filter);
         const visible = source
@@ -645,12 +694,17 @@ function renderActive() {
         samples = source.filter(thread => thread.isSample).length;
     }
 
-    if (threadPanel) threadPanel.hidden = activeTab === "safety";
+    if (threadPanel) threadPanel.hidden = activeTab === "safety" || activeTab === "projects";
     if (safetyPanel) safetyPanel.hidden = activeTab !== "safety";
+    if (projectsPanel) projectsPanel.hidden = activeTab !== "projects";
     if (emptyState) emptyState.hidden = shown > 0;
 
-    const noun = activeTab === "safety" ? "safety reviews" : activeTab === "qa" ? "questions" : "discussions";
-    setText("hubSummary", loadError
+    const noun = activeTab === "projects" ? "projects" : activeTab === "safety" ? "safety reviews" : activeTab === "qa" ? "questions" : "discussions";
+    if (activeTab === "projects" && projectsState !== "ready") {
+        setText("hubSummary", "Loading projects…");
+        return;
+    }
+    setText("hubSummary", activeTab === "projects" && projectsError ? projectsError : loadError
         ? loadError
         : `Showing ${shown} of ${total} ${noun}${samples ? ` (including ${samples} sample${samples === 1 ? "" : "s"})` : ""}`);
 }
@@ -689,8 +743,8 @@ function selectTab(tab: HubTab, focus = false) {
         button.tabIndex = selected ? 0 : -1;
         if (selected && focus) button.focus();
     });
-    const panel = tab === "safety" ? safetyPanel : threadPanel;
-    panel?.setAttribute("aria-labelledby", tab === "safety" ? "hubTabSafety" : tab === "qa" ? "hubTabQa" : "hubTabDiscussions");
+    const panel = tab === "safety" ? safetyPanel : tab === "projects" ? projectsPanel : threadPanel;
+    panel?.setAttribute("aria-labelledby", tab === "safety" ? "hubTabSafety" : tab === "projects" ? "hubTabProjects" : tab === "qa" ? "hubTabQa" : "hubTabDiscussions");
     document.body.dataset.communityTab = tab;
 
     setText("hubIntroKicker", copy.kicker);
@@ -705,7 +759,8 @@ function selectTab(tab: HubTab, focus = false) {
         searchInput.placeholder = copy.searchPlaceholder;
         searchInput.value = "";
     }
-    fillSelect(filterSelect, tab === "safety"
+    if (tab === "projects") fillProjectFilter();
+    else fillSelect(filterSelect, tab === "safety"
         ? [["all", "Any rating"], ["4", "4★ and above"], ["3", "3★ and above"], ["2", "2★ and above"]]
         : tab === "qa"
             ? [["all", "All questions"], ["open", "Open"], ["solved", "Solved"]]
@@ -714,6 +769,7 @@ function selectTab(tab: HubTab, focus = false) {
 
     if (window.location.hash.slice(1) !== tab) history.replaceState(null, "", `#${tab}`);
     renderActive();
+    if (tab === "projects") void ensureProjects();
 }
 
 /* =========================================================
@@ -920,7 +976,8 @@ byId<HTMLFormElement>("safetyForm")?.addEventListener("submit", async event => {
 });
 
 byId("hubPrimaryAction")?.addEventListener("click", () => {
-    if (activeTab === "safety") openSafetyDialog();
+    if (activeTab === "projects") window.location.href = "project-showcase.html#submit";
+    else if (activeTab === "safety") openSafetyDialog();
     else openPostDialog(activeTab === "qa" ? "qa" : "discussion");
 });
 

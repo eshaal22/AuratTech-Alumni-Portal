@@ -129,6 +129,7 @@ async function loadDashboard() {
         return;
     }
     currentUserId = userData.user.id;
+    void import("../components/formsCard").then(module => module.renderFormsCard(currentUserId));
     const { data: profile, error: profileError } = await supabase
         .from("profiles")
         .select("full_name, skills, fellowship_track, current_role, work_mode, bio, open_to")

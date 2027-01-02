@@ -35,8 +35,7 @@
             <a href="dashboard.html" class="nav-link"><span class="nav-icon">⌂</span><span>Home</span></a>
             <a href="directory.html" class="nav-link"><span class="nav-icon">♧</span><span>Alumni Directory</span></a>
             <a href="opportunities.html" class="nav-link active"><span class="nav-icon">✧</span><span>Opportunities</span></a>
-            <a href="community.html" class="nav-link"><span class="nav-icon">✦</span><span>Community</span></a>
-            <a href="project-showcase.html" class="nav-link"><span class="nav-icon">◆</span><span>Project Showcase</span></a>
+            <a href="community.html" class="nav-link"><span class="nav-icon">✦</span><span>Community</span></a><a href="messages.html" class="nav-link"><span class="nav-icon">✉</span><span>Messages</span><span class="nav-count" data-unread-count hidden></span></a>
             <a href="profile-setup.html?mode=edit" class="nav-link"><span class="nav-icon">◉</span><span>My Profile</span></a>
         </nav>
 
@@ -84,7 +83,7 @@
 
         </header>
 
-        <div class="content-wrapper">
+        <div class="content-wrapper overflow-visible">
 
             <!-- HERO BANNER -->
             <section class="welcome-banner">
@@ -111,6 +110,13 @@
                 </div>
             </section>
 
+            <!-- VIEW SWITCH: listings vs gigs & skill-share teams -->
+            <div class="at-tabs opp-view-tabs" role="tablist" aria-label="Opportunities sections">
+                <button type="button" role="tab" class="at-tab" id="oppViewListings" aria-selected="true" aria-controls="oppListingsView">Opportunities</button>
+                <button type="button" role="tab" class="at-tab" id="oppViewGigs" aria-selected="false" aria-controls="oppGigsView" tabindex="-1">Gigs &amp; Teams</button>
+            </div>
+
+            <div id="oppListingsView" class="opp-listings-view overflow-visible pb-28" role="tabpanel" aria-labelledby="oppViewListings">
             <!-- FILTER & SEARCH BAR -->
             <section class="opp-toolbar" aria-label="Filter opportunities and events">
                 <div class="opp-filter-tabs" id="oppFilterTabs" role="tablist">
@@ -141,51 +147,108 @@
             <div id="opportunitiesEventAlert" class="feature-alert" role="status" aria-live="polite" hidden></div>
 
             <!-- OPPORTUNITIES CARDS GRID -->
-            <section class="opp-grid" id="oppCardsGrid">
+            <section class="opp-grid items-stretch pt-4 scroll-mt-24" id="oppCardsGrid">
 
-                <article class="opp-card opp-card-simple" data-category="Internship" data-city="Karachi" data-work-mode="Hybrid" data-skills="SQL|Excel|Analytics" data-summary="Assist with SQL data checks, spreadsheet cleanups, and weekly reporting summaries for operations teams.">
-                    <h3>Data &amp; Business Analytics Intern</h3>
-                    <p class="opp-meta">Internship</p>
-                    <span class="opp-place-badge"><span aria-hidden="true">📍</span> Hybrid · Karachi</span>
+                <article class="opp-card opp-card-simple h-full flex flex-col" data-category="Internship" data-city="Karachi" data-work-mode="Hybrid" data-skills="SQL|Excel|Analytics" data-summary="Assist with SQL data checks, spreadsheet cleanups, and weekly reporting summaries for operations teams.">
+                    <h3 class="line-clamp-2">Data &amp; Business Analytics Intern</h3>
+                    <p class="opp-meta truncate">Internship • Company</p>
+                    <span class="opp-place-badge"><span aria-hidden="true">📍</span> Hybrid • Karachi</span>
                     <div class="opp-card-bottom"><button type="button" class="opp-view-btn" data-view-opportunity>View Opportunity <span aria-hidden="true">→</span></button></div>
                 </article>
 
-                <article class="opp-card opp-card-simple" data-category="Full-Time" data-city="Karachi" data-work-mode="Hybrid|Remote" data-skills="SQL|Python|Reporting" data-summary="Prepare clean analytical datasets, track operational KPIs, and share concise insights with stakeholders.">
-                    <h3>Junior Data &amp; Reporting Analyst</h3>
-                    <p class="opp-meta">Full-time</p>
-                    <span class="opp-place-badge"><span aria-hidden="true">📍</span> Hybrid · Remote · Karachi</span>
+                <article class="opp-card opp-card-simple h-full flex flex-col" data-category="Full-Time" data-city="Karachi" data-work-mode="Hybrid|Remote" data-skills="SQL|Python|Reporting" data-summary="Prepare clean analytical datasets, track operational KPIs, and share concise insights with stakeholders.">
+                    <h3 class="line-clamp-2">Junior Data &amp; Reporting Analyst</h3>
+                    <p class="opp-meta truncate">Job • Company</p>
+                    <span class="opp-place-badge"><span aria-hidden="true">📍</span> Hybrid • Karachi</span>
                     <div class="opp-card-bottom"><button type="button" class="opp-view-btn" data-view-opportunity>View Opportunity <span aria-hidden="true">→</span></button></div>
                 </article>
 
-                <article class="opp-card opp-card-simple" data-category="Freelance" data-city="Remote" data-work-mode="Remote" data-skills="Freelance|Excel|Data Cleanup" data-summary="Clean raw spreadsheets, remove duplicates, standardize columns, and deliver structured summary sheets.">
-                    <h3>Freelance Data Cleaning &amp; Excel Audit</h3>
-                    <p class="opp-meta">Freelance</p>
+                <article class="opp-card opp-card-simple h-full flex flex-col" data-category="Freelance" data-city="Remote" data-work-mode="Remote" data-skills="Freelance|Excel|Data Cleanup" data-summary="Clean raw spreadsheets, remove duplicates, standardize columns, and deliver structured summary sheets.">
+                    <h3 class="line-clamp-2">Freelance Data Cleaning &amp; Excel Audit</h3>
+                    <p class="opp-meta truncate">Freelance • AuratTech</p>
                     <span class="opp-place-badge"><span aria-hidden="true">📍</span> Remote</span>
                     <div class="opp-card-bottom"><button type="button" class="opp-view-btn" data-view-opportunity>View Opportunity <span aria-hidden="true">→</span></button></div>
                 </article>
 
-                <article class="opp-card opp-card-simple" data-category="Freelance" data-city="Remote" data-work-mode="Remote" data-skills="Freelance|SQL|Charts" data-summary="Run SQL queries on sales and customer tables and generate clear visual charts from the results.">
-                    <h3>Freelance SQL Queries &amp; Charting Brief</h3>
-                    <p class="opp-meta">Freelance</p>
+                <article class="opp-card opp-card-simple h-full flex flex-col" data-category="Freelance" data-city="Remote" data-work-mode="Remote" data-skills="Freelance|SQL|Charts" data-summary="Run SQL queries on sales and customer tables and generate clear visual charts from the results.">
+                    <h3 class="line-clamp-2">Freelance SQL Queries &amp; Charting Brief</h3>
+                    <p class="opp-meta truncate">Freelance • AuratTech</p>
                     <span class="opp-place-badge"><span aria-hidden="true">📍</span> Remote</span>
                     <div class="opp-card-bottom"><button type="button" class="opp-view-btn" data-view-opportunity>View Opportunity <span aria-hidden="true">→</span></button></div>
                 </article>
 
-                <article class="opp-card opp-card-simple" data-category="Fellowship" data-city="Remote" data-work-mode="Remote" data-skills="Fellowship|Data|Mentorship" data-summary="Structured portfolio feedback, SQL &amp; analytics practice sessions, and career guidance for alumni.">
-                    <h3>Women in Data &amp; Analytics Cohort</h3>
-                    <p class="opp-meta">Fellowship</p>
+                <article class="opp-card opp-card-simple h-full flex flex-col" data-category="Fellowship" data-city="Remote" data-work-mode="Remote" data-skills="Fellowship|Data|Mentorship" data-summary="Structured portfolio feedback, SQL &amp; analytics practice sessions, and career guidance for alumni.">
+                    <h3 class="line-clamp-2">Women in Data &amp; Analytics Cohort</h3>
+                    <p class="opp-meta truncate">Fellowship • Company</p>
                     <span class="opp-place-badge"><span aria-hidden="true">📍</span> Remote</span>
                     <div class="opp-card-bottom"><button type="button" class="opp-view-btn" data-view-opportunity>View Opportunity <span aria-hidden="true">→</span></button></div>
                 </article>
 
-                <article class="opp-card opp-card-simple" data-category="Internship" data-city="Karachi|Remote" data-work-mode="Hybrid|Remote" data-skills="Operations|Documentation|Remote" data-summary="Organize program documentation, track schedules, and maintain clean operational trackers.">
-                    <h3>Operations &amp; Documentation Intern</h3>
-                    <p class="opp-meta">Internship</p>
-                    <span class="opp-place-badge"><span aria-hidden="true">📍</span> Hybrid · Remote · Karachi</span>
+                <article class="opp-card opp-card-simple h-full flex flex-col" data-category="Internship" data-city="Karachi|Remote" data-work-mode="Hybrid|Remote" data-skills="Operations|Documentation|Remote" data-summary="Organize program documentation, track schedules, and maintain clean operational trackers.">
+                    <h3 class="line-clamp-2">Operations &amp; Documentation Intern</h3>
+                    <p class="opp-meta truncate">Internship • Company</p>
+                    <span class="opp-place-badge"><span aria-hidden="true">📍</span> Hybrid • Karachi</span>
                     <div class="opp-card-bottom"><button type="button" class="opp-view-btn" data-view-opportunity>View Opportunity <span aria-hidden="true">→</span></button></div>
                 </article>
 
             </section>
+            </div>
+
+            <!-- GIGS & SKILL-SHARE TEAMS (loads when opened) -->
+            <div id="oppGigsView" class="opp-gigs-view" role="tabpanel" aria-labelledby="oppViewGigs" hidden>
+            <div class="at-tabs" role="tablist" aria-label="Gigs and teams">
+                <button type="button" role="tab" class="at-tab" id="tabGigs" aria-selected="true" aria-controls="panelGigs">Freelance gigs</button>
+                <button type="button" role="tab" class="at-tab" id="tabTeams" aria-selected="false" aria-controls="panelTeams">Skill-share teams</button>
+            </div>
+            <section id="panelGigs" role="tabpanel" aria-labelledby="tabGigs" class="at-tab-panel">
+                <div class="at-split">
+                    <div class="feature-panel">
+                        <div class="panel-heading"><div><span class="section-kicker">MARKETPLACE</span><h2>Open gigs</h2></div>
+                            <div class="at-filter-pills" role="group" aria-label="Filter gigs">
+                                <button type="button" class="at-filter-pill" data-gig-filter="all" aria-pressed="true">All</button>
+                                <button type="button" class="at-filter-pill" data-gig-filter="offer" aria-pressed="false">Services offered</button>
+                                <button type="button" class="at-filter-pill" data-gig-filter="request" aria-pressed="false">Work wanted</button>
+                            </div>
+                        </div>
+                        <label class="sr-only" for="gigSearch">Search gigs</label>
+                        <input type="search" id="gigSearch" class="at-search" placeholder="Search by skill or title, e.g. Power BI">
+                        <div id="gigList" class="at-card-grid" aria-live="polite"></div>
+                    </div>
+                    <form id="gigForm" class="feature-panel feature-form at-side-form">
+                        <span class="section-kicker">POST A GIG</span><h2>Share a gig</h2>
+                        <div class="at-segment" role="radiogroup" aria-label="Gig type">
+                            <label><input type="radio" name="gigKind" value="offer" checked> I offer a service</label>
+                            <label><input type="radio" name="gigKind" value="request"> I need someone</label>
+                        </div>
+                        <label>Title<input id="gigTitle" required maxlength="120" placeholder="e.g. Power BI dashboards for small businesses"></label>
+                        <label>Details<textarea id="gigDescription" rows="4" maxlength="1500" placeholder="What you deliver, how long it takes, what you need from the client"></textarea></label>
+                        <label>Skills<input id="gigSkills" maxlength="200" placeholder="Comma separated, e.g. Power BI, Excel, SQL"></label>
+                        <label>Budget or rate<input id="gigBudget" maxlength="80" placeholder="e.g. From PKR 8,000"></label>
+                        <button type="submit" class="feature-button at-primary-btn">Post gig</button>
+                    </form>
+                </div>
+            </section>
+            <section id="panelTeams" role="tabpanel" aria-labelledby="tabTeams" class="at-tab-panel" hidden>
+                <div class="at-split">
+                    <div class="feature-panel">
+                        <div class="panel-heading"><div><span class="section-kicker">TEAM UP</span><h2>Skill-share teams</h2><p class="feature-muted">Pair up for a bigger gig: one person builds, another designs, another writes. Agree the fee split up front so everyone knows their share.</p></div></div>
+                        <div id="teamList" class="at-card-grid" aria-live="polite"></div>
+                    </div>
+                    <form id="teamForm" class="feature-panel feature-form at-side-form">
+                        <span class="section-kicker">START A TEAM</span><h2>Find teammates</h2>
+                        <label>Team or project name<input id="teamTitle" required maxlength="120" placeholder="e.g. Shopify store for a Lahore boutique"></label>
+                        <label>What's the gig?<textarea id="teamDescription" rows="3" maxlength="1000" placeholder="The client, the deliverable and the timeline"></textarea></label>
+                        <label>Skills you need<input id="teamSkills" maxlength="200" placeholder="e.g. UI design, copywriting"></label>
+                        <label>Total fee<input id="teamFee" maxlength="80" placeholder="e.g. PKR 60,000"></label>
+                        <div class="feature-form-row">
+                            <label>Your role<input id="teamRole" maxlength="80" placeholder="e.g. Developer"></label>
+                            <label>Your share (%)<input id="teamShare" type="number" min="0" max="100" value="50"></label>
+                        </div>
+                        <button type="submit" class="feature-button at-primary-btn">Start team</button>
+                    </form>
+                </div>
+            </section>
+            </div>
 
         </div>
         <footer class="portal-bar-footer">
